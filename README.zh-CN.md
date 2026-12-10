@@ -1,6 +1,6 @@
 # 具身智能体运行时综述
 
-[仓库首页与双语精选论文](README.md#selected-papers) · [全文章节导读](survey-guide.md) · [基准对照](evaluation.md) · [全部 187 条参考文献](paper-list.md)
+[仓库首页与双语精选论文](README.md#selected-papers) · [全文章节导读](survey-guide.md) · [基准对照](evaluation.md) · [全部 212 条参考文献](paper-list.md)
 
 ## 论文概览
 

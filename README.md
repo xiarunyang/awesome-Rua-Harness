@@ -23,7 +23,7 @@ This survey examines the **embodied agent harness**, the runtime that connects m
 
 ## Selected Papers
 
-[All Papers · 187 references](paper-list.md)
+[All Papers · 212 references](paper-list.md)
 
 Click a title to expand its English and Chinese notes.
 

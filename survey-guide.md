@@ -1,6 +1,6 @@
 # 具身智能体运行时综述 · 全文章节导读
 
-[仓库首页](README.md) · [187 条参考文献](paper-list.md) · [评测对照](evaluation.md)
+[仓库首页](README.md) · [212 条参考文献](paper-list.md) · [评测对照](evaluation.md)
 
 本页按原稿顺序整理八个正文部分。括号中的数字沿用原稿引用编号。
 
