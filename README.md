@@ -1,6 +1,6 @@
 # Where Thought Meets the World: A Review of Embodied Agent Harnesses
 
-[Chapter-by-chapter guide](survey-guide.md) · [Benchmark comparison](#benchmark-comparison) · [中文概览](README.zh-CN.md)
+[Chapter-by-chapter guide](survey-guide.md) · [All Papers](paper-list.md) · [Benchmark comparison](#benchmark-comparison) · [中文概览](README.zh-CN.md)
 
 ---
 
