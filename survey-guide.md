@@ -1,6 +1,14 @@
 # 具身智能体运行时综述 · 全文章节导读
 
-[仓库首页](README.md) · [252 条参考文献](paper-list.md) · [评测对照](evaluation.md)
+<p align="center">
+  <a href="README.md"><strong>仓库首页</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.zh-CN.md"><strong>中文概览</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md"><strong>252 条文献</strong></a>
+  &nbsp; · &nbsp;
+  <a href="evaluation.md"><strong>评测对照</strong></a>
+</p>
 
 本页按原稿顺序整理八个正文部分。方括号内为论文参考文献编号，点击编号可打开对应文献。
 

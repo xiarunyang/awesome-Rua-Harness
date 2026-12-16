@@ -1,12 +1,22 @@
 # 具身智能体运行时综述
 
-[仓库首页与双语文献](README.md#all-papers) · [全文章节导读](survey-guide.md) · [基准对照](evaluation.md) · [全部 252 条参考文献](paper-list.md)
+<p align="center">
+  <a href="README.md"><strong>English</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md"><strong>252 条文献</strong></a>
+  &nbsp; · &nbsp;
+  <a href="survey-guide.md"><strong>章节导读</strong></a>
+  &nbsp; · &nbsp;
+  <a href="evaluation.md"><strong>评测对照</strong></a>
+</p>
 
 ## 论文概览
 
 这篇综述关注一个系统问题：通用模型已经能够理解指令、感知场景、生成计划甚至直接输出机器人动作，为什么这些能力在可随时重置的实验里表现良好，却很难转化成长期、可靠的真实机器人执行？物理世界在模型推理期间仍会变化，感知到的状态可能过时，已经施加的动作也可能无法撤销。论文将 **Embodied Agent Harness（具身智能体运行时）**作为研究对象，考察它如何把模型决策接到物理执行，再用已核实的结果驱动下一步决策和后续学习。
 
 ### 三层架构与运行闭环
+
+![推理、技能与控制之间的反馈闭环](figure/embodied-harness-taxonomy.svg)
 
 | 层级 | 职责 |
 | --- | --- |
