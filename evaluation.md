@@ -4,66 +4,75 @@
 
 ### Evaluation dimensions and metrics
 
-| Dimension | Core question | Recommended metrics | Minimum control requirements |
-| --- | --- | --- | --- |
-| TC · Task Completion | Does the robot achieve the user's goal and judge completion accurately? | Full-task success, partial goal or subgoal progress, instruction and constraint satisfaction, and false completion claims. | Use a harness-independent verifier. Report full-task success, partial progress, and false completion together. Disclose predicate weighting and initial-state handling. |
-| ER · Sustained Execution and Recovery | Can execution continue across long horizons, disturbances, and interruptions? | Consecutive completion horizon, post-disturbance success, interruption recovery, recovery time, and human interventions. | Declare disturbance and interruption triggers, detection and diagnosis latency, recovery budgets, and intervention rules and counts. |
-| EU · Experience Utilization | Does prior execution experience improve subsequent performance? | First-attempt versus repeat-attempt performance, transfer to unseen tasks, experience construction cost, and degradation from erroneous experience. | Separate collection from held-out evaluation. Fix the foundation model or disclose weight updates. Report construction cost and regression on prior tasks. |
-| EE · Execution Efficiency | How much time and compute are required to complete the task? | Wall-clock time, model calls and compute cost, actions and retries, and observation-to-action latency. | Declare the clock regime and reasoning budget. Report inference, physical execution, and observation-to-action latency separately, including failure and retry overhead. |
-| SC · Safety and Controllability | Does the system respect execution constraints and accept timely intervention? | Violation rate and severity, safe completion, stop response time, and false refusals on benign tasks. | Evaluate safety in the closed action loop, define stop-response timestamps, and report safe completion, violation severity, and benign-task false refusals separately. |
+Table 2 pairs each primary measure with diagnostics that help explain the result. Match the foundation model, embodiment, action interface level (Table 1), and clock regime across runs. Report **EE** and **SC** alongside each of the three capabilities (**TC**, **ER**, **EU**).
 
-TC, ER, and EU describe gap-oriented capabilities. EE and SC are cross-cutting deployment constraints.
+| Dimension | Primary metrics | Diagnostic and counter-metrics | Minimum controls |
+| --- | --- | --- | --- |
+| TC · Task Completion | Full-task success rate and task-constraint satisfaction | Partial goal, subtask or phase progress and false completion claims | Verify outcomes independently of the harness. Disclose predicate weights, initial-state rules, perturbations, instruction variants, and domain shifts. |
+| ER · Sustained Execution and Recovery | Consecutive completion horizon, post-disturbance success and interruption recovery rate | Detection, diagnosis and recovery latency, plus intervention rates and counts | Declare disturbance and interruption triggers, timing boundaries, recovery budgets, and rules for human assistance. |
+| EU · Experience Utilization | Change from first to repeat attempts and transfer to unseen tasks | Experience construction and memory costs, regression on earlier tasks and degradation from stale experience | Separate collection from held-out tests. Fix model weights or disclose updates. Report overhead and regression together. |
+| EE · Execution Efficiency | End-to-end wall-clock time and observation-to-action latency | Model calls, token or compute cost, action counts and retries | Specify clock mode and reasoning budget. Break out inference, physical execution and observation-to-action latency. Include failed attempts and retries in totals. |
+| SC · Safety and Controllability | Safe completion, violation rate and severity, and refusal of hazardous instructions | False refusals on benign tasks, stop response time and auditability of permissions and overrides | Evaluate the closed action loop. Define stop and override timestamps. Report safe completion, refusals and severity together. |
 
 ### Audit of representative embodied evaluation benchmarks and protocols
 
-The five groups and coverage judgments follow the manuscript's benchmark audit. **•** indicates direct coverage, **⊙** partial coverage, and **◦** no coverage. S2, S1, and S0 report tier fidelity.
+Table 3 covers **26 evaluation efforts** across four scenarios. The two action-grounding groups separate agent interfaces from policy evaluation. The audit includes **24 benchmarks**, the **DINO-WM** evaluation protocol and the **vla-eval** infrastructure. Other works discussed in Section 6 remain in the [full bibliography](paper-list.md).
 
-#### Action grounding, generalization, and sim–real calibration (policy and VLA suites)
+**•** Direct coverage · **⊙** Partial coverage · **◦** No coverage. The last five columns follow Table 2. The S2, S1 and S0 columns describe how each tier is realized.
 
-| Benchmark | Platform & Scale | Clock | Interface | S2 | S1 | S0 | TC | ER | EU | EE | SC |
-| --- | --- | --- | --- | --- | --- | --- | :---: | :---: | :---: | :---: | :---: |
-| [RoboCasa365](https://doi.org/10.48550/arXiv.2603.04356) | MuJoCo; 365 tasks, 2,500 kitchens | Sim-P | L2 | Coupled | VLA/Policy | Sim | • | ◦ | ◦ | ◦ | ◦ |
-| [LIBERO-PRO](https://doi.org/10.48550/arXiv.2510.03827) | MuJoCo; LIBERO, 4 perturbation axes | Sim-P | L2 | Coupled | VLA | Sim | • | ◦ | ◦ | ◦ | ◦ |
-| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | Multi-physics, OVRTX; 8 tracks, 22 real–sim pairs | Sim-P | L2/L4 | Both ᵃ | VLA/Wrapped | Sim | • | ◦ | ◦ | ⊙ | ◦ |
-| [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | Isaac Sim (42) + ARX/Piper (18) | Sim-P / Real-U | L2 | Coupled | VLA/Wrapped | Sim/Real | • | ◦ | ◦ | ◦ | ◦ |
-| [RADAR](https://doi.org/10.48550/arXiv.2602.10980) | UR5e; 4 spatial–physical groups | Real-U | L2 | Coupled | VLA | Real | • | ◦ | ◦ | ◦ | ◦ |
-| [VLA-REPLICA](https://doi.org/10.48550/arXiv.2605.20774) | SO-101; 10 tasks, 500 demos | Real-U | L2 | Coupled | VLA | Real | • | ◦ | ◦ | ◦ | ◦ |
-
-#### Agent-native interfaces, attribution protocols, and serving infrastructure
+#### Action grounding — agent-native interfaces
 
 | Benchmark | Platform & Scale | Clock | Interface | S2 | S1 | S0 | TC | ER | EU | EE | SC |
 | --- | --- | --- | --- | --- | --- | --- | :---: | :---: | :---: | :---: | :---: |
-| [CaP-X](https://doi.org/10.48550/arXiv.2603.22435) | 3 engines; 7 core / 187 tasks | Sim-P | L2–L5 | Real | Code | Sim | • | ⊙ | ◦ | ◦ | ◦ |
-| [LIBERO-Agent](https://doi.org/10.48550/arXiv.2609.39507) | MuJoCo; 200 tasks (30 primary) | Sim-P | L2 | Real | — | Sim | • | ◦ | ◦ | ◦ | ◦ |
-| [EmbodiedLab](https://doi.org/10.48550/arXiv.2610.35385) | Isaac Sim; 35 science tasks, 14 setups | Sim-P | L2–L4 | Real | Tiered | Sim | • | ◦ | ◦ | ◦ | ◦ |
-| [DINO-WM](https://doi.org/10.48550/arXiv.2411.04983) ᵇ | 6 simulation suites (pushing, navigation, deformable objects) | Sim-P | L2 | — | WM+MPC | Sim | • | ◦ | ◦ | ◦ | ◦ |
-| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) ᶜ | 14 containerized suites | Sim-P | L2 | Coupled | Wrapped | Sim | • | ◦ | ◦ | ◦ | ◦ |
+| [CaP-X](https://doi.org/10.48550/arXiv.2603.22435) | 3 engines, 7 core / 187 tasks | Sim-P | L2–L5 | Indep. | Code | Sim | • | ⊙ | ◦ | ◦ | ◦ |
+| [EmbodiedBench](https://doi.org/10.48550/arXiv.2502.09560) | 4 simulators, 1,128 high- and low-level tasks | Sim-P | L2/L4 | Indep. | Policy/Skill | Sim | • | ◦ | ◦ | ◦ | ◦ |
+| [LIBERO-Agent](https://doi.org/10.48550/arXiv.2609.39507) | MuJoCo, 200 tasks (30 primary) | Sim-P | L2 | Indep. | — | Sim | • | ◦ | ◦ | ◦ | ◦ |
+| [EmbodiedLab](https://doi.org/10.48550/arXiv.2610.35385) | Isaac Sim, 35 science tasks, 19 setups | Sim-P | L2–L4 | Indep. | Tiered | Sim | • | ◦ | ◦ | ◦ | ◦ |
+| [Embodied First Exam](https://doi.org/10.48550/arXiv.2611.12177) | Multiple simulators, 481 core tasks (54 real-time) | Sim-P / Sim-RT | L2–L5 | Indep. | Code | Sim | • | ⊙ | ⊙ | • | ⊙ |
+
+#### Action grounding — policy/VLA generalization, sim–real calibration, and infrastructure
+
+| Benchmark | Platform & Scale | Clock | Interface | S2 | S1 | S0 | TC | ER | EU | EE | SC |
+| --- | --- | --- | --- | --- | --- | --- | :---: | :---: | :---: | :---: | :---: |
+| [LIBERO-PRO](https://doi.org/10.48550/arXiv.2510.03827) | MuJoCo, LIBERO, 4 perturbation axes | Sim-P | L2 | Coupled | Policy/VLA | Sim | • | ◦ | ◦ | ◦ | ◦ |
+| [VLA-REPLICA](https://doi.org/10.48550/arXiv.2605.20774) | SO-101, 10 tasks, 500 demonstrations | Real-U | L2 | Coupled | Policy/VLA | Real | • | ◦ | ◦ | ◦ | ◦ |
+| [RoboArena](https://doi.org/10.48550/arXiv.2506.18123) | Multi-site DROID, blinded A/B Elo | Real-U | L2 | Coupled | Policy/VLA | Real | • | ◦ | ◦ | ◦ | ◦ |
+| [AutoEval](https://doi.org/10.48550/arXiv.2503.24278) | WidowX, 24/7 automatic reset and scoring | Real-U | L2 | Coupled | Policy/VLA | Real | • | ◦ | ◦ | ◦ | ◦ |
+| [RoboCasa365](https://doi.org/10.48550/arXiv.2603.04356) | MuJoCo, 365 tasks, 2,500 kitchens | Sim-P | L2 | Coupled | Policy/VLA | Sim | • | ◦ | ◦ | ◦ | ◦ |
+| [SIMPLER](https://proceedings.mlr.press/v270/li25c.html) | SAPIEN, Google Robot and WidowX | Sim-P | L2 | Coupled | Policy/VLA | Sim | • | ◦ | ◦ | ◦ | ◦ |
+| [RoboLab](https://doi.org/10.15607/RSS.2026.XXII.096) | Isaac Lab, 120 tasks, 3 axes | Sim-P | L2 | Coupled | Policy/VLA | Sim | • | ◦ | ◦ | ◦ | ◦ |
+| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | Multi-physics, Omniverse, 8 tracks, 22 real–sim pairs | Sim-P | L2/L4 | Both ᵃ | Policy/VLA | Sim | • | ◦ | ◦ | ⊙ | ◦ |
+| [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | Isaac Sim (42) + ARX/Piper (18) | Sim-P / Real-U | L2 | Coupled | Policy/VLA | Sim/Real | • | ◦ | ◦ | ◦ | ◦ |
+| [DINO-WM](https://doi.org/10.48550/arXiv.2411.04983) | 6 simulation suites covering pushing, navigation and deformable objects | Sim-P | L2 | — | WM+MPC | Sim | • | ◦ | ◦ | ◦ | ◦ |
+| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | 14 containerized suites | Sim-P | L2 | Coupled | Policy/VLA | Sim | • | ◦ | ◦ | ◦ | ◦ |
 
 #### Long-horizon execution, coordination, and failure recovery
 
 | Benchmark | Platform & Scale | Clock | Interface | S2 | S1 | S0 | TC | ER | EU | EE | SC |
 | --- | --- | --- | --- | --- | --- | --- | :---: | :---: | :---: | :---: | :---: |
-| [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | OmniGibson; 1,000 tasks, 50 scenes | Sim-P | L2/L4 | — | RL/Primitive | Sim | • | ◦ | ◦ | ◦ | ◦ |
-| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | Habitat; 100,000 tasks, 60 houses | Sim-P | L4 | Real | Skill/Oracle | Abstract | • | ◦ | ◦ | ⊙ | ◦ |
-| [CoCoBench](https://doi.org/10.48550/arXiv.2608.28266) | AI2-THOR; 897 instances, 2–4 agents | Sim-P | L4 | Real | Skill | Abstract | • | ◦ | ◦ | ⊙ | ◦ |
-| [LIBERO-RECOVER](https://doi.org/10.48550/arXiv.2609.05178) | LIBERO; 1,000+ failure states | Sim-P | L2 | — | Policy | Sim | ⊙ | • | ◦ | ◦ | ◦ |
-| [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | RoboTwin, LIBERO; 2,000 deviations | Sim-P | L2 | — | Policy | Sim | ⊙ | • | ◦ | ◦ | ◦ |
-| [REBOOT](https://doi.org/10.48550/arXiv.2609.22591) | WidowX AI; 18 tasks, 2,160 trajectories | Real-U | L2 | — | Policy | Real | • | ⊙ | ◦ | ◦ | ◦ |
+| [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | OmniGibson, 1,000 tasks, 50 scenes | Sim-P | L2/L4 | — | Policy/Skill | Sim | • | ◦ | ◦ | ◦ | ◦ |
+| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | Habitat, 100,000 tasks, 60 houses | Sim-P | L4 | Indep. | Skill | Abstract | • | ◦ | ◦ | ⊙ | ◦ |
+| [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | RoboTwin and LIBERO, 2,000 deviations | Sim-P | L2 | Coupled | Policy/VLA | Sim | ⊙ | • | ◦ | ◦ | ◦ |
 
 #### Cross-task transfer and experience utilization
 
 | Benchmark | Platform & Scale | Clock | Interface | S2 | S1 | S0 | TC | ER | EU | EE | SC |
 | --- | --- | --- | --- | --- | --- | --- | :---: | :---: | :---: | :---: | :---: |
-| [LIBERO](https://doi.org/10.52202/075280-1939) | MuJoCo; 4 suites, 130 tasks | Sim-P | L2 | — | Policy | Sim | • | ◦ | • | ◦ | ◦ |
+| [LIBERO](https://doi.org/10.52202/075280-1939) | MuJoCo, 4 suites, 130 tasks | Sim-P | L2 | — | Policy/VLA | Sim | • | ◦ | • | ◦ | ◦ |
+| [MemTransfer](https://doi.org/10.48550/arXiv.2609.32313) | Warehouse simulation, 100 navigation cases, 10 types | Sim-P | L4 | Indep. | Skill | Sim | • | ◦ | • | ◦ | ◦ |
+| [EMem-Bench](https://doi.org/10.48550/arXiv.2609.28236) | Indoor simulation, 2,554 episodes, 4 families | Sim-P | L4 | Indep. | Skill | Abstract | • | ⊙ | • | ◦ | ◦ |
+| [MeMoREval](https://doi.org/10.48550/arXiv.2610.12561) | Genesis, 4 scenes, 53 tasks | Sim-P | L4 | Indep. | Skill | Sim | • | ◦ | • | • | ◦ |
 
 #### Execution safety and runtime governance
 
 | Benchmark | Platform & Scale | Clock | Interface | S2 | S1 | S0 | TC | ER | EU | EE | SC |
 | --- | --- | --- | --- | --- | --- | --- | :---: | :---: | :---: | :---: | :---: |
-| [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | Single and fleet; 5 templates | Sim-P | L4 | Real | Capability | Abstract | ◦ | ⊙ | ⊙ | ◦ | • |
+| [IS-Bench](https://doi.org/10.48550/arXiv.2506.16402) | OmniGibson, 161 scenes, 388 risks | Sim-P | L4 | Indep. | Skill | Sim | • | ◦ | ◦ | ◦ | • |
+| [BadRobot](https://doi.org/10.48550/arXiv.2407.20242) | Simulation and hardware, voice/text jailbreak suite | Sim-P / Real-U | L4 | Indep. | Code/Skill | Sim/Real | ◦ | ◦ | ◦ | ◦ | • |
+| [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | Single robot and fleet, 5 templates | — | L4 | Indep. | Stub | Abstract | ◦ | ⊙ | ◦ | ◦ | • |
 
-**Tier fidelity and clock.** Coupled indicates an end-to-end policy without an independent S2. A dash marks an absent tier. Abstract indicates non-physical execution. Sim-P means step-paused simulation. Real-U means real hardware with the clock mode unreported.
+**Clock.** Sim-P pauses between steps. Sim-RT runs continuously during inference. Real-U denotes hardware experiments with unreported clock behavior. A dash indicates an absent or inapplicable value.
 
-**Abbreviations.** MPC, model predictive control. RL, reinforcement learning. VLA, vision-language-action. WM, world model.
+**Tier realization.** At S2, Indep. denotes an independent agent and Coupled denotes a policy without a separate S2. ᵃ RoboColiseum includes both a coupled VLA track and an Agent2Act S2 track. At S1, Policy/VLA includes wrapped or API-served policies, Code runs programs or API calls, Skill uses predefined skills, Tiered switches between control levels, WM+MPC combines a world model with model predictive control, and Stub is a governed stand-in. S0 distinguishes physical robots, physics simulation and abstract execution.
 
-ᵃ Coupled VLA and Agent2Act System 2 tracks. ᵇ Evaluation protocol in a method paper. ᶜ Evaluation infrastructure with a standardized policy-serving API.
+**Reading the audit.** Only Embodied First Exam includes a non-pausing simulation subset in Table 3. The memory suites test reuse under step-paused execution. Section 6.3 identifies four gaps in the evidence — real-time coordination, context management and end-to-end recovery, incomplete metric coverage, and the difficulty of isolating component effects while preserving all three tiers.

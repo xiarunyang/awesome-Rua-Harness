@@ -2,31 +2,31 @@
 
 [Survey homepage](README.md) · [Evaluation](evaluation.md)
 
-All **212 works** are organized by survey topic. Expand an entry to read its English and Chinese notes.
+All **252 works** are organized by survey topic. Expand an entry to read its English and Chinese notes.
 
-本页按综述主题整理全部 **212 条文献与背景资料**，点击标题可展开中英文导读。
+本页按综述主题整理全部 **252 条文献与背景资料**，点击标题可展开中英文导读。
 
 ## Table of Contents
 
-- [Foundations and analytical framework](#foundations-and-analytical-framework) (39)
-  - [Cognitive foundations and agent architectures](#cognitive-foundations-and-agent-architectures) (3)
+- [Foundations and analytical framework](#foundations-and-analytical-framework) (41)
+  - [Cognitive foundations and agent architectures](#cognitive-foundations-and-agent-architectures) (5)
   - [Robotics and generalist models](#robotics-and-generalist-models) (36)
-- [Interaction interfaces and action grounding](#interaction-interfaces-and-action-grounding) (63)
-  - [Action interfaces and execution contracts](#action-interfaces-and-execution-contracts) (45)
+- [Interaction interfaces and action grounding](#interaction-interfaces-and-action-grounding) (67)
+  - [Action interfaces and execution contracts](#action-interfaces-and-execution-contracts) (49)
   - [Perception and observation contracts](#perception-and-observation-contracts) (18)
-- [Runtime orchestration and task continuity](#runtime-orchestration-and-task-continuity) (32)
-  - [State and context organization](#state-and-context-organization) (10)
-  - [Scheduling and skill handoffs](#scheduling-and-skill-handoffs) (8)
-  - [Monitoring, safety, and recovery](#monitoring-safety-and-recovery) (14)
-- [Experience reuse and continual learning](#experience-reuse-and-continual-learning) (46)
-  - [Experience representation, storage, and retrieval](#experience-representation-storage-and-retrieval) (12)
-  - [Harness adaptation and capability evolution](#harness-adaptation-and-capability-evolution) (13)
-  - [Training data and feedback loops](#training-data-and-feedback-loops) (21)
-- [Evaluation benchmarks and protocols](#evaluation-benchmarks-and-protocols) (32)
-  - [Grounding, generalization, and simulation-to-real evaluation](#grounding-generalization-and-simulation-to-real-evaluation) (10)
-  - [Interfaces, serving, and timing](#interfaces-serving-and-timing) (7)
-  - [Long-horizon coordination, recovery, and knowledge transfer](#long-horizon-coordination-recovery-and-knowledge-transfer) (10)
-  - [Safety and governance](#safety-and-governance) (5)
+- [Runtime orchestration and task continuity](#runtime-orchestration-and-task-continuity) (46)
+  - [State and context organization](#state-and-context-organization) (11)
+  - [Scheduling and skill handoffs](#scheduling-and-skill-handoffs) (12)
+  - [Monitoring, safety, and recovery](#monitoring-safety-and-recovery) (23)
+- [Experience reuse and continual learning](#experience-reuse-and-continual-learning) (52)
+  - [Experience representation, storage, and retrieval](#experience-representation-storage-and-retrieval) (14)
+  - [Harness adaptation and capability evolution](#harness-adaptation-and-capability-evolution) (18)
+  - [Training data and feedback loops](#training-data-and-feedback-loops) (20)
+- [Evaluation benchmarks and protocols](#evaluation-benchmarks-and-protocols) (46)
+  - [Grounding, generalization, and simulation-to-real evaluation](#grounding-generalization-and-simulation-to-real-evaluation) (15)
+  - [Interfaces, serving, and timing](#interfaces-serving-and-timing) (11)
+  - [Long-horizon coordination, recovery, and knowledge transfer](#long-horizon-coordination-recovery-and-knowledge-transfer) (12)
+  - [Safety and governance](#safety-and-governance) (8)
 
 ## Foundations and analytical framework
 
@@ -53,6 +53,22 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">ReAct interleaves reasoning traces with actions and feeds observations back into subsequent decisions. It is a useful general-agent precedent for connecting planning and execution feedback.</td><td valign="top">ReAct 将推理过程与动作交替执行，并把观测送回后续决策，是连接规划与执行反馈的通用智能体参照。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Embodied Agentic Harnesses for Physical Intelligence: A Survey (2026) <a href="https://doi.org/10.31224/8297">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Huang and colleagues describe the harness as a runtime control plane. It coordinates capability calls, monitors their effects, and manages interventions while the robot acts.</td><td valign="top">Huang 等将 Harness 视为运行时控制层，负责协调能力调用、监测执行效果，并在机器人行动期间管理干预。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Where the Harness Meets the Physical World: A Survey of the Physical Agentic Harness (2026) <a href="https://liyang.page/paper/ly26p1/">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Zeng and colleagues examine how a physical agent maintains task and execution state across model calls. The distinction matters when a skill finishes but its intended effect still needs verification.</td><td valign="top">Zeng 等讨论物理智能体如何在多次模型调用之间维护任务状态与执行状态。技能结束后，系统仍需核实预期的物理效果。</td></tr></tbody>
 </table>
 </details>
 
@@ -115,166 +131,6 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control (2023) <a href="https://doi.org/10.48550/arXiv.2307.15818">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">RT-2 treats robot actions as tokens and co-trains a vision-language model on robot trajectories and web-scale vision-language examples. It provides a reference point for what semantic transfer an end-to-end policy can inherit before a harness adds runtime verification or recovery.</td><td valign="top">RT-2 把机器人动作表示为 token，使用机器人轨迹和互联网视觉语言样本共同训练模型。它有助于区分端到端策略能够继承的语义迁移能力，以及外围运行时需要补足的验证与恢复能力。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>OpenVLA: An Open-Source Vision-Language-Action Model (2024) <a href="https://doi.org/10.48550/arXiv.2406.09246">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">OpenVLA is an open 7B vision-language-action model trained on robot demonstrations from Open X-Embodiment. It conditions on images and language instructions and predicts discretized robot actions, with downstream fine-tuning for new setups. It provides a model-level baseline for asking which functions are already captured by a learned action policy and which require explicit coordination, execution monitoring, or recovery around it.</td><td valign="top">OpenVLA 是一个开放的 70 亿参数视觉语言动作模型，利用 Open X-Embodiment 的机器人示范训练。它根据图像和语言指令预测离散化的机器人动作，并可面向新设置微调。作为模型层的对照，它有助于分析哪些能力已被动作策略学到，哪些仍要由外围运行时提供协调、执行监测或恢复。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>π₀: A Vision-Language-Action Flow Model for General Robot Control (2025) <a href="https://doi.org/10.15607/RSS.2025.XXI.010">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">π₀ generates continuous robot action sequences with a flow-based vision-language-action policy trained across robot data. It provides a model-level baseline for comparing scheduling and validation layers.</td><td valign="top">π₀ 使用基于流匹配的视觉–语言–动作策略生成连续动作序列，可作为比较外部调度与结果验证机制的模型基线。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>FAST: Efficient Action Tokenization for Vision-Language-Action Models (2025) <a href="https://doi.org/10.15607/RSS.2025.XXI.012">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">FAST compresses continuous action chunks with a frequency-domain representation before tokenization. It targets action sequence length and the inference cost of autoregressive VLAs.</td><td valign="top">FAST 在离散成 token 前用频域表征压缩连续动作块，主要处理动作序列长度和自回归 VLA 的推理成本。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>π₀.₅: A Vision-Language-Action Model with Open-World Generalization (2025) <a href="https://doi.org/10.48550/arXiv.2504.16054">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">π₀.₅ combines heterogeneous training data to improve policy transfer to unfamiliar environments. The survey can use it to distinguish model generalization from runtime recovery.</td><td valign="top">π₀.₅ 用异构训练数据促进策略迁移到陌生环境，可用于区分模型泛化能力与外围运行时的恢复能力。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>Learning Interactive Real-World Simulators (2024) <a href="https://doi.org/10.48550/arXiv.2310.06114">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Studies learning an interactive simulator that predicts how observations evolve under different actions. It offers a model-based alternative for testing candidate decisions before acting.</td><td valign="top">研究学习可交互的仿真模型，预测不同动作所引起的观测变化，为实际执行前检验候选决策提供一种模型化途径。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>DINO-WM: World Models on Pre-Trained Visual Features Enable Zero-Shot Planning (2025) <a href="https://doi.org/10.48550/arXiv.2411.04983">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">DINO-WM predicts future states in pretrained visual feature space and uses that predictor for planning. It demonstrates how a world model and a planner can be evaluated together on simulated tasks.</td><td valign="top">DINO-WM 在预训练视觉特征空间预测未来状态，并用预测结果规划。该工作展示了如何在仿真任务中联合评测世界模型与规划器。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (2023) <a href="https://doi.org/10.15607/RSS.2023.XIX.016">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Introduces Action Chunking with Transformers for fine-grained bimanual manipulation using low-cost hardware. The interface emits short action sequences, making timing and overlap relevant at deployment.</td><td valign="top">用低成本硬件研究精细双臂操作，并用 Transformer 一次预测动作块。部署时需要处理动作序列的时序与重叠。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>Open X-Embodiment: Robotic Learning Datasets and RT-X Models (2024) <a href="https://doi.org/10.1109/ICRA57147.2024.10611477">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Aggregates robot datasets across embodiments and studies training RT-X policies from them. It provides a basis for studying transfer and the need to align observation and action conventions.</td><td valign="top">汇集跨本体机器人数据并研究 RT-X 策略训练，为分析跨本体迁移和观测、动作约定的对齐需求提供依据。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset (2024) <a href="https://doi.org/10.15607/RSS.2024.XX.050">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">DROID collects diverse real-world manipulation demonstrations outside a single laboratory setup. It is a source for studying training coverage and the gap between datasets and prospective deployment.</td><td valign="top">DROID 收集多个实际场景中的机器人操作示范，可用于分析训练数据的覆盖面，以及数据采集条件与未来部署之间的差异。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond (2026) <a href="https://doi.org/10.48550/arXiv.2609.24170">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Reports early robot-policy evaluations of GPT-6 Astra, including RoboDojo. It is relevant when comparing the same general-purpose model under different robot interfaces and task conditions.</td><td valign="top">报告 GPT-6 Astra 作为机器人策略的早期评测，包括 RoboDojo。可用于讨论同一通用模型在不同机器人接口和任务条件下的表现。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>Astranomy: An Empirical Study of GPT-6 Astra as a Native Robot Policy (2026) <a href="https://research.nvidia.com/labs/srl/projects/astranomy/">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Studies GPT-6 Astra as a native robot policy. It provides an empirical reference for separating what a model can output from what the robot interface and execution loop contribute.</td><td valign="top">研究 GPT-6 Astra 直接作为机器人策略的表现，为区分模型输出能力与机器人接口、执行闭环的贡献提供实验参照。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>Envisioning Agentic Robotics: A New Era of Robotic Systems (2026) <a href="https://doi.org/10.48550/arXiv.2611.18359">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Organizes robotic systems into task-level reasoning, execution of delegated skills, and continuous low-level control. The survey adopts this functional separation to locate context construction, capability dispatch, and state updates. It also makes clear which layer is independently present in a system or benchmark.</td><td valign="top">这项工作把机器人系统拆成任务级推理、委派技能执行和连续低层控制。综述据此定位上下文构建、能力派发与状态更新，也用这套层级判断系统或基准是否真正包含独立的高层推理。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds (2026) <a href="https://roboprobe.org/blog/self-improving-embodied-agents/">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Examines how self-improving embodied agents move from virtual tasks toward real-world deployment. Its relevance is the transfer of experience and the need to retest learned behavior under physical constraints.</td><td valign="top">讨论具身智能体如何从虚拟任务迁移至真实环境并持续改进，重点关联经验转移和物理条件下的再验证。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>Robotic Control via Embodied Chain-of-Thought Reasoning (2025) <a href="https://proceedings.mlr.press/v270/zawalski25a.html">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Embodied chain-of-thought conditions robot action generation on intermediate embodied reasoning. It studies whether explicit reasoning grounded in objects, spatial relations, and actions can help a robot policy generalize.</td><td valign="top">具身思维链让机器人动作生成以中间具身推理为条件，研究把物体、空间关系及动作显式纳入推理能否改善策略泛化。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots (2025) <a href="https://doi.org/10.48550/arXiv.2503.14734">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">GR00T N1 is an open foundation model for generalist humanoid robots. It provides a model baseline for studying how high-level interpretation and lower-level action generation are coordinated in humanoid control.</td><td valign="top">GR00T N1 是面向通用人形机器人的开放基础模型，可作为考察高层理解与低层动作生成如何在控制中协调的模型基线。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>RT-1: Robotics Transformer for Real-World Control at Scale (2023) <a href="https://doi.org/10.15607/RSS.2023.XIX.025">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">RT-1 trains a transformer for real-world robot control on a large set of demonstrations. It provides an early baseline for conditioning a reusable manipulation policy on images and natural-language instructions.</td><td valign="top">RT-1 用规模化真机示范训练机器人控制 Transformer，是用图像和自然语言指令驱动同一操作策略的早期基线。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>Octo: An Open-Source Generalist Robot Policy (2024) <a href="https://doi.org/10.15607/RSS.2024.XX.090">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Octo is an open generalist robot policy trained on diverse robot data. It provides a baseline for adapting pretrained policies across tasks and hardware without rebuilding the policy from scratch.</td><td valign="top">Octo 基于多样化机器人数据训练开放通用策略，可作为将预训练策略适配到不同任务和硬件的基线。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>TwinBrainVLA: Unleashing the Potential of Generalist VLMs for Embodied Tasks via Asymmetric Mixture-of-Transformers (2026) <a href="https://aclanthology.org/2026.findings-emnlp.217/">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">TwinBrainVLA freezes a general vision-language stream and trains a separate stream for embodied control. The asymmetric design separates semantic competence from robot specialization within the model architecture.</td><td valign="top">TwinBrainVLA 冻结通用视觉语言分支，并训练单独的具身控制分支，在同一模型架构内用非对称设计分开语义能力与机器人控制专长。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>LangForce: Bayesian Decomposition of Vision Language Action Models via Latent Action Queries (2026) <a href="https://proceedings.mlr.press/v306/lian26d.html">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">LangForce decomposes vision-language-action prediction through latent action queries. It is useful for studying how a model can connect semantic representations to control without exposing every detail in a textual plan.</td><td valign="top">LangForce 用潜在动作查询分解视觉–语言–动作预测，可用于研究模型如何把语义表征与控制相连，而无需在文本计划中显式表示所有细节。</td></tr></tbody>
-</table>
-</details>
-
-<details>
 <summary>MiMo-Embodied: X-Embodied Foundation Model Technical Report (2025) <a href="https://doi.org/10.48550/arXiv.2511.16518">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -287,14 +143,6 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">RoboBrain 2.5 addresses spatial depth and temporal information in embodied reasoning. It is relevant to scene understanding when a robot must reason from evolving observations.</td><td valign="top">RoboBrain 2.5 关注具身推理中的空间深度和时间信息，适合讨论机器人如何依据持续变化的观测理解场景。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>Cosmos 3: Omnimodal World Models for Physical AI (2026) <a href="https://doi.org/10.48550/arXiv.2606.02800">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Cosmos 3 describes omnimodal world models for physical AI. It belongs with predictive components that model multiple kinds of observations and can inform planning or training.</td><td valign="top">Cosmos 3 研究面向物理 AI 的全模态世界模型，属于可对多种观测建模、为规划或训练提供预测的组件。</td></tr></tbody>
 </table>
 </details>
 
@@ -346,6 +194,173 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </table>
 </details>
 
+<details>
+<summary>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control (2023) <a href="https://doi.org/10.48550/arXiv.2307.15818">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">RT-2 treats robot actions as tokens and co-trains a vision-language model on robot trajectories and web-scale vision-language examples. It provides a reference point for what semantic transfer an end-to-end policy can inherit before a harness adds runtime verification or recovery.</td><td valign="top">RT-2 把机器人动作表示为 token，使用机器人轨迹和互联网视觉语言样本共同训练模型。它有助于区分端到端策略能够继承的语义迁移能力，以及外围运行时需要补足的验证与恢复能力。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>OpenVLA: An Open-Source Vision-Language-Action Model (2024) <a href="https://doi.org/10.48550/arXiv.2406.09246">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">OpenVLA is an open 7B vision-language-action model trained on robot demonstrations from Open X-Embodiment. It conditions on images and language instructions and predicts discretized robot actions, with downstream fine-tuning for new setups. It provides a model-level baseline for asking which functions are already captured by a learned action policy and which require explicit coordination, execution monitoring, or recovery around it.</td><td valign="top">OpenVLA 是一个开放的 70 亿参数视觉语言动作模型，利用 Open X-Embodiment 的机器人示范训练。它根据图像和语言指令预测离散化的机器人动作，并可面向新设置微调。作为模型层的对照，它有助于分析哪些能力已被动作策略学到，哪些仍要由外围运行时提供协调、执行监测或恢复。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>π₀: A Vision-Language-Action Flow Model for General Robot Control (2025) <a href="https://doi.org/10.15607/RSS.2025.XXI.010">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">π₀ generates continuous robot action sequences with a flow-based vision-language-action policy trained across robot data. It provides a model-level baseline for comparing scheduling and validation layers.</td><td valign="top">π₀ 使用基于流匹配的视觉–语言–动作策略生成连续动作序列，可作为比较外部调度与结果验证机制的模型基线。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>FAST: Efficient Action Tokenization for Vision-Language-Action Models (2025) <a href="https://doi.org/10.15607/RSS.2025.XXI.012">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">FAST compresses continuous action chunks with a frequency-domain representation before tokenization. It targets action sequence length and the inference cost of autoregressive VLAs.</td><td valign="top">FAST 在离散成 token 前用频域表征压缩连续动作块，主要处理动作序列长度和自回归 VLA 的推理成本。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>π₀.₅: A Vision-Language-Action Model with Open-World Generalization (2025) <a href="https://doi.org/10.48550/arXiv.2504.16054">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">π₀.₅ combines heterogeneous training data to improve policy transfer to unfamiliar environments. The survey can use it to distinguish model generalization from runtime recovery.</td><td valign="top">π₀.₅ 用异构训练数据促进策略迁移到陌生环境，可用于区分模型泛化能力与外围运行时的恢复能力。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots (2025) <a href="https://doi.org/10.48550/arXiv.2503.14734">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">GR00T N1 is an open foundation model for generalist humanoid robots. It provides a model baseline for studying how high-level interpretation and lower-level action generation are coordinated in humanoid control.</td><td valign="top">GR00T N1 是面向通用人形机器人的开放基础模型，可作为考察高层理解与低层动作生成如何在控制中协调的模型基线。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Learning Interactive Real-World Simulators (2024) <a href="https://doi.org/10.48550/arXiv.2310.06114">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Studies learning an interactive simulator that predicts how observations evolve under different actions. It offers a model-based alternative for testing candidate decisions before acting.</td><td valign="top">研究学习可交互的仿真模型，预测不同动作所引起的观测变化，为实际执行前检验候选决策提供一种模型化途径。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>DINO-WM: World Models on Pre-Trained Visual Features Enable Zero-Shot Planning (2025) <a href="https://doi.org/10.48550/arXiv.2411.04983">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">DINO-WM predicts future visual features for planning. Its evaluation protocol separates the contribution of the predictor from that of the planner across six simulation suites.</td><td valign="top">DINO-WM 预测未来视觉特征以支持规划。其评测协议在六套仿真任务中区分预测器和规划器各自的贡献。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Cosmos 3: Omnimodal World Models for Physical AI (2026) <a href="https://doi.org/10.48550/arXiv.2606.02800">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Cosmos 3 describes omnimodal world models for physical AI. It belongs with predictive components that model multiple kinds of observations and can inform planning or training.</td><td valign="top">Cosmos 3 研究面向物理 AI 的全模态世界模型，属于可对多种观测建模、为规划或训练提供预测的组件。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (2023) <a href="https://doi.org/10.15607/RSS.2023.XIX.016">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Introduces Action Chunking with Transformers for fine-grained bimanual manipulation using low-cost hardware. The interface emits short action sequences, making timing and overlap relevant at deployment.</td><td valign="top">用低成本硬件研究精细双臂操作，并用 Transformer 一次预测动作块。部署时需要处理动作序列的时序与重叠。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Robotic Control via Embodied Chain-of-Thought Reasoning (2025) <a href="https://proceedings.mlr.press/v270/zawalski25a.html">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Embodied chain-of-thought conditions robot action generation on intermediate embodied reasoning. It studies whether explicit reasoning grounded in objects, spatial relations, and actions can help a robot policy generalize.</td><td valign="top">具身思维链让机器人动作生成以中间具身推理为条件，研究把物体、空间关系及动作显式纳入推理能否改善策略泛化。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>TwinBrainVLA: Unleashing the Potential of Generalist VLMs for Embodied Tasks via Asymmetric Mixture-of-Transformers (2026) <a href="https://aclanthology.org/2026.findings-emnlp.217/">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">TwinBrainVLA freezes a general vision-language stream and trains a separate stream for embodied control. The asymmetric design separates semantic competence from robot specialization within the model architecture.</td><td valign="top">TwinBrainVLA 冻结通用视觉语言分支，并训练单独的具身控制分支，在同一模型架构内用非对称设计分开语义能力与机器人控制专长。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>LangForce: Bayesian Decomposition of Vision Language Action Models via Latent Action Queries (2026) <a href="https://proceedings.mlr.press/v306/lian26d.html">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">LangForce decomposes vision-language-action prediction through latent action queries. It is useful for studying how a model can connect semantic representations to control without exposing every detail in a textual plan.</td><td valign="top">LangForce 用潜在动作查询分解视觉–语言–动作预测，可用于研究模型如何把语义表征与控制相连，而无需在文本计划中显式表示所有细节。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Open X-Embodiment: Robotic Learning Datasets and RT-X Models (2024) <a href="https://doi.org/10.1109/ICRA57147.2024.10611477">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Aggregates robot datasets across embodiments and studies training RT-X policies from them. It provides a basis for studying transfer and the need to align observation and action conventions.</td><td valign="top">汇集跨本体机器人数据并研究 RT-X 策略训练，为分析跨本体迁移和观测、动作约定的对齐需求提供依据。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset (2024) <a href="https://doi.org/10.15607/RSS.2024.XX.120">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">DROID collects diverse real-world manipulation demonstrations outside a single laboratory setup. It is a source for studying training coverage and the gap between datasets and prospective deployment.</td><td valign="top">DROID 收集多个实际场景中的机器人操作示范，可用于分析训练数据的覆盖面，以及数据采集条件与未来部署之间的差异。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond (2026) <a href="https://doi.org/10.48550/arXiv.2609.24170">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Reports early robot-policy evaluations of GPT-6 Astra, including RoboDojo. It is relevant when comparing the same general-purpose model under different robot interfaces and task conditions.</td><td valign="top">报告 GPT-6 Astra 作为机器人策略的早期评测，包括 RoboDojo。可用于讨论同一通用模型在不同机器人接口和任务条件下的表现。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Astranomy: An Empirical Study of GPT-6 Astra as a Native Robot Policy (2026) <a href="https://research.nvidia.com/labs/srl/projects/astranomy/">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Studies GPT-6 Astra as a native robot policy. It provides an empirical reference for separating what a model can output from what the robot interface and execution loop contribute.</td><td valign="top">研究 GPT-6 Astra 直接作为机器人策略的表现，为区分模型输出能力与机器人接口、执行闭环的贡献提供实验参照。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Envisioning Agentic Robotics: A New Era of Robotic Systems (2026) <a href="https://doi.org/10.48550/arXiv.2611.18359">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Organizes robotic systems into task-level reasoning, execution of delegated skills, and continuous low-level control. The survey adopts this functional separation to locate context construction, capability dispatch, and state updates. It also makes clear which layer is independently present in a system or benchmark.</td><td valign="top">这项工作把机器人系统拆成任务级推理、委派技能执行和连续低层控制。综述据此定位上下文构建、能力派发与状态更新，也用这套层级判断系统或基准是否真正包含独立的高层推理。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds (2026) <a href="https://roboprobe.org/blog/self-improving-embodied-agents/">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Examines how self-improving embodied agents move from virtual tasks toward real-world deployment. Its relevance is the transfer of experience and the need to retest learned behavior under physical constraints.</td><td valign="top">讨论具身智能体如何从虚拟任务迁移至真实环境并持续改进，重点关联经验转移和物理条件下的再验证。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>RT-1: Robotics Transformer for Real-World Control at Scale (2023) <a href="https://doi.org/10.15607/RSS.2023.XIX.025">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">RT-1 trains a transformer for real-world robot control on a large set of demonstrations. It provides an early baseline for conditioning a reusable manipulation policy on images and natural-language instructions.</td><td valign="top">RT-1 用规模化真机示范训练机器人控制 Transformer，是用图像和自然语言指令驱动同一操作策略的早期基线。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Octo: An Open-Source Generalist Robot Policy (2024) <a href="https://doi.org/10.15607/RSS.2024.XX.090">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Octo is an open generalist robot policy trained on diverse robot data. It provides a baseline for adapting pretrained policies across tasks and hardware without rebuilding the policy from scratch.</td><td valign="top">Octo 基于多样化机器人数据训练开放通用策略，可作为将预训练策略适配到不同任务和硬件的基线。</td></tr></tbody>
+</table>
+</details>
 
 ## Interaction interfaces and action grounding
 
@@ -384,7 +399,7 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14\% Higher Success Rate but 65\% Fewer Tokens (2026) <a href="https://doi.org/10.48550/arXiv.2610.01939">[Paper]</a></summary>
+<summary>Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success Rate but 65% Fewer Tokens (2026) <a href="https://doi.org/10.48550/arXiv.2610.01939">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">The survey discusses PyRUA-Lean as a persistent Python runtime that exposes robot primitives, perception tools, and visuomotor policies through callable interfaces. The model receives requested observations rather than a continuous dump of all available state. This case connects API design, observation bandwidth, and inference cost in a robot-use agent.</td><td valign="top">综述以 PyRUA-Lean 为例说明持久 Python 运行时如何把机器人动作原语、感知工具和视觉动作策略封装成可调用接口，并按需返回观测。这个案例把 API 粒度、观测带宽与 robot-use agent 的推理成本联系起来。</td></tr></tbody>
@@ -576,6 +591,22 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
+<summary>RegenHarness: A Robot Agent Harness with Evidence-Gated Recursive Self-Improvement (2026) <a href="https://doi.org/10.48550/arXiv.2609.27612">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">RegenHarness uses execution evidence to gate changes made during recursive self-improvement. It illustrates placing verification between a proposed capability update and its deployment.</td><td valign="top">RegenHarness 用执行证据把关递归自改进产生的改动，将验证置于候选能力更新与部署之间。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>DynaHarness: A Dynamic Physical Harness for Self-Evolving Robot Agents (2026) <a href="https://doi.org/10.48550/arXiv.2609.40306">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">DynaHarness studies a physical runtime that can change as its agent acquires capabilities. It provides a case for examining which interfaces must remain stable as orchestration evolves.</td><td valign="top">DynaHarness 研究随智能体能力增长而变化的物理运行时，可用于考察编排更新时哪些接口必须保持稳定。</td></tr></tbody>
+</table>
+</details>
+
+<details>
 <summary>cuRobo: Parallelized Collision-Free Robot Motion Generation (2023) <a href="https://doi.org/10.1109/ICRA48891.2023.10160765">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -608,10 +639,10 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>Make π₀.₅ Learn to Call Astra for Reliable Robot Manipulation (2026) <a href="https://doi.org/10.48550/arXiv.2610.14117">[Paper]</a></summary>
+<summary>PICA: Make π₀.₅ Learn to Call Astra for Reliable and Efficient Robot Manipulation (2026) <a href="https://doi.org/10.48550/arXiv.2610.14117">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Trains a VLA to call a deliberative model when needed during manipulation. This reverses the typical top-down tool call and provides an example of escalation from fast control to slower reasoning.</td><td valign="top">训练 VLA 在操作需要时调用较慢的推理模型，将通常的自上而下调用反过来，展示了快速控制向高层推理升级的机制。</td></tr></tbody>
+<tbody><tr><td valign="top">PICA trains a 50 Hz VLA to call Astra when it needs help with recovery. The fast policy decides when to bring slower visual reasoning into the control loop.</td><td valign="top">PICA 让以 50 Hz 运行的 VLA 在需要恢复时主动调用 Astra，由快速策略决定何时引入较慢的视觉推理。</td></tr></tbody>
 </table>
 </details>
 
@@ -632,18 +663,18 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>RegenHarness: A Robot Agent Harness with Evidence-Gated Recursive Self-Improvement (2026) <a href="https://doi.org/10.48550/arXiv.2609.27612">[Paper]</a></summary>
+<summary>Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces (2026) <a href="https://arxiv.org/abs/2612.18627">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">RegenHarness uses execution evidence to gate changes made during recursive self-improvement. It illustrates placing verification between a proposed capability update and its deployment.</td><td valign="top">RegenHarness 用执行证据把关递归自改进产生的改动，将验证置于候选能力更新与部署之间。</td></tr></tbody>
+<tbody><tr><td valign="top">Lento 1.0 limits the actions and observations exposed to a robot-use agent. Its interface illustrates how the choice of feedback affects what the agent can correct during execution.</td><td valign="top">Lento 1.0 精简机器人智能体可用的动作和观测接口，展示了反馈内容如何影响智能体在执行中发现并纠正偏差的能力。</td></tr></tbody>
 </table>
 </details>
 
 <details>
-<summary>DynaHarness: A Dynamic Physical Harness for Self-Evolving Robot Agents (2026) <a href="https://doi.org/10.48550/arXiv.2609.40306">[Paper]</a></summary>
+<summary>PLAMI: Efficient Robot Agents for Long-Horizon Manipulation (2026) <a href="https://arxiv.org/abs/2612.19034">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">DynaHarness studies a physical runtime that can change as its agent acquires capabilities. It provides a case for examining which interfaces must remain stable as orchestration evolves.</td><td valign="top">DynaHarness 研究随智能体能力增长而变化的物理运行时，可用于考察编排更新时哪些接口必须保持稳定。</td></tr></tbody>
+<tbody><tr><td valign="top">PLAMI reports progress during long manipulation sequences. These reports help the planner decide when to spend another observation or model call on verification.</td><td valign="top">PLAMI 在长程操作中返回进度信息，帮助规划器判断何时值得追加观测或模型调用来核实结果。</td></tr></tbody>
 </table>
 </details>
 
@@ -652,6 +683,14 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">This study examines harness design for robot-use agents. The survey places it alongside controlled comparisons of action abstraction, exposed APIs, and execution protocols, treating these interface choices as variables to report alongside the foundation model.</td><td valign="top">这项研究系统考察 robot-use agent 的 Harness 设计。综述把它与动作抽象层级、开放 API 和执行协议的对照研究放在一起，强调比较系统时应与基础模型一起报告这些接口变量。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Robot Task Planning (2023) <a href="https://proceedings.mlr.press/v229/rana23a.html">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">SayPlan grounds language-model planning in a 3D scene graph. It lets planning reason over spatially organized objects and locations instead of holding every observation directly in text context.</td><td valign="top">SayPlan 将语言模型规划落地到三维场景图，让规划器围绕有空间组织的物体与位置推理，无需把全部观测直接放进文本上下文。</td></tr></tbody>
 </table>
 </details>
 
@@ -680,22 +719,6 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>RIO: Flexible Real-Time Robot I/O for Cross-Embodiment Robot Learning (2026) <a href="https://doi.org/10.15607/RSS.2026.XXII.164">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Provides an interface for real-time robot I/O across different embodiments. This supports hardware integration and makes commonly used observation and actuation channels available through shared abstractions. It is a starting point for the survey&#x27;s broader question of which skill preconditions and outcome evidence can be standardized across robots.</td><td valign="top">RIO 提供面向不同机器人本体的实时输入输出接口，通过共同抽象接入常见的观测和执行通道。它为硬件集成提供基础，也引出综述讨论的进一步问题：哪些技能前提和结果证据可以在不同本体之间标准化？</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Robot Task Planning (2023) <a href="https://proceedings.mlr.press/v229/rana23a.html">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">SayPlan grounds language-model planning in a 3D scene graph. It lets planning reason over spatially organized objects and locations instead of holding every observation directly in text context.</td><td valign="top">SayPlan 将语言模型规划落地到三维场景图，让规划器围绕有空间组织的物体与位置推理，无需把全部观测直接放进文本上下文。</td></tr></tbody>
-</table>
-</details>
-
-<details>
 <summary>Introducing the Model Context Protocol (2024) <a href="https://www.anthropic.com/news/model-context-protocol">[Source]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -708,6 +731,30 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">PRoC3S couples language-model planning with constraint satisfaction for long-horizon robotics. It is a concrete example of translating proposals into constraint-checked actions before execution.</td><td valign="top">PRoC3S 把语言模型规划与约束求解结合，用于长时程机器人任务，展示如何在执行前将模型建议转成经过约束检查的动作。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Reins: Frontier Multimodal Models Driving Real Robot Arms on Long-Horizon Tasks, Zero-Shot (2026) <a href="https://arxiv.org/abs/2611.16632">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Reins studies zero-shot, long-horizon manipulation on a physical dual-arm robot. The deployment connects multimodal model decisions to repeated arm movements and observations.</td><td valign="top">Reins 研究真机双臂机器人的零样本长程操作，通过多轮机械臂运动与观测，将多模态模型的决策接入物理执行。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>RIO: Flexible Real-Time Robot I/O for Cross-Embodiment Robot Learning (2026) <a href="https://doi.org/10.15607/RSS.2026.XXII.164">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Provides an interface for real-time robot I/O across different embodiments. This supports hardware integration and makes commonly used observation and actuation channels available through shared abstractions. It is a starting point for the survey&#x27;s broader question of which skill preconditions and outcome evidence can be standardized across robots.</td><td valign="top">RIO 提供面向不同机器人本体的实时输入输出接口，通过共同抽象接入常见的观测和执行通道。它为硬件集成提供基础，也引出综述讨论的进一步问题：哪些技能前提和结果证据可以在不同本体之间标准化？</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Kinex: One Self-Improving Agent for Every Robot (2026) <a href="https://arxiv.org/abs/2612.12448">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Kinex separates ROS 2 device interfaces, asynchronous Python coordination, and reusable skills. This makes explicit which parts of the stack must change when moving between robots.</td><td valign="top">Kinex 将 ROS 2 设备接口、Python 异步协调和可复用技能分层，明确了更换机器人时需要适配的部分。</td></tr></tbody>
 </table>
 </details>
 
@@ -730,22 +777,6 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>ConceptFusion: Open-set Multimodal 3D Mapping (2023) <a href="https://doi.org/10.15607/RSS.2023.XIX.066">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">ConceptFusion fuses open-set multimodal features into a 3D map so downstream modules can query a scene using semantic cues. It illustrates how a persistent representation can support richer observation queries than exposing individual camera frames alone.</td><td valign="top">ConceptFusion 把开放集多模态特征融合进三维地图，使下游模块能够按语义线索查询场景。它说明持久空间表征可以提供比逐帧图像更丰富的观测接口。</td></tr></tbody>
-</table>
-</details>
-
-<details>
-<summary>Visual Language Maps for Robot Navigation (2023) <a href="https://doi.org/10.1109/ICRA48891.2023.10160969">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Visual Language Maps attaches semantic features to a spatial map so robots can interpret navigation requests. It illustrates a queryable observation interface for language-conditioned movement.</td><td valign="top">Visual Language Maps 把语义特征映射到空间地图，使机器人可以解释语言导航指令，提供可查询的定位和观测接口。</td></tr></tbody>
-</table>
-</details>
-
-<details>
 <summary>RoboPoint: A Vision-Language Model for Spatial Affordance Prediction in Robotics (2025) <a href="https://doi.org/10.48550/arXiv.2406.10721">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -762,18 +793,18 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>Contact Harness: Enabling VLM Agents to Perform Contact-Rich Manipulation (2026) <a href="https://doi.org/10.48550/arXiv.2611.29377">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Contact Harness is discussed in the setting of contact-rich manipulation, where visual evidence alone can miss important interaction state. It motivates exposing contact-relevant observations and adapting an action while it is in progress.</td><td valign="top">Contact Harness 面向富接触操作，视觉观测可能无法充分反映当前交互状态。这个案例说明为何需要向运行时暴露与接触有关的证据，并根据执行中的反馈调整动作。</td></tr></tbody>
-</table>
-</details>
-
-<details>
 <summary>Reactive Diffusion Policy: Slow-Fast Visual-Tactile Policy Learning for Contact-Rich Manipulation (2025) <a href="https://doi.org/10.15607/RSS.2025.XXI.052">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">Reactive Diffusion Policy combines slower visual action generation with faster tactile feedback during contact. It illustrates coordination across sensing and control rates within a skill.</td><td valign="top">Reactive Diffusion Policy 将较慢的视觉动作生成与较快的触觉反馈结合，用于说明单个技能内部也需要协调不同感知和控制频率。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Contact Harness: Enabling VLM Agents to Perform Contact-Rich Manipulation (2026) <a href="https://doi.org/10.48550/arXiv.2611.29377">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Contact Harness is discussed in the setting of contact-rich manipulation, where visual evidence alone can miss important interaction state. It motivates exposing contact-relevant observations and adapting an action while it is in progress.</td><td valign="top">Contact Harness 面向富接触操作，视觉观测可能无法充分反映当前交互状态。这个案例说明为何需要向运行时暴露与接触有关的证据，并根据执行中的反馈调整动作。</td></tr></tbody>
 </table>
 </details>
 
@@ -842,6 +873,22 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
+<summary>Visual Language Maps for Robot Navigation (2023) <a href="https://doi.org/10.1109/ICRA48891.2023.10160969">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Visual Language Maps attaches semantic features to a spatial map so robots can interpret navigation requests. It illustrates a queryable observation interface for language-conditioned movement.</td><td valign="top">Visual Language Maps 把语义特征映射到空间地图，使机器人可以解释语言导航指令，提供可查询的定位和观测接口。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>ConceptFusion: Open-set Multimodal 3D Mapping (2023) <a href="https://doi.org/10.15607/RSS.2023.XIX.066">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">ConceptFusion fuses open-set multimodal features into a 3D map so downstream modules can query a scene using semantic cues. It illustrates how a persistent representation can support richer observation queries than exposing individual camera frames alone.</td><td valign="top">ConceptFusion 把开放集多模态特征融合进三维地图，使下游模块能够按语义线索查询场景。它说明持久空间表征可以提供比逐帧图像更丰富的观测接口。</td></tr></tbody>
+</table>
+</details>
+
+<details>
 <summary>ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning (2024) <a href="https://doi.org/10.1109/ICRA57147.2024.10610243">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -857,10 +904,17 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </table>
 </details>
 
-
 ## Runtime orchestration and task continuity
 
 ### State and context organization
+
+<details>
+<summary>Memory Without Curation: Learning Multi-Stream Latent Memory for Robot Policies (2026) <a href="https://doi.org/10.48550/arXiv.2610.14406">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Studies learned multi-stream latent memory for robot policies. It provides a model-side alternative to explicitly curated episode summaries and invites comparisons of what each representation retains.</td><td valign="top">研究用于机器人策略的多流潜在记忆，为人工整理任务摘要提供模型侧替代方案，也便于比较两类表征分别保留的信息。</td></tr></tbody>
+</table>
+</details>
 
 <details>
 <summary>ContextFlow: Hierarchical Task-State Alignment for Long-Horizon Embodied Agents (2026) <a href="https://doi.org/10.48550/arXiv.2605.19314">[Paper]</a></summary>
@@ -875,6 +929,14 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">ADM-Planner combines language-guided planning with dynamic memory for a mobile manipulator. Its relevance is selecting prior context that helps plan the current subtask over a long horizon.</td><td valign="top">ADM-Planner 将语言引导规划和动态记忆用于移动操作，重点是从较长的执行历史筛选对当前子任务有用的上下文。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Uni-StereoX: Metric Point Clouds as Shared State for Robot-Use Agents (2026) <a href="https://arxiv.org/abs/2612.22483">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Uni-StereoX shares metric point clouds across robot actions. When observations disagree, the agent needs to decide which spatial estimates remain valid before it acts again.</td><td valign="top">Uni-StereoX 用具有真实尺度的点云在多次动作间共享空间状态。观测冲突时，智能体需要在下次行动前判断哪些位置估计仍然有效。</td></tr></tbody>
 </table>
 </details>
 
@@ -934,18 +996,10 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </table>
 </details>
 
-<details>
-<summary>Memory Without Curation: Learning Multi-Stream Latent Memory for Robot Policies (2026) <a href="https://doi.org/10.48550/arXiv.2610.14406">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Studies learned multi-stream latent memory for robot policies. It provides a model-side alternative to explicitly curated episode summaries and invites comparisons of what each representation retains.</td><td valign="top">研究用于机器人策略的多流潜在记忆，为人工整理任务摘要提供模型侧替代方案，也便于比较两类表征分别保留的信息。</td></tr></tbody>
-</table>
-</details>
-
 ### Scheduling and skill handoffs
 
 <details>
-<summary>VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference (2025) <a href="https://doi.org/10.48550/arXiv.2512.01031">[Paper]</a></summary>
+<summary>VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference (2026) <a href="https://doi.org/10.48550/arXiv.2512.01031">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">VLASH approaches real-time execution through future-state-aware asynchronous inference. The next prediction is prepared while the robot moves and is conditioned on where it expects the robot to be when that prediction takes effect. The survey uses it to explain why reducing inference delay and selecting a valid state for handoff are separate concerns.</td><td valign="top">VLASH 使用面向未来状态的异步推理。在机器人运动时提前准备下一段动作，并考虑新动作开始时的预期机器人状态。综述用它说明，加快推理与确保动作交接时的状态有效是两个不同的问题。</td></tr></tbody>
@@ -977,6 +1031,22 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
+<summary>RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling (2026) <a href="https://arxiv.org/abs/2611.40946">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">RA-RT learns when to queue the next skill, wait for a new observation, or react to an intermediate report while the current skill is still running.</td><td valign="top">RA-RT 学习如何在当前技能尚未结束时决定提前安排下一技能、等待新观测，或根据中途反馈调整计划。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots (2026) <a href="https://arxiv.org/abs/2612.22959">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">AtomHarness breaks work into small operations and checks readiness at their boundaries. A handoff depends on the physical state required by the next operation.</td><td valign="top">AtomHarness 将任务拆成细粒度操作，在交接处检查当前物理状态能否满足下一操作的启动条件。</td></tr></tbody>
+</table>
+</details>
+
+<details>
 <summary>Don&#x27;t Drop the BATON: Long-Horizon Robot Manipulation via Agentic Subtask Exploration and Transition-aware Memory (2026) <a href="https://doi.org/10.48550/arXiv.2608.16889">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -997,6 +1067,22 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">IndoorR2X coordinates robots and other devices through language-model planning in indoor settings. Shared scene state and feedback are relevant to assigning responsibilities dynamically.</td><td valign="top">IndoorR2X 用语言模型在室内协调机器人和其他设备，通过共享场景状态及反馈为动态分派任务提供依据。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>LinkAgent 1.0: Bridging Continuous Human-Robot Interaction and Long-Horizon Embodied Task Execution (2026) <a href="https://arxiv.org/abs/2612.22771">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">LinkAgent 1.0 associates spoken revisions with ongoing tasks. Identifying the intended task lets the agent revise a local step while preserving unrelated progress.</td><td valign="top">LinkAgent 1.0 将口头修正与正在执行的任务关联，让智能体能修改目标步骤并保留其他任务的进度。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>FlashRUA: Fast and Safe Robot-Use Agents via Action–Stop Decoupling (2026) <a href="https://arxiv.org/abs/2612.13580">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">FlashRUA separates visual decisions about stopping from motion generation. This allows the agent to reconsider whether motion should continue while an action is underway.</td><td valign="top">FlashRUA 将基于视觉的停止判断与动作生成分开，让智能体在动作执行期间持续检查是否应当停止。</td></tr></tbody>
 </table>
 </details>
 
@@ -1035,10 +1121,66 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
+<summary>Yell At Your Robot: Improving On-the-Fly from Language Corrections (2024) <a href="https://doi.org/10.15607/RSS.2024.XX.025">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Studies how robot policies respond to spoken or textual corrections while a task is underway. It exemplifies a human feedback channel for immediate adaptation.</td><td valign="top">研究机器人如何在任务进行时响应语言纠正，展示人类反馈如何成为即时调整动作的通道。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Don&#x27;t Yell at Your Robot: Physical Correction as the Collaborative Interface for Language Model Powered Robots (2024) <a href="https://doi.org/10.48550/arXiv.2412.12602">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Uses physical corrections as the collaboration interface for language-model-powered robots. It provides a contrast with verbal intervention when a robot&#x27;s intended motion is easier to demonstrate than describe.</td><td valign="top">将对机器人的物理纠正作为与语言模型机器人协作的接口，适用于动作更容易示范而难以口头描述的场景。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>SOTER: A Runtime Assurance Framework for Programming Safe Robotics Systems (2019) <a href="https://doi.org/10.1109/DSN.2019.00027">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">SOTER provides a compositional runtime-assurance framework for robotics software. A runtime monitor coordinates an advanced controller and a safety controller so the latter can take over when safety conditions require it. The design illustrates how a system can delegate high-performance behavior while retaining an independent mechanism for enforcing specified controller-level safety conditions.</td><td valign="top">SOTER 提供可组合的机器人软件运行时保障框架。监测器协调高性能控制器和安全控制器，在安全条件要求介入时切换到后者。它展示了系统如何在允许复杂控制策略运行的同时，保留一套独立机制来保障指定的底层安全条件。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy (2026) <a href="https://arxiv.org/abs/2612.16041">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">BodyHarness uses predictions of environmental changes to assess candidate humanoid actions. This helps screen for problems along the motion path before dispatch.</td><td valign="top">BodyHarness 通过预测环境变化来评估人形机器人的候选动作，帮助系统在派发前发现运动路径上的潜在问题。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>SimWorld as Policy: Reconstructed Worlds for Execution-Time Action Evaluation (2026) <a href="https://arxiv.org/abs/2612.04911">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">SimWorld as Policy reconstructs an interactive scene from RGB-D observations. The robot can compare alternative actions in that scene before committing to a physical motion.</td><td valign="top">SimWorld as Policy 用 RGB-D 观测重建可交互场景，让机器人在实际运动前预演并比较不同动作。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Pass-Critic: A Phase-Semantic Critic with Online-to-Offline Memory for Deployed Vision-Language-Action Policies (2026) <a href="https://arxiv.org/abs/2612.05317">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Pass-Critic infers the current task phase and screens candidate VLA action chunks against it. The same motion may be appropriate at one stage and premature at another.</td><td valign="top">Pass-Critic 推断当前任务阶段，据此筛选 VLA 候选动作块。同一个动作在某一阶段合适，在另一阶段却可能为时过早。</td></tr></tbody>
+</table>
+</details>
+
+<details>
 <summary>Code-as-Monitor: Constraint-aware Visual Programming for Reactive and Proactive Robotic Failure Detection (2025) <a href="https://doi.org/10.1109/CVPR52734.2025.00649">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">Code-as-Monitor turns task constraints into executable visual checks that inspect objects or robot parts in the observed scene. The checks can detect violations during execution or verify required states around action boundaries. The work illustrates the role of explicit monitors alongside a planner and points to a practical question for the harness: how often can a constraint be checked, and what evidence is sufficient to act?</td><td valign="top">Code-as-Monitor 将任务约束转成可以执行的视觉检查，用于判断场景中的物体或机器人部件是否满足条件。这些检查既能在执行中发现违规，也能在动作切换前后确认必要状态。它展示了规划器之外显式监测器的作用，并引出 Harness 的实际设计问题：多久检查一次，以及什么证据足以触发干预？</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Built for the Long Run: Sustained Mobile Manipulation under Incomplete Knowledge and Execution Uncertainty (2026) <a href="https://arxiv.org/abs/2612.21816">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">RAI studies sustained mobile manipulation under incomplete knowledge. Feedback during a skill can reveal that a target has moved or an object has been lost in transit, prompting reassessment.</td><td valign="top">RAI 研究信息不完整时的持续移动操作。技能执行中的反馈可揭示目标移位或搬运中物体丢失，让系统及时重新判断。</td></tr></tbody>
 </table>
 </details>
 
@@ -1051,7 +1193,7 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>Robometer: Scaling General-Purpose Robotic Reward Models via Trajectory Comparisons (2026) <a href="https://doi.org/10.48550/arXiv.2603.02115">[Paper]</a></summary>
+<summary>Robometer: Scaling General-Purpose Robotic Reward Models via Trajectory Comparisons (2026) <a href="https://doi.org/10.15607/RSS.2026.XXII.140">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">Robometer learns robotic rewards from trajectory comparisons. It frames progress assessment as a comparison of executions rather than relying on a policy&#x27;s self-reported completion.</td><td valign="top">Robometer 从轨迹比较中学习机器人奖励，将任务进展判断建立在不同执行轨迹的比较上。</td></tr></tbody>
@@ -1083,10 +1225,18 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>SOTER: A Runtime Assurance Framework for Programming Safe Robotics Systems (2019) <a href="https://doi.org/10.1109/DSN.2019.00027">[Paper]</a></summary>
+<summary>DoReMi: Grounding Language Model by Detecting and Recovering from Plan-Execution Misalignment (2023) <a href="https://arxiv.org/abs/2307.00329">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">SOTER provides a compositional runtime-assurance framework for robotics software. A runtime monitor coordinates an advanced controller and a safety controller so the latter can take over when safety conditions require it. The design illustrates how a system can delegate high-performance behavior while retaining an independent mechanism for enforcing specified controller-level safety conditions.</td><td valign="top">SOTER 提供可组合的机器人软件运行时保障框架。监测器协调高性能控制器和安全控制器，在安全条件要求介入时切换到后者。它展示了系统如何在允许复杂控制策略运行的同时，保留一套独立机制来保障指定的底层安全条件。</td></tr></tbody>
+<tbody><tr><td valign="top">DoReMi monitors constraints implied by a plan. A violation signals that execution has diverged from the plan and triggers recovery.</td><td valign="top">DoReMi 监测计划隐含的执行约束，一旦发现实际执行偏离计划，就触发恢复。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Context-Aware Failure Recovery for Long-Horizon Agentic Robot Task Execution (2026) <a href="https://arxiv.org/abs/2612.06597">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Kang and Shim connect a structured account of the failure to the current physical state. The agent uses both to select a recovery strategy, a corrective action, and its parameters.</td><td valign="top">Kang 和 Shim 将结构化的失败信息与当前物理状态结合，用于选择恢复策略、纠正动作及其执行参数。</td></tr></tbody>
 </table>
 </details>
 
@@ -1099,7 +1249,7 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>From Reaction to Anticipation: Proactive Failure Recovery through Agentic Task Graph for Robotic Manipulation (2026) <a href="https://doi.org/10.48550/arXiv.2605.11951">[Paper]</a></summary>
+<summary>From Reaction to Anticipation: Proactive Failure Recovery through Agentic Task Graph for Robotic Manipulation (2026) <a href="https://doi.org/10.15607/RSS.2026.XXII.180">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">Uses an agentic task graph to anticipate failures and plan corrective steps in robot manipulation. It illustrates making dependencies explicit so they can inform proactive recovery.</td><td valign="top">用智能体任务图预判操作失败并规划纠正步骤，通过显式记录依赖来支持主动恢复。</td></tr></tbody>
@@ -1107,21 +1257,28 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>Yell At Your Robot: Improving On-the-Fly from Language Corrections (2024) <a href="https://doi.org/10.15607/RSS.2024.XX.025">[Paper]</a></summary>
+<summary>ReCaP: Resumable Code as Policy with On-Demand LLM Recovery (2026) <a href="https://arxiv.org/abs/2612.17848">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Studies how robot policies respond to spoken or textual corrections while a task is underway. It exemplifies a human feedback channel for immediate adaptation.</td><td valign="top">研究机器人如何在任务进行时响应语言纠正，展示人类反馈如何成为即时调整动作的通道。</td></tr></tbody>
+<tbody><tr><td valign="top">ReCaP suspends a running program when a disturbance requires help. A language model handles the unexpected case and returns control to the program so execution can resume.</td><td valign="top">ReCaP 在扰动需要干预时暂停程序，按需调用语言模型处理意外情况，再把控制权交还给原程序继续执行。</td></tr></tbody>
 </table>
 </details>
 
 <details>
-<summary>Don&#x27;t Yell at Your Robot: Physical Correction as the Collaborative Interface for Language Model Powered Robots (2024) <a href="https://doi.org/10.48550/arXiv.2412.12602">[Paper]</a></summary>
+<summary>Recoverability, Not Invariance: Certified Safety for Robots at the Limits of Performance (2026) <a href="https://arxiv.org/abs/2611.23589">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Uses physical corrections as the collaboration interface for language-model-powered robots. It provides a contrast with verbal intervention when a robot&#x27;s intended motion is easier to demonstrate than describe.</td><td valign="top">将对机器人的物理纠正作为与语言模型机器人协作的接口，适用于动作更容易示范而难以口头描述的场景。</td></tr></tbody>
+<tbody><tr><td valign="top">Recoverability certificates characterize when switching to a trusted recovery controller can still preserve a safety property. This gives the runtime a criterion for deciding when to intervene.</td><td valign="top">可恢复性证书刻画了在哪些状态下切换到可信恢复控制器仍能维持安全性质，为运行时决定何时介入提供依据。</td></tr></tbody>
 </table>
 </details>
 
+<details>
+<summary>Tripwire: Robot Agents that Program Their Own Interrupts under Human Disturbance (2026) <a href="https://arxiv.org/abs/2611.27182">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Tripwire lets robot agents define monitors that interrupt active skills when people disturb the scene. An interruption returns control to the agent so it can reassess what remains safe to do.</td><td valign="top">Tripwire 让机器人智能体设置监测条件，在人改变场景时中断技能并收回控制权，重新判断哪些动作仍可安全执行。</td></tr></tbody>
+</table>
+</details>
 
 ## Experience reuse and continual learning
 
@@ -1140,6 +1297,14 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">Voyager combines an automatic curriculum, an executable skill library, and feedback-driven iteration in Minecraft. It is a virtual-world reference for accumulating reusable agent skills over time.</td><td valign="top">Voyager 在 Minecraft 中结合自动课程、可执行技能库和反馈迭代，是虚拟环境里持续积累可复用技能的参照。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>MessyMem: Learning-from-Doing Memory for Mobile Manipulation (2026) <a href="https://doi.org/10.48550/arXiv.2609.15976">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">MessyMem examines memory built from the agent&#x27;s own mobile manipulation experience. It offers a case for indexing prior outcomes for later use and deciding whether a past episode is relevant to an altered scene or a new task.</td><td valign="top">MessyMem 探索从移动操作智能体自身的任务经历中构建记忆。它提供了一个研究实例：如何索引过去的运行结果，以及如何判断某段经验对于变化后的场景或新任务仍然有用。</td></tr></tbody>
 </table>
 </details>
 
@@ -1208,14 +1373,6 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>MessyMem: Learning-from-Doing Memory for Mobile Manipulation (2026) <a href="https://doi.org/10.48550/arXiv.2609.15976">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">MessyMem examines memory built from the agent&#x27;s own mobile manipulation experience. It offers a case for indexing prior outcomes for later use and deciding whether a past episode is relevant to an altered scene or a new task.</td><td valign="top">MessyMem 探索从移动操作智能体自身的任务经历中构建记忆。它提供了一个研究实例：如何索引过去的运行结果，以及如何判断某段经验对于变化后的场景或新任务仍然有用。</td></tr></tbody>
-</table>
-</details>
-
-<details>
 <summary>VLM Agents Generate Their Own Memories: Distilling Experience into Embodied Programs of Thought (2024) <a href="https://doi.org/10.52202/079017-2418">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -1223,7 +1380,31 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </table>
 </details>
 
+<details>
+<summary>Self-Shot In-Context Learning for Robot-Use Agents (2026) <a href="https://arxiv.org/abs/2612.20074">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Self-Shot reuses prior robot interactions as in-context demonstrations. It tracks when a demonstration repeatedly fails to help and removes it from future prompts.</td><td valign="top">Self-Shot 将以往机器人交互用作上下文示例，跟踪示例反复失效的情况，并将其从后续提示中移除。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Robots Should Not Start Over (2026) <a href="https://arxiv.org/abs/2612.05284">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">SnowBall distills past executions into cases that record supporting evidence and conditions for reuse. Retrieved cases guide a frozen vision-language model on later tasks.</td><td valign="top">SnowBall 将历史执行整理成带证据和适用条件的案例，检索相关案例来指导权重冻结的视觉语言模型完成后续任务。</td></tr></tbody>
+</table>
+</details>
+
 ### Harness adaptation and capability evolution
+
+<details>
+<summary>What Stops Recursive Self-Improvement in Robotics? Lessons from 123 Rounds of Agentic Skill Discovery (2026) <a href="https://arxiv.org/abs/2609.31760">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Across 123 rounds of skill discovery, individual changes passed their tests while the composed skills still failed the manipulation task. This motivates testing complete skill sequences after each update.</td><td valign="top">在 123 轮技能发现实验中，单项修改通过了各自的测试，组合后的技能链仍未完成操作任务。这说明每次更新后还需要检查完整技能序列。</td></tr></tbody>
+</table>
+</details>
 
 <details>
 <summary>DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines (2024) <a href="https://doi.org/10.48550/arXiv.2310.03714">[Paper]</a></summary>
@@ -1274,7 +1455,7 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>Lifelong Robot Library Learning: Bootstrapping Composable and Generalizable Skills for Embodied Control with Language Models (2024) <a href="https://doi.org/10.48550/arXiv.2406.18746">[Paper]</a></summary>
+<summary>Lifelong Robot Library Learning: Bootstrapping Composable and Generalizable Skills for Embodied Control with Language Models (2024) <a href="https://doi.org/10.1109/ICRA57147.2024.10611448">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">Lifelong Robot Library Learning constructs reusable, composable robot skills with the help of language models. In the survey&#x27;s taxonomy it illustrates change at the skill-library level. Evaluation should check whether a new skill transfers and composes with earlier capabilities.</td><td valign="top">Lifelong Robot Library Learning 借助语言模型构建可以组合、复用的机器人技能。它对应综述中技能库层面的能力演化，评测应同时考察新技能能否迁移，以及能否与已有能力组合。</td></tr></tbody>
@@ -1298,14 +1479,6 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>ASPIRE: Agentic Skills Discovery for Robotics (2026) <a href="https://doi.org/10.48550/arXiv.2607.00272">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">ASPIRE studies discovery of robot skills through agentic exploration. It is relevant to expanding a skill library and evaluating whether discovered skills can be invoked again reliably.</td><td valign="top">ASPIRE 研究通过智能体探索发现机器人技能，关注如何扩展技能库，以及新技能能否在后续任务中可靠调用。</td></tr></tbody>
-</table>
-</details>
-
-<details>
 <summary>Self-Evolving Embodied Agents via Skill-Harness Evolution (2026) <a href="https://doi.org/10.48550/arXiv.2608.11350">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -1322,10 +1495,50 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
+<summary>ASPIRE: Agentic Skills Discovery for Robotics (2026) <a href="https://doi.org/10.48550/arXiv.2607.00272">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">ASPIRE studies discovery of robot skills through agentic exploration. It is relevant to expanding a skill library and evaluating whether discovered skills can be invoked again reliably.</td><td valign="top">ASPIRE 研究通过智能体探索发现机器人技能，关注如何扩展技能库，以及新技能能否在后续任务中可靠调用。</td></tr></tbody>
+</table>
+</details>
+
+<details>
 <summary>ENPIRE: Agentic Robot Policy Self-Improvement in the Real World (2026) <a href="https://doi.org/10.48550/arXiv.2606.19980">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">ENPIRE studies agent-driven robot policy improvement in the real world. It is a case for tracing how physical rollouts become feedback and how improvements are verified after redeployment.</td><td valign="top">ENPIRE 研究真实环境中的智能体驱动机器人策略改进，可用来追踪实际运行如何产生反馈，以及再部署后如何验证改动。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents (2026) <a href="https://arxiv.org/abs/2612.13193">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Robota-RSI reuses a consolidated harness across foundation models. Its transfer to LIBERO-Long retains the strategy and tools while adapting the platform interface and shared settings.</td><td valign="top">Robota-RSI 在不同基座模型间复用整合后的 Harness。迁移到 LIBERO-Long 时保留策略和工具，同时适配平台接口与共享配置。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>From My Robot to Yours: Turning Local Experience into Transferable Robot Skills (2026) <a href="https://arxiv.org/abs/2612.17072">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">OpenSauce separates a reusable task procedure from the operations available on a specific robot. A coding agent uses both to adapt the skill to the target platform.</td><td valign="top">OpenSauce 将可复用的任务流程与特定机器人可用的操作分开描述，编码智能体据此为目标平台适配技能。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot (2026) <a href="https://arxiv.org/abs/2612.18668">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Thinker-RSI evaluates candidate rules against evidence from multiple layouts and episodes before promoting them to general guidance for humanoid manipulation.</td><td valign="top">Thinker-RSI 汇总不同场景布局和独立试验中的支持与反例，再决定是否将候选规则用于更广泛的人形机器人操作。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show (2026) <a href="https://arxiv.org/abs/2612.06775">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">This review examines what robot experiments establish about recursive self-improvement. It calls attention to robot time, resets, human assistance, and regressions on earlier tasks.</td><td valign="top">这篇综述考察机器人实验能为递归自我改进提供哪些证据，提醒读者同时核算真机运行时间、环境复位、人工协助与旧任务上的性能退化。</td></tr></tbody>
 </table>
 </details>
 
@@ -1404,10 +1617,10 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>Learning from Fleet Experience: A Collective Learning Paradigm for Robots (2026) <a href="https://doi.org/10.48550/arXiv.2610.25736">[Paper]</a></summary>
+<summary>Learning from Fleet Experience: Collective Experience Learning Across 96 Robots (2026) <a href="https://doi.org/10.48550/arXiv.2610.25736">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Studies learning collectively from multiple robots&#x27; deployment experience. It raises the question of whether a successful trace from one robot can inform a different robot&#x27;s recovery or policy update.</td><td valign="top">研究如何从多台机器人的部署经验中集体学习，重点是某台机器人的成功轨迹能否用于其他机器人的恢复或策略更新。</td></tr></tbody>
+<tbody><tr><td valign="top">Collective Experience Learning matches failures to successful segments from other robots using visual and proprioceptive state. The study spans 96 robots and gives extra weight to the retrieved corrections during training.</td><td valign="top">Collective Experience Learning 在 96 台机器人间共享经验。系统依据视觉和本体状态，为失败片段检索其他机器人的成功示范，并在训练时提高这些纠正样本的权重。</td></tr></tbody>
 </table>
 </details>
 
@@ -1491,15 +1704,6 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </table>
 </details>
 
-<details>
-<summary>Eureka: Human-Level Reward Design via Coding Large Language Models (2024) <a href="https://openreview.net/forum?id=zi8W4KtqfM">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Eureka uses a coding language model to propose reward functions and evaluates them through policy training. It is an example of using execution feedback to revise a learning objective.</td><td valign="top">Eureka 用代码语言模型提出奖励函数，再通过策略训练评估这些函数，展示如何利用执行反馈修订学习目标。</td></tr></tbody>
-</table>
-</details>
-
-
 ## Evaluation benchmarks and protocols
 
 ### Grounding, generalization, and simulation-to-real evaluation
@@ -1516,7 +1720,7 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <summary>Embodied First Exam (2026) <a href="https://doi.org/10.48550/arXiv.2611.12177">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Embodied First Exam provides an evaluation setting for embodied model and agent abilities. It is useful when considering how the benchmark’s interface and tasks determine what competence is being measured.</td><td valign="top">Embodied First Exam 为具身模型与智能体能力提供评测设置。解读结果时需要结合任务和接口，明确指标实际测到哪种能力。</td></tr></tbody>
+<tbody><tr><td valign="top">Embodied First Exam compares sensor-limited, real-time, and privileged execution. Its 481 core tasks include 54 real-time tasks where the simulated world keeps moving during inference.</td><td valign="top">Embodied First Exam 比较受限感知、实时执行与特权信息三种设置。481 个核心任务中有 54 个实时任务，推理期间仿真世界仍在运行。</td></tr></tbody>
 </table>
 </details>
 
@@ -1561,6 +1765,14 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
+<summary>Tabletop Benchmarks Hide the Gap: Evaluating Frontier LLMs on Real Humanoids and Dexterous Hands (2026) <a href="https://arxiv.org/abs/2612.19531">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">CurrentDojo tests frontier models on physical robots, including humanoids and dexterous hands. It compares completion claims with physical outcomes, exposing errors that tool return codes can hide.</td><td valign="top">CurrentDojo 在人形机器人和灵巧手等真机平台上测试前沿模型，对照模型的完成声明与实际结果，揭示工具返回码可能掩盖的失败。</td></tr></tbody>
+</table>
+</details>
+
+<details>
 <summary>LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization (2025) <a href="https://doi.org/10.48550/arXiv.2510.03827">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -1577,10 +1789,42 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
+<summary>RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies (2025) <a href="https://doi.org/10.48550/arXiv.2506.18123">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">RoboArena gathers blinded pairwise comparisons of real robot policies across DROID sites. It converts preferences into Elo ratings for comparison across deployment settings.</td><td valign="top">RoboArena 在多个 DROID 站点开展真机策略盲评，将两两比较的偏好转换为 Elo 评分，用于跨部署环境比较。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>AutoEval: Autonomous Evaluation of Generalist Robot Manipulation Policies in the Real World (2025) <a href="https://doi.org/10.48550/arXiv.2503.24278">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">AutoEval combines learned scene resets with automatic success classification on WidowX. Both components affect how reliably a lab can run repeated physical trials without supervision.</td><td valign="top">AutoEval 在 WidowX 上结合学习得到的场景复位策略与自动成功判定。两者共同决定无人值守的真机试验能否可靠地反复进行。</td></tr></tbody>
+</table>
+</details>
+
+<details>
 <summary>Evaluating Real-World Robot Manipulation Policies in Simulation (2025) <a href="https://proceedings.mlr.press/v270/li25c.html">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">Evaluates whether simulation can predict the behavior of real-world manipulation policies. It is a reference for validating whether rankings or failure patterns observed in simulation hold on physical robots.</td><td valign="top">研究仿真能否预测真机操作策略的表现，为验证仿真中的排序或失败模式是否在物理机器人上成立提供参照。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies (2026) <a href="https://doi.org/10.15607/RSS.2026.XXII.096">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">RoboLab evaluates generalist policies on 120 Isaac Lab tasks. Visual, procedural, and relational variations help distinguish sensitivity to appearance from difficulty following a changed task.</td><td valign="top">RoboLab 在 Isaac Lab 中用 120 个任务评估通用策略，通过改变视觉外观、操作流程和关系，区分策略对场景变化与任务变化的敏感性。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>PolaRiS: Scalable Real-to-Sim Evaluations for Generalist Robot Policies (2026) <a href="https://doi.org/10.15607/RSS.2026.XXII.062">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">PolaRiS reconstructs interactive simulation scenes from short real-world video scans. It tests whether policies keep their relative rankings when evaluated in simulation and on hardware.</td><td valign="top">PolaRiS 用短视频扫描重建可交互的仿真场景，检验不同策略在仿真与真机测试中的相对排名能否保持一致。</td></tr></tbody>
 </table>
 </details>
 
@@ -1591,6 +1835,14 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">CaP-X evaluates coding agents for robot manipulation across different execution engines and action interfaces. The survey uses it as an example of an agent-native benchmark that can vary interface granularities while retaining a comparable task setup.</td><td valign="top">CaP-X 在不同执行引擎和动作接口下评测面向机器人操作的代码智能体。综述将它视为面向 Agent 的评测实例，可在可比任务设置中改变接口粒度，以观察执行差异。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents (2026) <a href="https://arxiv.org/abs/2612.10501">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">e2RUA compares answers to perception and planning questions with actual robot execution. An agent can point to the right image region yet fail to locate the target in 3D for a grasp.</td><td valign="top">e2RUA 将感知和规划问答与实际执行对照。智能体即使能指出图像中的正确位置，也可能无法确定抓取所需的三维坐标。</td></tr></tbody>
 </table>
 </details>
 
@@ -1627,6 +1879,14 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
+<summary>EmbodiedBench: Comprehensive Benchmarking Multi-Modal Large Language Models for Vision-Driven Embodied Agents (2025) <a href="https://doi.org/10.48550/arXiv.2502.09560">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">EmbodiedBench spans 1,128 tasks in four simulators. Comparing high-level planning with low-level manipulation shows how the available action interface changes measured performance.</td><td valign="top">EmbodiedBench 在四个仿真环境中覆盖 1,128 个任务，通过对照高层规划与底层操作，说明动作接口如何影响评测结果。</td></tr></tbody>
+</table>
+</details>
+
+<details>
 <summary>LIBERO-Agent: Evaluating General-Purpose Agents for Direct Embodied Manipulation (2026) <a href="https://doi.org/10.48550/arXiv.2609.39507">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -1639,6 +1899,22 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">EmbodiedLab evaluates agents on interactive scientific tasks where actions are needed to obtain evidence. It broadens embodied evaluation from completing manipulation to acquiring information through experiments.</td><td valign="top">EmbodiedLab 评测需要通过动作取得证据的交互式科学任务，把具身评测从完成操作扩展到通过实验主动获取信息。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>JustRUA: A Controlled Study of GPT-6 Robot-Use Agents (2026) <a href="https://arxiv.org/abs/2611.16009">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">JustRUA compares GPT-6 robot-use agents within a common framework. Varying the interface, available geometry, and experience reuse helps isolate which runtime choices change performance.</td><td valign="top">JustRUA 在统一框架下比较 GPT-6 机器人智能体，通过改变动作接口、可用几何信息和经验复用方式，分析各项运行时设计对性能的影响。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms (2026) <a href="https://arxiv.org/abs/2612.13613">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">VLA-HIL runs inference on embedded hardware while simulating robot dynamics. This separates the timing and energy costs of the deployment device from the physical test environment.</td><td valign="top">VLA-HIL 在真实嵌入式硬件上执行推理，同时仿真机器人动力学，用于单独考察部署设备对时延和能耗的影响。</td></tr></tbody>
 </table>
 </details>
 
@@ -1661,10 +1937,18 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
+<summary>SCOPER: Evaluating How Embodied System 2 Observes, Judges, and Recovers in Closed Loop (2026) <a href="https://arxiv.org/abs/2610.17657">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">SCOPER holds the skill executor fixed to examine System 2 decisions. Premature stops, mistaken judgments of success, and repeated calls reveal where a task loses progress.</td><td valign="top">SCOPER 固定技能执行器，考察 System 2 的决策。提前终止、误判成功和反复调用同一技能，揭示了任务进度停滞的原因。</td></tr></tbody>
+</table>
+</details>
+
+<details>
 <summary>What Should Embodied Agents Remember? Benchmarking and Evaluating Memory Modality for Embodied Agents (2026) <a href="https://doi.org/10.48550/arXiv.2610.12561">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">Evaluates memory modalities for embodied agents. It helps separate what information a memory representation retains from whether that information improves downstream action.</td><td valign="top">评测具身智能体的记忆模态，区分记忆表征保留了哪些信息，以及这些信息是否真的改善后续动作。</td></tr></tbody>
+<tbody><tr><td valign="top">MeMoREval separates experience collection from later requests. With no new observations at query time, it compares how frames, text, and scene graphs affect success and the cost of writing and reading memory.</td><td valign="top">MeMoREval 将经验采集与后续请求分开，在请求时不提供新观测，比较图像帧、文本和场景图对成功率及记忆读写成本的影响。</td></tr></tbody>
 </table>
 </details>
 
@@ -1701,14 +1985,6 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>CoCoBench: A Cooperative Coordination Benchmark for Embodied Multi-Agent Task Planning (2026) <a href="https://doi.org/10.48550/arXiv.2608.28266">[Paper]</a></summary>
-<table>
-<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">CoCoBench benchmarks cooperative coordination among embodied agents. It targets planning and shared-task dependencies when multiple participants must act together.</td><td valign="top">CoCoBench 评测多个具身智能体之间的协作协调，重点是参与者共同执行时的规划以及共享任务依赖。</td></tr></tbody>
-</table>
-</details>
-
-<details>
 <summary>MemTransfer: Benchmarking Memory Beyond Matched Experience in Embodied Decision-Making (2026) <a href="https://doi.org/10.48550/arXiv.2609.32313">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -1720,7 +1996,23 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <summary>EmbodiedMemory-Bench: Benchmarking Embodied Memory for Long-Horizon Embodied Tasks (2026) <a href="https://doi.org/10.48550/arXiv.2609.28236">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">EmbodiedMemory-Bench evaluates memory through an agent’s actions in long-horizon interactive tasks. It gives an outcome-based test of whether retained information actually helps future behavior.</td><td valign="top">EmbodiedMemory-Bench 通过长时程交互任务中的动作评估记忆，以执行结果判断保留下来的信息是否真的改善后续行为。</td></tr></tbody>
+<tbody><tr><td valign="top">EmbodiedMemory-Bench tests memory maintenance across 2,554 indoor episodes. Agents must track changing state, recognize failures revealed through interaction, and reuse experience in new situations.</td><td valign="top">EmbodiedMemory-Bench 通过 2,554 个室内回合检验记忆维护能力，要求智能体跟踪状态变化、识别交互中暴露的失败，并将经验迁移到新情境。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>CoCoBench: A Cooperative Coordination Benchmark for Embodied Multi-Agent Task Planning (2026) <a href="https://doi.org/10.48550/arXiv.2608.28266">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">CoCoBench benchmarks cooperative coordination among embodied agents. It targets planning and shared-task dependencies when multiple participants must act together.</td><td valign="top">CoCoBench 评测多个具身智能体之间的协作协调，重点是参与者共同执行时的规划以及共享任务依赖。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement (2026) <a href="https://arxiv.org/abs/2611.08318">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">Huang and colleagues compare access to scoring criteria with binary feedback. Rescoring the same executions against the original instruction reveals whether apparent gains depend on the verifier.</td><td valign="top">Huang 等比较公开评分细则与仅提供成败反馈两种条件，再依据原始指令对同一批执行重新评分，检验提升是否依赖特定判分规则。</td></tr></tbody>
 </table>
 </details>
 
@@ -1743,6 +2035,22 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
+<summary>IS-Bench: Evaluating Interactive Safety of VLM-Driven Embodied Agents in Daily Household Tasks (2026) <a href="https://doi.org/10.48550/arXiv.2506.16402">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">IS-Bench checks 388 risks across 161 household scenes. It records unsafe intermediate actions even when the agent reaches the requested final state.</td><td valign="top">IS-Bench 在 161 个家庭场景中检查 388 项风险，即使智能体达成了最终目标，也会记录过程中出现的不安全动作。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>BadRobot: Jailbreaking Embodied LLM Agents in the Physical World (2025) <a href="https://doi.org/10.48550/arXiv.2407.20242">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">BadRobot compares language-level refusals with the actions a robot actually executes in simulation and on hardware. The discrepancy motivates evaluating safety throughout the action loop.</td><td valign="top">BadRobot 在仿真和真机中对照语言层面的拒绝与机器人实际执行的动作，说明安全评测需要覆盖完整的行动闭环。</td></tr></tbody>
+</table>
+</details>
+
+<details>
 <summary>EmbodiedGovBench: A Benchmark for Governance, Recovery, and Upgrade Safety in Embodied Agent Systems (2026) <a href="https://doi.org/10.48550/arXiv.2604.11174">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
@@ -1751,10 +2059,10 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 </details>
 
 <details>
-<summary>LEASH: Stay Safe in Agentic Robotics (2026) <a href="https://doi.org/10.48550/arXiv.2611.14115">[Paper]</a></summary>
+<summary>SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning (2025) <a href="https://doi.org/10.48550/arXiv.2503.03480">[Paper]</a></summary>
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
-<tbody><tr><td valign="top">LEASH studies safety in agentic robotics. It is relevant to applying safeguards where model decisions are translated into actions and to evaluating those safeguards in a closed loop.</td><td valign="top">LEASH 研究智能体机器人的安全问题，关注如何在模型决策转成动作时施加约束并在闭环中评估其作用。</td></tr></tbody>
+<tbody><tr><td valign="top">SafeVLA applies constrained learning to VLA safety alignment. It evaluates hazardous behavior during execution alongside the policy’s ability to complete tasks.</td><td valign="top">SafeVLA 采用约束学习进行 VLA 安全对齐，在评估任务完成能力的同时检查执行中的危险行为。</td></tr></tbody>
 </table>
 </details>
 
@@ -1763,5 +2071,13 @@ All **212 works** are organized by survey topic. Expand an entry to read its Eng
 <table>
 <thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
 <tbody><tr><td valign="top">SafeManip evaluates robot manipulation against explicit temporal safety properties. It supports detecting unsafe behavior that a final success score would miss.</td><td valign="top">SafeManip 使用明确的时序安全性质评测机器人操作，有助于识别仅看最终成功率时容易遗漏的过程风险。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary>LEASH: Stay Safe in Agentic Robotics (2026) <a href="https://doi.org/10.48550/arXiv.2611.14115">[Paper]</a></summary>
+<table>
+<thead><tr><th align="center">English Note</th><th align="center">Chinese Note</th></tr></thead>
+<tbody><tr><td valign="top">LEASH studies safety in agentic robotics. It is relevant to applying safeguards where model decisions are translated into actions and to evaluating those safeguards in a closed loop.</td><td valign="top">LEASH 研究智能体机器人的安全问题，关注如何在模型决策转成动作时施加约束并在闭环中评估其作用。</td></tr></tbody>
 </table>
 </details>
