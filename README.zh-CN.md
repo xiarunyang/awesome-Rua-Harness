@@ -16,7 +16,7 @@
 
 ### 三层架构与运行闭环
 
-![推理、技能与控制之间的反馈闭环](figure/embodied-harness-taxonomy.svg)
+[![图 1　具身智能体运行时如何连接模型决策、物理执行与经验复用](figure/fig01-overview.png)](figure/fig01-overview.png?raw=true)
 
 | 层级 | 职责 |
 | --- | --- |

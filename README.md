@@ -12,31 +12,42 @@
 
 <a name="overview"></a>
 
-A robot can finish a grasp command and still leave the object on the table. The **embodied agent harness** connects reasoning, skills and control. It checks what happened, decides whether to continue and carries useful experience into the next task.
+**The robot is holding a mug, but the slot in the rack is blocked.** An **embodied agent harness** helps the robot find a free slot, verify the placement and learn to check clearance earlier next time.
 
-<details>
-<summary><strong>The runtime loop</strong> &nbsp;·&nbsp; Reasoning, skills and control</summary>
-
-**System 2** reasons about the task and verifies outcomes. **System 1** runs callable skills. **System 0** controls the robot in real time. The harness updates task state from physical feedback across all three tiers.
-
-The survey examines three gaps. **Action grounding** connects model outputs to physical actions across robots and simulators. **Continuous interaction** keeps task state current while the world changes. **Experience transformation** turns verified execution traces into reusable knowledge, skills, and model updates.
-
-![Embodied agent harness taxonomy and runtime loop](figure/embodied-harness-taxonomy.svg)
-
-</details>
+<p align="center">
+  <a href="figure/fig01-overview.png?raw=true"><img src="figure/fig01-overview.png" width="100%" alt="An embodied agent harness links model decisions to robot actions, checks physical feedback and saves evidence for future tasks."></a>
+</p>
+<p align="center">
+  <a href="figure/fig01-overview.png?raw=true"><strong>Fig. 1 ↗</strong></a> &nbsp; The runtime loop connects decisions, physical actions and verified outcomes.
+</p>
 
 <a name="table-of-contents"></a>
 <a name="selected-papers"></a>
 
 ## All Papers
 
-Choose a topic, then expand a title for notes in English and Chinese. [View all titles →](paper-list.md)
+Choose a topic to see its diagram and related papers. Expand a title for notes in English and Chinese.
 
-[Foundations](#foundations-and-analytical-framework) &nbsp; · &nbsp; [Action grounding](#interaction-interfaces-and-action-grounding) &nbsp; · &nbsp; [Orchestration](#runtime-orchestration-and-task-continuity) &nbsp; · &nbsp; [Experience](#experience-reuse-and-continual-learning) &nbsp; · &nbsp; [Evaluation](#evaluation-benchmarks-and-protocols)
+| Topic | Guiding question |
+| :--- | :--- |
+| **[Foundations](#foundations-and-analytical-framework)** | How do reasoning, skills and control work together? |
+| **[Action grounding](#interaction-interfaces-and-action-grounding)** | Which actions can the robot execute in this scene? |
+| **[Orchestration](#runtime-orchestration-and-task-continuity)** | What if the world changes while the model is thinking? |
+| **[Experience](#experience-reuse-and-continual-learning)** | How can a failed attempt improve the next one? |
+| **[Evaluation](#evaluation-benchmarks-and-protocols)** | What does a successful trial tell us about the system? |
+
+[Browse all titles →](paper-list.md) &nbsp; · &nbsp; [Compare benchmarks →](#benchmark-comparison)
 
 <a name="foundations-and-analytical-framework"></a>
 
-### 01 &nbsp; Foundations and analytical framework
+## §2 &nbsp; Foundations and analytical framework
+
+<p align="center">
+  <a href="figure/fig02-framework.png?raw=true"><img src="figure/fig02-framework.png" width="100%" alt="A robot moving a block to a tray coordinates task reasoning, callable skills and local control through a shared state."></a>
+</p>
+<p align="center">
+  <a href="figure/fig02-framework.png?raw=true"><strong>Fig. 2 ↗</strong></a> &nbsp; System 2 plans the transfer, System 1 runs the grasp skill and System 0 controls the gripper.
+</p>
 
 <a name="cognitive-foundations-and-agent-architectures"></a>
 
@@ -99,7 +110,7 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -396,13 +407,22 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
+[↑ Topics](#all-papers) &nbsp; · &nbsp; [Action grounding →](#interaction-interfaces-and-action-grounding)
+
 <a name="interaction-interfaces-and-action-grounding"></a>
 
-### 02 &nbsp; Interaction interfaces and action grounding
+## §3 &nbsp; Interaction interfaces and action grounding
+
+<p align="center">
+  <a href="figure/fig03-grounding.png?raw=true"><img src="figure/fig03-grounding.png" width="100%" alt="Six levels from task goal to actuation, with checks for skill calls, motion plans and control targets."></a>
+</p>
+<p align="center">
+  <a href="figure/fig03-grounding.png?raw=true"><strong>Fig. 3 ↗</strong></a> &nbsp; Before the arm moves, the robot checks the target pose, reachability and clearance.
+</p>
 
 <a name="action-interfaces-and-execution-contracts"></a>
 
@@ -889,7 +909,7 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -1082,13 +1102,22 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
+[↑ Topics](#all-papers) &nbsp; · &nbsp; [Orchestration →](#runtime-orchestration-and-task-continuity)
+
 <a name="runtime-orchestration-and-task-continuity"></a>
 
-### 03 &nbsp; Runtime orchestration and task continuity
+## §4 &nbsp; Runtime orchestration and task continuity
+
+<p align="center">
+  <a href="figure/fig04-orchestration.png?raw=true"><img src="figure/fig04-orchestration.png" width="100%" alt="Event-driven reasoning, asynchronous skills and continuous control exchange observations and progress through the runtime state."></a>
+</p>
+<p align="center">
+  <a href="figure/fig04-orchestration.png?raw=true"><strong>Fig. 4 ↗</strong></a> &nbsp; Control continues while skills report progress and the model plans the next step.
+</p>
 
 <a name="state-and-context-organization"></a>
 
@@ -1247,7 +1276,7 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -1496,7 +1525,7 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -1817,13 +1846,22 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
+[↑ Topics](#all-papers) &nbsp; · &nbsp; [Experience →](#experience-reuse-and-continual-learning)
+
 <a name="experience-reuse-and-continual-learning"></a>
 
-### 04 &nbsp; Experience reuse and continual learning
+## §5 &nbsp; Experience reuse and continual learning
+
+<p align="center">
+  <a href="figure/fig06-experience.png?raw=true"><img src="figure/fig06-experience.png" width="100%" alt="Execution evidence informs memory retrieval, changes to the harness or training of a replacement model."></a>
+</p>
+<p align="center">
+  <a href="figure/fig06-experience.png?raw=true"><strong>Fig. 6 ↗</strong></a> &nbsp; A failed grasp can inform a memory, a revised skill or a model update.
+</p>
 
 <a name="experience-representation-storage-and-retrieval"></a>
 
@@ -1982,7 +2020,7 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -2239,7 +2277,7 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -2488,13 +2526,22 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
+[↑ Topics](#all-papers) &nbsp; · &nbsp; [Evaluation →](#evaluation-benchmarks-and-protocols)
+
 <a name="evaluation-benchmarks-and-protocols"></a>
 
-### 05 &nbsp; Evaluation benchmarks and protocols
+## §6 &nbsp; Evaluation benchmarks and protocols
+
+<p align="center">
+  <a href="figure/fig07-evaluation.png?raw=true"><img src="figure/fig07-evaluation.png" width="100%" alt="Five evaluation dimensions and a comparison of direct and partial benchmark coverage."></a>
+</p>
+<p align="center">
+  <a href="figure/fig07-evaluation.png?raw=true"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars indicate direct coverage. Outlined bars indicate partial coverage.
+</p>
 
 <a name="grounding-generalization-and-simulation-to-real-evaluation"></a>
 
@@ -2661,7 +2708,7 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -2814,7 +2861,7 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -3039,7 +3086,7 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -3128,9 +3175,11 @@ Choose a topic, then expand a title for notes in English and Chinese. [View all 
 </table>
 </details>
 
-[↑ Back to top](#all-papers)
+[↑ Back to topics](#all-papers)
 
 </details>
+
+[↑ Topics](#all-papers) &nbsp; · &nbsp; [Benchmark comparison →](#benchmark-comparison)
 
 ## Benchmark comparison
 
