@@ -246,3 +246,12 @@ Table 3 groups evaluations by scenario. Action grounding has separate groups for
 [↑ All groups](#coverage-by-scenario)
 
 **Reading the audit.** Only Embodied First Exam includes a non-pausing simulation subset in Table 3. The memory suites test reuse under step-paused execution. Section 6.3 identifies four gaps in the evidence — real-time coordination, context management and end-to-end recovery, incomplete metric coverage, and the difficulty of isolating component effects while preserving all three tiers.
+
+## Further reading from Section 6
+
+The survey discusses these studies outside the Table 3 audit. They illustrate different ways to test why a robot succeeds or fails. The coverage ratings above apply only to the audited entries.
+
+- **Where did the task break down?** [PhaseDiag](https://arxiv.org/abs/2612.08042) starts trials at different stages of expert trajectories. [The code-policy audit](https://arxiv.org/abs/2612.02930) separates runtime errors from programs that finish normally without achieving the task.
+- **Can a robot still recover?** [RoboIntervene](https://arxiv.org/abs/2612.05133) pairs intervention points with successful corrections. [The exact recoverability audit](https://arxiv.org/abs/2612.18240) checks which saved states still admit a solution within the remaining action budget.
+- **What survives a reset?** [Robot Daily Exam](https://arxiv.org/abs/2612.15352) retains notes and scripts across workdays. [RoboRSIBench](https://arxiv.org/abs/2612.25122) fixes experience after practice to test transfer without online verifier feedback.
+- **What does latency cost?** [LAGEN](https://arxiv.org/abs/2612.08038) replays variable delays in simulation. [A paired hardware study](https://arxiv.org/abs/2612.12567) compares compute energy for blocking and asynchronous execution, including attempts that time out.
