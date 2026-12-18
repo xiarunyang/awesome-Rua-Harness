@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<title>Embodied Agent Harnesses</title>
+<rect width="64" height="64" rx="15" fill="#102b4e"/>
+<g fill="none" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" stroke="#78e4df">
+  <path d="M12 21 32 11 52 21 32 31ZM12 32 32 42 52 32"/>
+  <path d="M12 43 32 53 52 43" stroke="#ffbf68"/>
+</g></svg>

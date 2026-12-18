@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="178" viewBox="0 0 280 178" role="img">
+<title>Section 2 · Foundations</title>
+<defs><linearGradient id="ink" x2=".4" y2="1"><stop stop-color="#c9e0ff"/><stop offset=".9" stop-color="#548fe9"/></linearGradient></defs>
+<rect x="2" y="2" width="276" height="174" rx="23" fill="#edf5ff" stroke="#c9e0ff" stroke-width="3"/>
+<g fill="#214e9d" font-family="Arial, Helvetica, sans-serif">
+  <text x="22" y="39" font-size="23" font-weight="bold">§2</text>
+  <path d="M239 25h16v16m-16 0 16-16" stroke="#214e9d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(96 23)" stroke="#214e9d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 55 44 34 88 55 44 76Z" fill="url(#ink)"/>
+<path d="M0 40 44 19 88 40 44 61Z" fill="white"/>
+<path d="M0 24 44 3 88 24 44 45Z" fill="url(#ink)"/>
+<path d="m28 24 16-8 16 8-16 8z" fill="white" stroke="none"/></g>
+  <text x="140" y="146" font-size="30" text-anchor="middle" font-weight="bold">Foundations</text>
+</g>
+</svg>

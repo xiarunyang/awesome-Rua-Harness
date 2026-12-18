@@ -1,104 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1320" height="414" viewBox="0 0 1320 414" role="img" aria-labelledby="title desc">
 <title id="title">Where Thought Meets the World</title>
-<desc id="desc">A Review of Embodied Agent Harnesses. A blue industrial arm closes its gripper around an orange cube above an isometric work surface.</desc>
+<desc id="desc">A Review of Embodied Agent Harnesses. A robotic arm lifts an amber cube from a grid. A dotted path connects a planned pose to the measured grasp.</desc>
 <defs>
-  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#b0c5da"/></pattern>
-  <pattern id="floor" width="80" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 40 0 80 16 40 32Z" fill="none" stroke="#98b2cc" stroke-width="1"/></pattern>
-  <linearGradient id="sky"><stop stop-color="#f4f7fd"/><stop offset="1" stop-color="#e1eeff"/></linearGradient>
-  <linearGradient id="fade"><stop offset=".47" stop-color="white" stop-opacity="0"/><stop offset=".69" stop-color="white"/></linearGradient>
-  <mask id="veil"><rect width="1280" height="380" fill="url(#fade)"/></mask>
-  <clipPath id="border"><rect width="1280" height="380" rx="22"/></clipPath>
-  <g id="joint" stroke="#102d61" stroke-width="3">
-    <circle cx="7" cy="2" r="40" fill="#132f62"/>
-    <circle r="40" fill="#346cee"/>
-    <path d="M-36 -8A37 37 0 0 1 27 -25" stroke="#99cdff" fill="none"/>
-    <circle r="29" fill="#e9f4ff"/>
-    <circle r="21" fill="#bbdaff"/>
-    <circle r="11" fill="#224aa4"/>
-    <circle r="5" fill="#618aff" stroke="none"/>
-    <path d="M-4 -34h8M-4 34h8M-34 -4v8M34 -4v8" stroke-width="2.5"/>
+  <linearGradient id="ocean" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#07162c"/><stop offset=".55" stop-color="#102a50"/><stop offset="1" stop-color="#123c63"/></linearGradient>
+  <radialGradient id="mist"><stop stop-color="#1c8cc2" stop-opacity=".52"/><stop offset="1" stop-color="#106bb9" stop-opacity="0"/></radialGradient>
+  <radialGradient id="light"><stop stop-color="#ffbd57" stop-opacity=".43"/><stop offset="1" stop-color="#fa8725" stop-opacity="0"/></radialGradient>
+  <linearGradient id="metal" x1=".2" y1="0" x2=".32" y2="1"><stop stop-color="white"/><stop offset=".38" stop-color="#e3f5ff"/><stop offset=".8" stop-color="#a4c6eb"/><stop offset="1" stop-color="#6298d8"/></linearGradient>
+  <linearGradient id="blue" x1=".18" y1="0" x2=".2" y2="1"><stop stop-color="#79e7f4"/><stop offset=".29" stop-color="#3a9beb"/><stop offset=".77" stop-color="#2162b9"/><stop offset="1" stop-color="#0e3885"/></linearGradient>
+  <linearGradient id="base"><stop stop-color="#6295ca"/><stop offset=".25" stop-color="#fff"/><stop offset=".56" stop-color="#c1ddfa"/><stop offset="1" stop-color="#397abf"/></linearGradient>
+  <linearGradient id="cube" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ffdc82"/><stop offset="1" stop-color="#ff852c"/></linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.25" fill="#b8eeff" opacity=".34"/></pattern>
+  <pattern id="plane" width="98" height="38" patternUnits="userSpaceOnUse"><path d="M0 19 49 0 98 19 49 38Z" fill="none" stroke="#7bb9ec" stroke-width="1.1" opacity=".49"/></pattern>
+  <linearGradient id="fade"><stop stop-color="black"/><stop offset=".6" stop-color="white"/></linearGradient>
+  <mask id="f"><rect x="530" width="800" height="414" fill="url(#fade)"/></mask>
+  <clipPath id="page"><rect width="1320" height="414" rx="24"/></clipPath>
+  <g id="bearing" stroke="#081f42" stroke-width="3">
+    <circle cx="5" cy="5" r="43" fill="#0a326a"/>
+    <circle r="42" fill="url(#metal)"/><circle r="34" fill="#102949"/>
+    <circle r="27" fill="url(#blue)" stroke="#5bacec" stroke-width="1.8"/>
+    <circle r="17" fill="#153764"/><circle r="11" fill="url(#metal)"/>
+    <circle r="5" fill="#36becf" stroke-width="2"/>
+    <path d="M-27 -7A28 28 0 0 1 17 -22M24 14A28 28 0 0 1 -16 23" stroke="#88f9ff" fill="none" stroke-width="3.6"/>
+    <path d="M0 -37v-2M0 37v2M37 0h2M-37 0h-2"/>
   </g>
-  <g id="tick" stroke="#4874a5" stroke-width="2"><path d="M0 -7V7M-7 0H7"/></g>
+  <path id="cross" d="M-8 0H8M0 -8V8" stroke="#68dcea" stroke-width="1.5"/>
 </defs>
-<g clip-path="url(#border)">
-  <rect width="1280" height="380" fill="url(#sky)"/>
-  <g mask="url(#veil)">
-    <rect width="1280" height="380" fill="url(#dots)" opacity=".65"/>
-    <rect y="267" width="1280" height="113" fill="url(#floor)" opacity=".63"/>
-    <path d="M633 267H1280" stroke="#a7beda"/>
-  </g>
-  <g fill="none" stroke="#8faeda" stroke-width="1.6">
-    <circle cx="990" cy="203" r="250"/>
-    <circle cx="990" cy="203" r="230" stroke-dasharray="4 9"/>
-    <path d="M740 204H1258M990 0V370" stroke-dasharray="8 8"/>
-  </g>
-  <g fill="#2460d8">
-    <use href="#tick" x="1239" y="204"/>
-    <use href="#tick" x="744" y="48"/><use href="#tick" x="1194" y="48"/>
-    <circle cx="766" cy="92" r="5"/><circle cx="1190" cy="353" r="5"/>
-  </g>
-  <path d="M707 292Q737 236 820 235T946 319" fill="none" stroke="#ed7840" stroke-width="2.4" stroke-dasharray="7 7"/>
-  <g fill="#7ca0dd" opacity=".32">
-    <ellipse cx="1106" cy="319" rx="121" ry="21"/>
-    <path d="M767 307 823 286 905 307 850 329Z"/>
-  </g>
-  <path d="M779 308 821 291 863 308 821 325Z" fill="none" stroke="#ed6926" stroke-width="2.5" stroke-dasharray="6 5"/>
-  <g stroke="#102d61" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
-    <!-- Pedestal and rear cable -->
-    <path d="M1004 302V318C1004 341 1184 341 1184 318V302" fill="#142f68"/>
-    <ellipse cx="1094" cy="302" rx="90" ry="17" fill="#bbdaff"/>
-    <path d="M1043 246 1025 300C1025 318 1163 318 1163 300L1145 246Z" fill="#3673ef"/>
-    <path d="M1103 260 1100 312Q1164 310 1162 300L1144 254" fill="#2149ad" stroke="none"/>
-    <path d="M1037 294 1049 260" stroke="#8dbfff" stroke-width="5"/>
-    <path d="M1136 289h-16m13-8h-13" stroke-width="3"/>
-    <path d="M1137 240C1178 182 1132 171 1095 112S1037 30 995 51" fill="none" stroke-width="12"/>
-    <path d="M1137 240C1178 182 1132 171 1095 112S1037 30 995 51" fill="none" stroke="#4a70ae" stroke-width="4"/>
-    <!-- Upper arm -->
-    <g transform="translate(1000 75) rotate(61)">
-      <path d="M0 -30 150 -45 204 -30 205 34 147 43 0 29Z" fill="#133887"/>
-      <path d="M0 -25 139 -33 190 -21 190 38 127 40 0 30Z" fill="#4c88ff"/>
-      <path d="M15 15 142 20 185 37 132 39 14 30Z" fill="#2b5bce" stroke="none"/>
-      <path d="M37 -20 124 -24" stroke="#b0d6ff" stroke-width="5"/>
-      <path d="M53 -6H118L128 7H60Z" fill="#153b86" stroke-width="2"/>
-      <path d="M65 1H99" stroke="#96cbff" stroke-width="3"/>
+<g clip-path="url(#page)">
+  <rect width="1320" height="414" fill="url(#ocean)"/>
+  <ellipse cx="1080" cy="167" rx="473" ry="340" fill="url(#mist)"/>
+  <g mask="url(#f)">
+    <rect x="530" width="800" height="414" fill="url(#dots)"/>
+    <path d="M520 306H1320V414H520Z" fill="url(#plane)"/>
+    <path d="M520 306H1320" stroke="#559dcc" stroke-width="1.3"/>
+    <g fill="none" stroke="#77cbef" stroke-width="1.5">
+      <circle cx="1068" cy="213" r="213" opacity=".4"/>
+      <circle cx="1068" cy="213" r="243" opacity=".55" stroke-dasharray="3 12"/>
+      <path d="M825 213H1311M1068 0V414" opacity=".48" stroke-dasharray="9 11"/>
+      <path d="M825 225A243 243 0 0 1 981 -14M1292 119A243 243 0 0 1 1287 318" stroke="#62e4f0" opacity=".85"/>
     </g>
-    <use href="#joint" transform="translate(1094 244) scale(1.27)"/>
-    <!-- Forearm -->
-    <path d="M817 146C827 74 871 103 935 61Q965 41 990 51" fill="none" stroke-width="10"/>
-    <g transform="translate(821 154) rotate(-24)">
-      <path d="M-5 -23 141 -35 196 -35 197 31 139 38 -5 24Z" fill="#193e90"/>
-      <path d="M0 -24 143 -29 156 -20 154 32 54 28 0 21Z" fill="#3879fb"/>
-      <path d="M28 -17 135 -21" stroke="#acd4ff" stroke-width="5"/>
-      <path d="M31 9 154 7 154 31 44 25Z" fill="#2455bb" stroke="none"/>
-      <path d="M42 -6H115" stroke="#183c8c" stroke-width="7"/>
-      <path d="M47 -6H83" stroke="#ff9149" stroke-width="5"/>
-      <path d="M121 17H140M121 23H140" stroke-width="2.5"/>
-    </g>
-    <use href="#joint" x="1000" y="75"/>
-    <!-- End effector and object -->
-    <path d="M802 150H840V206H802Z" fill="#82b4ff"/>
-    <path d="M821 151H840V206H821Z" fill="#3160bc"/>
-    <use href="#joint" transform="translate(821 154) scale(.76)"/>
-    <path d="M776 191H866V209H776Z" fill="#2554b4"/>
-    <path d="M776 191H866V198H776Z" fill="#85b7ff" stroke-width="2.5"/>
-    <path d="M778 207H797L784 225V253H771V222Z M864 207H845L858 225V253H871V222Z" fill="#142f66"/>
-    <path d="M784 232 821 217 858 232V272L821 288 784 272Z" fill="#fa8033" stroke="#933512" stroke-width="3"/>
-    <path d="M821 247V286L856 271V232Z" fill="#dd4b17" stroke="none"/>
-    <path d="M784 232 821 217 858 232 821 248Z" fill="#ffbb67" stroke="#a73c11" stroke-width="2.4"/>
-    <path d="M821 248V286" stroke="#a73c11" stroke-width="2.4"/>
-    <path d="M790 241V267L814 277" fill="none" stroke="#ffaf60" stroke-width="3"/>
+    <use xlink:href="#cross" x="800" y="61"/><use xlink:href="#cross" x="1258" y="61"/><use xlink:href="#cross" x="1281" y="213"/>
+    <circle cx="1292" cy="119" r="5" fill="#7cfff6"/><circle cx="825" cy="225" r="5" fill="#7cfff6"/>
   </g>
-  <!-- Editorial title -->
-  <g transform="translate(62 0)">
-    <g fill="#2159c6">
-      <path d="M0 52H43V57H0Z"/>
-      <text x="58" y="62" font-family="Arial, sans-serif" font-size="20" font-weight="bold" letter-spacing="4">EMBODIED INTELLIGENCE</text>
+  <g transform="translate(38 11)" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="1100" cy="347" rx="154" ry="26" fill="#011731" opacity=".45"/>
+    <ellipse cx="1100" cy="345" rx="130" ry="22" fill="none" stroke="#3dd0df" opacity=".75" stroke-dasharray="6 6"/>
+    <path d="M715 338C748 242 807 237 846 264S957 272 971 334" stroke="#ffb760" stroke-width="2.5" stroke-dasharray="6 9" fill="none"/>
+    <g stroke="#ffc572" fill="#ff9933" fill-opacity=".09" stroke-width="1.7">
+      <path d="M804 331 846 313 888 331 846 349Z" stroke-dasharray="6 6"/>
+      <circle cx="715" cy="338" r="5"/><circle cx="971" cy="334" r="5"/>
     </g>
-    <g font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="bold" letter-spacing="-3" fill="#112b51">
-      <text y="158">Where <tspan fill="#2259ce" font-style="italic">Thought</tspan></text>
-      <text y="247">Meets the World</text>
+    <ellipse cx="846" cy="277" rx="108" ry="113" fill="url(#light)"/>
+    <ellipse cx="846" cy="331" rx="91" ry="21" fill="url(#light)"/>
+    <g stroke="#061831" stroke-width="4">
+      <path d="M999 320v19c0 25 203 25 203 0v-19Z" fill="#092456"/>
+      <ellipse cx="1100" cy="321" rx="102" ry="18" fill="#99caf4"/>
+      <path d="M1023 297v21c0 19 154 19 154 0v-21Z" fill="url(#base)"/>
+      <path d="M1024 305c10 19 143 19 152 0" stroke="#184688" fill="none" stroke-width="6"/>
+      <path d="M1046 249 1023 296C1023 316 1177 316 1177 296L1152 249Z" fill="url(#blue)"/>
+      <path d="M1064 296h66" stroke="#87ffff" stroke-width="4"/>
+      <path d="M1146 259C1240 197 1122 59 1060 49" fill="none" stroke-width="15"/>
+      <path d="M1146 258C1240 196 1122 58 1060 48" fill="none" stroke="#43689c" stroke-width="4"/>
+      <g transform="translate(1019 73) rotate(66)">
+        <path d="M0 -41 144 -54 202 -39 198 48 0 35Z" fill="url(#blue)"/>
+        <path d="M8 -31 139 -41 202 -24 194 42 0 35Z" fill="url(#metal)"/>
+        <path d="M41 -12 133 -18 150 -6 126 10 41 12Z" fill="#123067"/>
+        <path d="M58 0 106 -3" fill="none" stroke="#49efec" stroke-width="4.5"/>
+        <path d="M60 25 131 21" stroke="#557eb1" stroke-width="2.6"/>
+      </g>
+      <use xlink:href="#bearing" transform="translate(1100 255) scale(1.23)"/>
+      <path d="M846 154C841 74 953 109 986 52" fill="none" stroke-width="12"/>
+      <path d="M846 152C841 72 953 107 986 50" fill="none" stroke="#5278ac" stroke-width="3"/>
+      <g transform="translate(846 151) rotate(-24.3)">
+        <path d="M-4 -25 144 -39 191 -36 192 36 148 40 -4 28Z" fill="url(#blue)"/>
+        <path d="M-4 -24 123 -34 150 -22 155 28 27 23 -4 13Z" fill="url(#metal)"/>
+        <path d="M42 -13 128 -17 138 -7 126 1 42 5Z" fill="#15315f" stroke-width="2.4"/>
+        <path d="M52 -5 102 -8" stroke="#55ecea" stroke-width="4.5"/>
+        <path d="M116 11h19m-19 6h19" stroke-width="2.4"/>
+      </g>
+      <use xlink:href="#bearing" x="1019" y="73"/>
+      <path d="M823 146h46v65h-46z" fill="url(#base)"/>
+      <path d="M825 185h42v10h-42z" fill="#102e57" stroke-width="2"/>
+      <use xlink:href="#bearing" transform="translate(846 151) scale(.75)"/>
+      <rect x="792" y="201" width="108" height="24" rx="5" fill="url(#metal)"/>
+      <path d="M807 214h78" stroke="#1a488e" stroke-width="5"/>
+      <path d="M800 225H824L805 249V277H789V244Z M892 225H868L887 249V277H903V244Z" fill="url(#base)"/>
+      <path d="M805 249 846 232 887 249V293L846 310 805 293Z" fill="url(#cube)" stroke="#ffda80" stroke-width="2"/>
+      <path d="M846 266 887 249V293L846 310Z" fill="#f4752c" stroke="#ffbe50" stroke-width="2"/>
+      <path d="M805 249 846 232 887 249 846 266Z" fill="#ffdd85" stroke="#fff2c2" stroke-width="2.6"/>
+      <path d="M813 263V287L837 297" stroke="#ffe38f" fill="none" stroke-width="2.6"/>
     </g>
-    <text y="314" font-family="Arial, sans-serif" font-size="30" fill="#304969">A Review of Embodied Agent Harnesses</text>
+  </g>
+  <g transform="translate(64 0)">
+    <g transform="translate(0 45)" stroke="#71e7df" fill="none" stroke-width="2.7" stroke-linejoin="round">
+      <path d="M0 8 16 0 32 8 16 16ZM0 16 16 24 32 16M0 24 16 32 32 24"/>
+    </g>
+    <text x="50" y="69" fill="#89ede4" font-family="Arial, sans-serif" font-size="21" font-weight="bold" letter-spacing="4">EMBODIED INTELLIGENCE</text>
+    <g fill="#f7fbff" font-size="85" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" letter-spacing="-3">
+      <text y="170">Where <tspan font-style="italic" fill="#80e5e2">Thought</tspan></text>
+      <text y="264">Meets the World</text>
+    </g>
+    <path d="M1 303H49" stroke="#ffba61" stroke-width="4"/>
+    <text y="355" fill="#d6e7fa" font-family="Arial, sans-serif" font-size="32">A Review of Embodied Agent Harnesses</text>
   </g>
 </g>
 </svg>

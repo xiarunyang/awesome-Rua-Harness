@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="382" height="88" viewBox="0 0 382 88" role="img">
+<title>Chapter Guide</title>
+<rect x="1" y="1" width="380" height="86" rx="20" fill="#113052" stroke="#113052" stroke-width="2"/>
+<g stroke="#f7fbff" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6">
+  <g transform="translate(28 21) scale(.93)"><path d="M4 7Q16 3 25 10Q34 3 46 7V40Q34 36 25 43Q16 36 4 40ZM25 10V43M11 17L18 18M11 25L18 26M32 18L39 17M32 26L39 25"/></g>
+  <path d="M328 44h24m-12-12 12 12-12 12"/>
+</g>
+<text x="200.0" y="56" fill="#f7fbff" text-anchor="middle" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="32" font-weight="bold">Chapter Guide</text>
+</svg>

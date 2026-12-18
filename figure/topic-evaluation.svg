@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="178" viewBox="0 0 280 178" role="img">
+<title>Section 6 · Evaluation</title>
+<defs><linearGradient id="ink" x2=".4" y2="1"><stop stop-color="#ffd2da"/><stop offset=".9" stop-color="#e66781"/></linearGradient></defs>
+<rect x="2" y="2" width="276" height="174" rx="23" fill="#fff0f3" stroke="#ffd2da" stroke-width="3"/>
+<g fill="#923952" font-family="Arial, Helvetica, sans-serif">
+  <text x="22" y="39" font-size="23" font-weight="bold">§6</text>
+  <path d="M239 25h16v16m-16 0 16-16" stroke="#923952" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(96 23)" stroke="#923952" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="46" width="14" height="23" fill="white" rx="3"/><rect x="35" y="32" width="14" height="37" fill="url(#ink)" rx="3"/><rect x="61" y="16" width="14" height="53" fill="white" rx="3"/>
+<path d="M7 18 17 28 39 5" fill="none" stroke-width="6"/><path d="M3 69H82" fill="none" stroke-width="4"/></g>
+  <text x="140" y="146" font-size="30" text-anchor="middle" font-weight="bold">Evaluation</text>
+</g>
+</svg>

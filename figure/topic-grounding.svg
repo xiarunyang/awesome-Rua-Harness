@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="178" viewBox="0 0 280 178" role="img">
+<title>Section 3 · Grounding</title>
+<defs><linearGradient id="ink" x2=".4" y2="1"><stop stop-color="#b8ecdf"/><stop offset=".9" stop-color="#1db6a7"/></linearGradient></defs>
+<rect x="2" y="2" width="276" height="174" rx="23" fill="#e8faf6" stroke="#b8ecdf" stroke-width="3"/>
+<g fill="#07645f" font-family="Arial, Helvetica, sans-serif">
+  <text x="22" y="39" font-size="23" font-weight="bold">§3</text>
+  <path d="M239 25h16v16m-16 0 16-16" stroke="#07645f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(96 23)" stroke="#07645f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25V8h17M68 8h17v17M3 53v17h17M68 70h17V53" fill="none" stroke-width="5"/>
+<path d="M17 25 44 12 71 25V54L44 68 17 54Z" fill="white"/>
+<path d="M17 25 44 38 71 25V54L44 68V38" fill="url(#ink)"/>
+<path d="M17 25 44 12 71 25 44 38Z" fill="#99eee1"/></g>
+  <text x="140" y="146" font-size="30" text-anchor="middle" font-weight="bold">Grounding</text>
+</g>
+</svg>
