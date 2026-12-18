@@ -16,7 +16,7 @@
 
 ### 三层架构与运行闭环
 
-[![图 1　具身智能体运行时如何连接模型决策、物理执行与经验复用](figure/fig01-overview.png)](figure/fig01-overview.png?raw=true)
+[![图 1　具身智能体运行时如何连接模型决策、物理执行与经验复用](https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig01-overview.png)](https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig01-overview.png)
 
 | 层级 | 职责 |
 | --- | --- |
@@ -34,14 +34,16 @@ Harness 协调三层之间的能力调用、执行状态与反馈。论文把闭
 
 ### 评测与开放问题
 
-[图 7](README.md#evaluation-benchmarks-and-protocols) 展示了一个容易忽略的差别。许多基准能测出机器人从标准起点完成任务的成功率，但[表 3](evaluation.md#coverage-by-scenario) 中只有 RoboRecover 直接测量执行偏差后的恢复。它从已知偏差状态开始，因此还需单独检验机器人能否发现失败并判断原因。
+[图 7](README.md#evaluation-benchmarks-and-protocols) 对照了五个评测维度。[表 3](evaluation.md#coverage-by-scenario) 中有 23 项直接衡量任务完成，3 项直接衡量扰动后能否完成任务。RoboRecover 从回放重建的偏差状态开始，MemTransfer 只统计尝试进入新封闭网格的回合，EmbodiedGovBench 的协议 C 使用故障注入场景。三者的起点和分母不同，恢复率不能直接排名。
 
 [表 2](evaluation.md#evaluation-dimensions-and-metrics) 将**任务完成、持续执行与恢复、经验利用**分别对应三个缺口。评测每项能力时还要报告**执行效率、安全与可控性**。比较时应匹配基座模型、本体、可用观测、计算预算、动作接口层级和时钟模式，并用独立证据核实完成声明。
 
-表 3 按动作落地与泛化、长程执行与恢复、跨回合经验利用、执行安全与运行治理组织评测，也纳入了 DINO-WM 的预测与规划解耦协议和 vla-eval 评测基础设施。报告主指标记为直接覆盖，仅报告诊断指标或代理指标记为部分覆盖。例如，单任务推理成本属于执行效率主指标，批量吞吐量只能部分反映效率。
+表 3 逐维度采用正文、附录和子实验中最强的已报告证据，子集结果仅适用于测试条件。直接覆盖通常需要主指标。以执行效率为例，实测完整试验时间、观测到动作的延迟或折算到单任务的推理费用可以直接计入。模拟时间、令牌数和批量吞吐量只算部分覆盖。详见[完整评测与判定依据](evaluation.md)。
 
 [第 6 节](survey-guide.md#6-评测与比较) 还讨论了表外的补充工作。例如，[Robot Daily Exam](https://arxiv.org/abs/2612.15352) 通过跨工作日保留脚本和笔记来考察经验复用，[RoboRSIBench](https://arxiv.org/abs/2612.25122) 在练习后冻结经验，检验智能体能否迁移到留出的任务。两种设计的关键差异在于哪些信息能保留、测试阶段还能得到哪些反馈。
 
-Embodied First Exam 的标准设置包含 456 个核心任务，其中 54 个任务还在推理时持续运行仿真的实时设置下评测。现有评测对过时状态、完整恢复过程、虚假完成、记忆失效与人工干预成本的测量仍不充分，也难以在保留三层真实执行细节的同时分离各组件的贡献。
+Embodied First Exam 的 456 个标准任务中，54 个还在推理期间持续仿真的设置下评测。ManiGuard 子集同时要求达成目标和全程无违规。现有评测仍难以在保留三层真实执行细节的同时，分清基座模型、运行时与物理控制器各自的贡献。
 
 [第 7 节](survey-guide.md#7-开放问题) 讨论安全与可控性、公平评测与组件归因、真机长期运行、跨模型与跨本体接口、长期记忆与持续学习。模型和运行时共同演化时，每次更新都需要可追溯的证据、留出任务上的回归检查和安全回滚机制。
+
+以抓取核验器为例，重试变少可能是误拒绝减少，也可能是系统接受了更多不稳的抓取。比较新旧版本时，需要用独立标注的相同记录核验两类错误，再检查真机搬运结果。异步训练时还要记录采集策略的版本，评估策略滞后对经验复用的影响。

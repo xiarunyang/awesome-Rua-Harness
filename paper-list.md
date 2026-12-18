@@ -211,7 +211,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </details>
 
 <details>
-<summary><code>2023</code> &nbsp;<strong>RT-2</strong>: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control &nbsp;<a href="https://doi.org/10.48550/arXiv.2307.15818">[Paper]</a></summary>
+<summary><code>2023</code> &nbsp;<strong>RT-2</strong>: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control &nbsp;<a href="https://proceedings.mlr.press/v229/zitkovich23a.html">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
 <tbody><tr><td valign="top">RT-2 treats robot actions as tokens and co-trains a vision-language model on robot trajectories and web-scale vision-language examples. It provides a reference point for what semantic transfer an end-to-end policy can inherit before a harness adds runtime verification or recovery.</td><td valign="top">RT-2 把机器人动作表示为 token，使用机器人轨迹和互联网视觉语言样本共同训练模型。它有助于区分端到端策略能够继承的语义迁移能力，以及外围运行时需要补足的验证与恢复能力。</td></tr></tbody>
@@ -278,7 +278,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2026</code> &nbsp;<strong>Cosmos 3</strong>: Omnimodal World Models for Physical AI &nbsp;<a href="https://doi.org/10.48550/arXiv.2606.02800">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">Cosmos 3 describes omnimodal world models for physical AI. It belongs with predictive components that model multiple kinds of observations and can inform planning or training.</td><td valign="top">Cosmos 3 研究面向物理 AI 的全模态世界模型，属于可对多种观测建模、为规划或训练提供预测的组件。</td></tr></tbody>
+<tbody><tr><td valign="top">The survey cites Cosmos 3 as an example of a world-action model that relates predicted environmental dynamics to robot actions.</td><td valign="top">综述将 Cosmos 3 作为世界动作模型的例子，用于讨论如何预测环境动态及其与机器人动作的相互影响。</td></tr></tbody>
 </table>
 </details>
 
@@ -355,7 +355,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </details>
 
 <details>
-<summary><code>2026</code> &nbsp;<strong>Self-Improving Embodied Agents</strong>: Making the Leap from Virtual to Real Worlds &nbsp;<a href="https://roboprobe.org/blog/self-improving-embodied-agents/">[Paper]</a></summary>
+<summary><code>2026</code> &nbsp;<strong>Self-Improving Embodied Agents</strong>: Making the Leap from Virtual to Real Worlds &nbsp;<a href="https://arxiv.org/abs/2611.39809">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
 <tbody><tr><td valign="top">Examines how self-improving embodied agents move from virtual tasks toward real-world deployment. Its relevance is the transfer of experience and the need to retest learned behavior under physical constraints.</td><td valign="top">讨论具身智能体如何从虚拟任务迁移至真实环境并持续改进，重点关联经验转移和物理条件下的再验证。</td></tr></tbody>
@@ -385,7 +385,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 ### Action interfaces and execution contracts
 
 <details>
-<summary><code>2024</code> &nbsp;<strong>OK-Robot</strong>: What Really Matters in Integrating Open-Knowledge Models for Robotics &nbsp;<a href="https://doi.org/10.15607/RSS.2024.XX.091">[Paper]</a></summary>
+<summary><code>2024</code> &nbsp;Demonstrating <strong>OK-Robot</strong>: What Really Matters in Integrating Open-Knowledge Models for Robotics &nbsp;<a href="https://doi.org/10.15607/RSS.2024.XX.091">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
 <tbody><tr><td valign="top">OK-Robot assembles open-vocabulary object localization, mobile navigation, and grasping into a complete pick-and-drop pipeline for homes. A scene scan grounds a free-form object query, after which the robot approaches the object and invokes grasp and placement components. The real-home demonstrations make it a useful reference for evaluating how perception, navigation, and manipulation interfaces interact in a complete system.</td><td valign="top">OK-Robot 把开放词汇物体定位、移动导航和抓取整合成家居取放系统。系统先用场景扫描匹配用户用自然语言描述的目标，再驱动机器人靠近物体，调用抓取和放置组件。真机家居实验适合用来分析感知、导航和操作接口在完整任务里如何相互影响。</td></tr></tbody>
@@ -393,7 +393,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </details>
 
 <details>
-<summary><code>2022</code> &nbsp;<strong>Do As I Can, Not As I Say</strong>: Grounding Language in Robotic Affordances &nbsp;<a href="https://doi.org/10.48550/arXiv.2204.01691">[Paper]</a></summary>
+<summary><code>2023</code> &nbsp;<strong>Do As I Can, Not As I Say</strong>: Grounding Language in Robotic Affordances &nbsp;<a href="https://proceedings.mlr.press/v205/ichter23a.html">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
 <tbody><tr><td valign="top">SayCan grounds a language model’s proposed next steps in a fixed library of robot skills. It combines a language-model score for how useful each skill is to the task with a learned affordance score for whether that skill can succeed in the current state, then selects and executes a skill before scoring again. In the survey, this illustrates the difference between semantic relevance and physical feasibility at skill-selection time. Its coverage depends on the available skills and affordance estimates.</td><td valign="top">SayCan 将语言模型提出的下一步落到预定义技能库上。系统把每个技能对任务的语义相关性与其在当前状态下的成功可能性结合起来，选出一个技能执行，再为下一步重新评分。在综述里，它说明了为什么语义上合理的下一步还需要通过物理可行性判断。可执行范围取决于技能库和可供性估计。</td></tr></tbody>
@@ -449,7 +449,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </details>
 
 <details>
-<summary><code>2023</code> &nbsp;Grounding Complex Natural Language Commands for Temporal Tasks in Unseen Environments &nbsp;<a href="https://doi.org/10.48550/arXiv.2302.11649">[Paper]</a></summary>
+<summary><code>2023</code> &nbsp;Grounding Complex Natural Language Commands for Temporal Tasks in Unseen Environments &nbsp;<a href="https://proceedings.mlr.press/v229/liu23d.html">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
 <tbody><tr><td valign="top">Connects natural-language instructions to temporal task specifications and grounds them in an unseen environment. It illustrates giving the planner explicit ordering and goal constraints.</td><td valign="top">将自然语言指令转成具有时序约束的任务规范，并在陌生环境中完成落地，为规划器提供明确的顺序和目标条件。</td></tr></tbody>
@@ -644,7 +644,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2026</code> &nbsp;<strong>VLMs are Native Action Models</strong>: Unleashing the Manipulation Capabilities of VLMs with Explicit Action-Space Grounding &nbsp;<a href="https://doi.org/10.48550/arXiv.2610.12832">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">Studies explicit action-space grounding for using VLMs to produce robot actions. It asks how a general-purpose vision-language model can work with concrete control choices exposed by hardware.</td><td valign="top">研究通过显式动作空间落地，让 VLM 生成机器人动作，关注通用视觉语言模型如何使用硬件暴露的具体控制选项。</td></tr></tbody>
+<tbody><tr><td valign="top">EASG projects action axes onto wrist-camera images. Depth estimates the distance to the nearest visible surface along the approach axis, grounding motion in metric units.</td><td valign="top">EASG 将动作轴投影到腕部相机图像，用深度估计沿接近轴到最近可见表面的实际距离，为动作提供尺度依据。</td></tr></tbody>
 </table>
 </details>
 
@@ -957,7 +957,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </details>
 
 <details>
-<summary><code>2026</code> &nbsp;<strong>TIGeR</strong>: Tool-Integrated Geometric Reasoning in Vision-Language Models for Robotics &nbsp;<a href="https://doi.org/10.48550/arXiv.2510.07181">[Paper]</a></summary>
+<summary><code>2026</code> &nbsp;<strong>TIGeR</strong>: Tool-Integrated Geometric Reasoning in Vision-Language Models for Robotics &nbsp;<a href="https://doi.org/10.1109/ICRA57385.2026.11696750">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
 <tbody><tr><td valign="top">TIGeR studies adding geometric tools to VLM reasoning for robotics. It is an example of delegating spatial computation to specialized components while retaining higher-level semantic reasoning.</td><td valign="top">TIGeR 研究将几何工具接入机器人的 VLM 推理，展示如何把空间计算委派给专用组件，同时保留高层语义推理。</td></tr></tbody>
@@ -1083,10 +1083,10 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </details>
 
 <details>
-<summary><code>2026</code> &nbsp;<strong>Uni-StereoX</strong>: Metric Point Clouds as Shared State for Robot-Use Agents &nbsp;<a href="https://arxiv.org/abs/2612.22483">[Paper]</a></summary>
+<summary><code>2026</code> &nbsp;<strong>Uni-MapX</strong>: Metric Point Clouds as Shared State for Robot-Use Agents &nbsp;<a href="https://arxiv.org/abs/2612.22483">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">Uni-StereoX shares metric point clouds across robot actions. When observations disagree, the agent needs to decide which spatial estimates remain valid before it acts again.</td><td valign="top">Uni-StereoX 用具有真实尺度的点云在多次动作间共享空间状态。观测冲突时，智能体需要在下次行动前判断哪些位置估计仍然有效。</td></tr></tbody>
+<tbody><tr><td valign="top">Uni-MapX builds a shared metric point cloud from wrist-camera motion. The planner and controller consult the same spatial evidence, updating it when newer observations contradict older points.</td><td valign="top">Uni-MapX 利用腕部相机运动构建有真实尺度的共享点云。规划器与控制器使用同一空间证据，新观测与旧点冲突时更新状态。</td></tr></tbody>
 </table>
 </details>
 
@@ -2185,6 +2185,14 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 ### Training data and feedback loops
 
 <details>
+<summary><code>2018</code> &nbsp;<strong>IMPALA</strong>: Scalable Distributed Deep-RL with Importance Weighted Actor-Learner Architectures &nbsp;<a href="https://proceedings.mlr.press/v80/espeholt18a.html">[Paper]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
+<tbody><tr><td valign="top">IMPALA decouples trajectory collection from learning. Actors can collect experience with an older policy while the learner updates its parameters. Section 7.5 uses this policy lag to explain a trade-off in asynchronous robot fleets.</td><td valign="top">IMPALA 将轨迹采集与学习分开。学习器更新参数时，采集端可能仍在使用旧策略。第 7.5 节用这一策略滞后现象解释机器人集群异步采集时的取舍。</td></tr></tbody>
+</table>
+</details>
+
+<details>
 <summary><code>2024</code> &nbsp;<strong>AutoRT</strong>: Embodied Foundation Models for Large Scale Orchestration of Robotic Agents &nbsp;<a href="https://doi.org/10.48550/arXiv.2401.12963">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
@@ -2442,7 +2450,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2026</code> &nbsp;Embodied First Exam &nbsp;<a href="https://doi.org/10.48550/arXiv.2611.12177">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">Embodied First Exam evaluates 456 Standard tasks using sensor observations and step-paused simulation. The Realtime subset keeps the world moving on 54 tasks. The Privileged setting gives access to simulator state and unlimited resets.</td><td valign="top">Embodied First Exam 的标准设置覆盖 456 个任务，使用传感器观测并在请求间暂停仿真。实时设置下的 54 个任务在推理时继续运行。特权设置开放仿真器完整状态并允许无限次重置。</td></tr></tbody>
+<tbody><tr><td valign="top">Embodied First Exam covers 456 Standard tasks, with 54 also tested in continuous simulation. The ManiGuard subset requires safe completion. Token usage and model prices provide task-level inference costs.</td><td valign="top">Embodied First Exam 包含 456 个标准任务，其中 54 个另做实时仿真测试。ManiGuard 子集要求全过程无违规且达成目标。结合令牌用量与模型价格可估计单任务推理成本。</td></tr></tbody>
 </table>
 </details>
 
@@ -2458,7 +2466,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2026</code> &nbsp;<strong>RoboDojo</strong>: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies &nbsp;<a href="https://doi.org/10.48550/arXiv.2607.04434">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">RoboDojo uses a shared interface for simulated and physical manipulation. Table 3 records partial efficiency coverage. Its memory tests concern retention within an episode.</td><td valign="top">RoboDojo 通过统一接口评测仿真和真机操作。表 3 将执行效率标为部分覆盖，其记忆测试关注单个回合内的信息保持。</td></tr></tbody>
+<tbody><tr><td valign="top">RoboDojo shares an interface across 42 simulated and 18 hardware tasks. Its Memory split tests retention within an episode. The Open split tests transfer to eight held-out task specifications.</td><td valign="top">RoboDojo 通过统一接口评测 42 个仿真任务和 18 个真机任务。Memory 划分检验回合内的信息保持，Open 划分则检验对八个留出任务规格的迁移。</td></tr></tbody>
 </table>
 </details>
 
@@ -2474,7 +2482,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2026</code> &nbsp;<strong>RoboColiseum</strong>: Co-evolution of Simulation, Evaluation, and Models &nbsp;<a href="https://doi.org/10.48550/arXiv.2611.27042">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">RoboColiseum links simulation, evaluation, and model comparisons through multiple tracks and real–sim pairings. It supports investigating where simulator performance transfers to real conditions.</td><td valign="top">RoboColiseum 用多个赛道和真机–仿真配对联系仿真、评测及模型比较，可用于分析哪些仿真表现能迁移到真实条件。</td></tr></tbody>
+<tbody><tr><td valign="top">RoboColiseum compares real and simulated results across 22 calibrated pairs. Its composite score combines progress with a budget-dependent completion bonus, so the full success rate cannot be recovered from the leaderboard.</td><td valign="top">RoboColiseum 对照 22 组经过校准的真机与仿真结果。榜单将进度和受预算影响的完成奖励合并计分，无法单独读出整项任务成功率。</td></tr></tbody>
 </table>
 </details>
 
@@ -2482,7 +2490,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2026</code> &nbsp;<strong>RoboCasa365</strong>: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots &nbsp;<a href="https://doi.org/10.48550/arXiv.2603.04356">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">RoboCasa365 provides large-scale simulated household manipulation across task and kitchen variations. It is useful for checking generalization in repeatable conditions with explicitly varied scenes.</td><td valign="top">RoboCasa365 提供涵盖多任务与厨房布局的规模化家居操作仿真，可在可重复条件下通过明确改变场景来检验泛化。</td></tr></tbody>
+<tbody><tr><td valign="top">RoboCasa365 evaluates zero-shot transfer to unseen composite tasks and revisits earlier tasks across four learning phases in simulated kitchens.</td><td valign="top">RoboCasa365 在仿真厨房中评测对未见组合任务的零样本迁移，并在四个学习阶段回测旧任务。</td></tr></tbody>
 </table>
 </details>
 
@@ -2538,7 +2546,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2026</code> &nbsp;<strong>RoboLab</strong>: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies &nbsp;<a href="https://doi.org/10.15607/RSS.2026.XXII.096">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">RoboLab evaluates generalist policies on 120 Isaac Lab tasks. Visual, procedural, and relational variations help distinguish sensitivity to appearance from difficulty following a changed task.</td><td valign="top">RoboLab 在 Isaac Lab 中用 120 个任务评估通用策略，通过改变视觉外观、操作流程和关系，区分策略对场景变化与任务变化的敏感性。</td></tr></tbody>
+<tbody><tr><td valign="top">RoboLab evaluates visual, procedural and relational skills on 120 Isaac Lab tasks. The timings reported for two tasks do not specify whether inference is included, so efficiency coverage is partial.</td><td valign="top">RoboLab 在 Isaac Lab 的 120 个任务上评测视觉、流程和关系能力。两个任务的计时未说明是否包含推理，执行效率只计部分覆盖。</td></tr></tbody>
 </table>
 </details>
 
@@ -2595,10 +2603,10 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 ### Interfaces, serving, and timing
 
 <details>
-<summary><code>2026</code> &nbsp;<strong>CaP-X</strong>: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation &nbsp;<a href="https://doi.org/10.48550/arXiv.2603.22435">[Paper]</a></summary>
+<summary><code>2026</code> &nbsp;<strong>CaP-X</strong>: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation &nbsp;<a href="https://proceedings.mlr.press/v306/fu26u.html">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">CaP-X evaluates coding agents for robot manipulation across different execution engines and action interfaces. The survey uses it as an example of an agent-native benchmark that can vary interface granularities while retaining a comparable task setup.</td><td valign="top">CaP-X 在不同执行引擎和动作接口下评测面向机器人操作的代码智能体。综述将它视为面向 Agent 的评测实例，可在可比任务设置中改变接口粒度，以观察执行差异。</td></tr></tbody>
+<tbody><tr><td valign="top">CaP-X compares coding agents across three suites with 187 tasks, including seven core tasks. A 20-trial cube-stacking study reports total trial time, providing direct efficiency evidence for that setting.</td><td valign="top">CaP-X 的三个评测套件包含 187 个任务，其中七个是核心任务。堆方块子实验报告了 20 次试验的完整用时，为该条件下的执行效率提供直接证据。</td></tr></tbody>
 </table>
 </details>
 
@@ -2646,7 +2654,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2025</code> &nbsp;<strong>EmbodiedBench</strong>: Comprehensive Benchmarking Multi-Modal Large Language Models for Vision-Driven Embodied Agents &nbsp;<a href="https://doi.org/10.48550/arXiv.2502.09560">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">EmbodiedBench spans 1,128 tasks in four simulators. Comparing high-level planning with low-level manipulation shows how the available action interface changes measured performance.</td><td valign="top">EmbodiedBench 在四个仿真环境中覆盖 1,128 个任务，通过对照高层规划与底层操作，说明动作接口如何影响评测结果。</td></tr></tbody>
+<tbody><tr><td valign="top">EmbodiedBench spans 1,128 tasks across four simulators. Its demonstration ablations vary the examples available to agents, providing a proxy for experience reuse.</td><td valign="top">EmbodiedBench 在四个模拟器中覆盖 1,128 项任务。示范消融改变可供智能体使用的样例，因此只为经验利用提供间接证据。</td></tr></tbody>
 </table>
 </details>
 
@@ -2654,7 +2662,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2026</code> &nbsp;<strong>LIBERO-Agent</strong>: Evaluating General-Purpose Agents for Direct Embodied Manipulation &nbsp;<a href="https://doi.org/10.48550/arXiv.2609.39507">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">LIBERO-Agent evaluates general-purpose agents on embodied manipulation tasks. It complements standalone policy evaluation by exposing task-level interfaces to the tested agent.</td><td valign="top">LIBERO-Agent 在具身操作任务上评测通用智能体，通过向被测智能体提供任务层接口，补充只测试单独动作策略的设置。</td></tr></tbody>
+<tbody><tr><td valign="top">LIBERO-Agent tests native low-level commands without preset macro-skills. It reports mean episode time and varies the examples available to the agent.</td><td valign="top">LIBERO-Agent 评测无预设宏技能的底层指令执行，报告平均回合时长，并改变智能体可用的示范样例。</td></tr></tbody>
 </table>
 </details>
 
@@ -2786,7 +2794,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2025</code> &nbsp;<strong>PARTNR</strong>: A Benchmark for Planning and Reasoning in Embodied Multi-Agent Tasks &nbsp;<a href="https://doi.org/10.48550/arXiv.2411.00081">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">PARTNR uses simulated household tasks to test planning and reasoning in human–robot collaboration. Tasks can require division of labor, sequencing, and coordination over shared scene state. It is most relevant to continuity at the task-planning level, where evaluation can distinguish coordination and progress from lower-level physical recovery.</td><td valign="top">PARTNR 用仿真家居任务评测人机协作中的规划与推理能力。任务可能要求分工、安排操作顺序，以及依据共享场景状态协同。它主要对应任务规划层的连续交互，能考察协作与任务进展；低层物理故障恢复需要结合其他设置评估。</td></tr></tbody>
+<tbody><tr><td valign="top">PARTNR abstracts low-level control to isolate collaboration. It measures mean episode time and retrieves successful planning traces from training tasks to support new instructions.</td><td valign="top">PARTNR 抽象底层控制以分析协作，报告平均回合时长，并检索训练任务中的成功规划轨迹以处理新指令。</td></tr></tbody>
 </table>
 </details>
 
@@ -2810,7 +2818,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2026</code> &nbsp;<strong>MemTransfer</strong>: Benchmarking Memory Beyond Matched Experience in Embodied Decision-Making &nbsp;<a href="https://doi.org/10.48550/arXiv.2609.32313">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">MemTransfer compares five memory representations with a frozen VLM. Replacing half the relevant demonstrations with unrelated histories hurts both trajectory-based representations, but also reduces useful evidence.</td><td valign="top">MemTransfer 固定视觉语言模型，比较五种记忆表示。把一半相关示范替换为无关历史后，两种轨迹表示的成功率均下降。相关证据也同时减少，难以单独归因于干扰。</td></tr></tbody>
+<tbody><tr><td valign="top">MemTransfer compares a working-memory baseline with five encodings of prior experience using a frozen VLM. Its recovery measure includes only episodes where the agent tried to enter a newly blocked cell.</td><td valign="top">MemTransfer 在冻结视觉语言模型的条件下，比较工作记忆基线与五种历史经验编码。恢复指标只统计智能体尝试进入新封闭网格的回合。</td></tr></tbody>
 </table>
 </details>
 
@@ -2818,7 +2826,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2026</code> &nbsp;<strong>EmbodiedMemory-Bench</strong>: Benchmarking Embodied Memory for Long-Horizon Embodied Tasks &nbsp;<a href="https://doi.org/10.48550/arXiv.2609.28236">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">EmbodiedMemory-Bench tests memory maintenance across 2,554 indoor episodes. Agents must track changing state, recognize failures revealed through interaction, and reuse experience in new situations.</td><td valign="top">EmbodiedMemory-Bench 通过 2,554 个室内回合检验记忆维护能力，要求智能体跟踪状态变化、识别交互中暴露的失败，并将经验迁移到新情境。</td></tr></tbody>
+<tbody><tr><td valign="top">EMem-Bench studies dynamic state tracking, failures revealed by interaction and experience reuse across 2,554 indoor episodes. It measures token use and model-step latency as visual history grows.</td><td valign="top">EMem-Bench 在 2,554 个室内回合中考察动态状态跟踪、交互中暴露的失败与经验复用，并测量视觉历史增长时的令牌用量和模型单步延迟。</td></tr></tbody>
 </table>
 </details>
 
@@ -2998,7 +3006,7 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 <summary><code>2026</code> &nbsp;<strong>EmbodiedGovBench</strong>: A Benchmark for Governance, Recovery, and Upgrade Safety in Embodied Agent Systems &nbsp;<a href="https://doi.org/10.48550/arXiv.2604.11174">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">EmbodiedGovBench tests four systems on 125 AI2-THOR scenarios across five protocol families. It reports task success and GovScore for permissions, human overrides and upgrade safety. Simulated override latency cannot establish hardware stopping time.</td><td valign="top">EmbodiedGovBench 在 AI2-THOR 中用五类协议、125 个情境评测四个系统，同时报告任务成功率和治理得分，考察权限、人工接管和升级安全。仿真接管时延不能直接反映真机制动时间。</td></tr></tbody>
+<tbody><tr><td valign="top">EmbodiedGovBench evaluates governance across 125 AI2-THOR scenarios. Protocol C reports task success under 25 injected-fault scenarios. Simulated override latency cannot establish hardware stopping time.</td><td valign="top">EmbodiedGovBench 在 AI2-THOR 的 125 个场景中评测运行治理。协议 C 报告 25 个故障注入场景中的任务成功率。仿真接管时延不能代表真机制动时间。</td></tr></tbody>
 </table>
 </details>
 

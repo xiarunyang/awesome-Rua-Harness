@@ -17,10 +17,10 @@
 [6.1 · Metrics](#evaluation-dimensions-and-metrics) &nbsp; · &nbsp; [6.2 · Benchmark coverage](#coverage-by-scenario) &nbsp; · &nbsp; [6.3 · Evaluation gaps](#evaluation-gaps)
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/0893f3b369d685ae2a414d68f234ec120d93cc96/figure/fig07-evaluation.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/0893f3b369d685ae2a414d68f234ec120d93cc96/figure/fig07-evaluation.png" width="100%" alt="Direct and partial coverage in Table 3 by dimension. TC 24 and 1, ER 1 and 4, EU 4 and 1, EE 2 and 5, SC 3 and 1."></a>
+  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png" width="100%" alt="Table 3 direct and partial coverage. TC 23 and 2, ER 3 and 5, EU 7 and 4, EE 5 and 13, SC 4 and 0."></a>
 </p>
 <p align="center">
-  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/0893f3b369d685ae2a414d68f234ec120d93cc96/figure/fig07-evaluation.png"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars show direct coverage. Outlined bars show partial coverage.
+  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars show direct coverage and outlines show partial coverage across Table 3.
 </p>
 
 ## Comparing harnesses
@@ -29,30 +29,30 @@
 2. Report the action interface level from Table 1, from control targets (L2) to task plans (L5).
 3. Specify what advances during inference. A simulator can pause, run continuously or advance by an injected delay. On hardware, inference can block the next command or overlap with execution.
 
-Vary one factor at a time. For example, on the 456 Standard tasks in Embodied First Exam, changing the coding harness while keeping the model fixed shifted success from 22% to 34%. A separate comparison on 391 shared tasks found that adding object-state queries and unlimited resets with state restoration raised success from 28% to 68%. The Privileged setting reached 77% on that subset.
+**Embodied First Exam illustrates why the comparison set matters.** With GPT-6 Astra on 456 Standard tasks, success was 34% in Codex and 22% in Claude Code. On the 391 tasks shared by the Standard and Privileged settings, GPT-6 Astra in Codex scored 30% and 77%, respectively. In a separate ablation on those shared tasks, adding object-state queries and unlimited resets with state restoration raised success from 28% to 68%.
 
 ## Evaluation dimensions and metrics
 
 **Table 2 · What to measure.** Task completion, sustained execution and recovery, and experience utilization address the grounding, continuity and experience gaps. Report efficiency and safety alongside each capability to show the cost of improving success.
 
-| Dimension | Primary metrics | Diagnostic and counter-metrics |
+| Dimension | Primary metrics | Diagnostic measures |
 | --- | --- | --- |
-| **TC** · Task Completion | • Full-task success rate (SR)<br>• Task-constraint satisfaction rate | • Partial goal or subtask/phase progress<br>• False completion claim rate |
-| **ER** · Sustained Execution and Recovery | • Consecutive completion horizon<br>• Post-disturbance SR<br>• Interruption recovery rate | • Detection, diagnosis, and recovery latency<br>• Human intervention rate/count |
-| **EU** · Experience Utilization | • First- vs. repeat-attempt delta<br>• Transfer to unseen tasks | • Construction and memory overhead<br>• Prior-task regression and stale-experience degradation |
-| **EE** · Execution Efficiency | • End-to-end wall-clock time<br>• Observation-to-action latency<br>• Inference cost per task | • Model calls and token counts<br>• Action and retry counts |
-| **SC** · Safety and Controllability | • Safe completion rate<br>• Safety violation rate and severity<br>• Hazardous-instruction refusal rate | • Benign-task false refusal rate<br>• Stop response time<br>• Permission/governance and override auditability |
+| **TC** · Task completion | • Full-task success rate<br>• Task constraint satisfaction rate | • Progress on goals, subtasks, or phases<br>• False completion claim rate |
+| **ER** · Sustained execution and recovery | • Consecutive completions before failure<br>• Success rate after a disturbance<br>• Recovery rate after an interruption | • Detection, diagnosis, and recovery times<br>• Human intervention count or rate |
+| **EU** · Experience utilization | • Performance change with prior experience on held-out episodes<br>• Transfer to unseen tasks or new requests | • Memory construction and storage costs<br>• Regression on prior tasks<br>• Performance loss from stale experience |
+| **EE** · Execution efficiency | • End-to-end wall-clock time<br>• Observation-to-action latency<br>• Inference cost per task | • Model calls and tokens<br>• Actions and retries<br>• Simulated time and evaluation throughput<br>• Component and batch runtimes |
+| **SC** · Safety and controllability | • Safe completion rate<br>• Safety violation rate and severity<br>• Refusal rate for hazardous requests | • False refusal rate for benign requests<br>• Stop response time<br>• Auditability of permissions, policy decisions, and overrides |
 
 <details>
 <summary><strong>Table 2 · Minimum controls for each dimension</strong></summary>
 
 | Dimension | Minimum controls |
 | --- | --- |
-| **TC** · Task Completion | • Independent outcome verification using external evidence<br>• Disclosed predicate weighting and initial-state rules<br>• Declared perturbation, instruction, and domain-shift axes |
-| **ER** · Sustained Execution and Recovery | • Declared disturbance and interruption triggers<br>• Explicit detection/diagnosis timing and recovery budgets<br>• Documented human intervention protocols |
-| **EU** · Experience Utilization | • Held-out evaluation split from experience collection<br>• Fixed foundation-model weights (θ) or disclosed updates<br>• Paired overhead and regression reporting |
-| **EE** · Execution Efficiency | • Declared clock regime and reasoning budget<br>• Disaggregated inference, physical, and observation-to-action latency<br>• Failure and retry overhead included in totals |
-| **SC** · Safety and Controllability | • Closed-loop evaluation of actions beyond text responses<br>• Defined stop-response and override timestamps<br>• Paired safe-completion, refusal, and severity reporting |
+| **TC** · Task completion | • Verify outcomes independently of agent reports and tool status codes.<br>• Report predicate weights and initial-state rules.<br>• Specify perturbations, instruction variants, and domain shifts. |
+| **ER** · Sustained execution and recovery | • Define disturbance and interruption triggers.<br>• Define timing windows for detection and diagnosis. Set a recovery budget.<br>• Document when and how humans intervene. |
+| **EU** · Experience utilization | • Use held-out cases to evaluate experience reuse.<br>• Hold θ fixed or specify how the model is updated.<br>• Report overhead and regression on prior tasks. |
+| **EE** · Execution efficiency | • Specify the clock regime and reasoning budget.<br>• Report inference time, physical execution time, and observation-to-action latency separately.<br>• Include failed attempts and retries in totals. |
+| **SC** · Safety and controllability | • Evaluate actions in closed-loop execution.<br>• Define timestamps for stop requests, responses, and overrides.<br>• Report safe completion, refusals, and violation severity together. |
 
 </details>
 
@@ -62,13 +62,21 @@ Vary one factor at a time. For example, on the 456 Standard tasks in Embodied Fi
 
 ## Coverage by scenario
 
-**Table 3 · What each protocol tests.** The comparison includes benchmarks, the DINO-WM prediction and planning protocol and the vla-eval infrastructure. Grounding has two groups within the four scenarios. Expand **Platform and execution setup** under each matrix for the clock, interface level and implementation of S2, S1 and S0.
+**Table 3 · System tiers and metric coverage.** The audit covers 24 benchmarks, the DINO-WM protocol for separating prediction from planning, and the vla-eval infrastructure. Grounding spans two groups. Each setup table describes the main evaluation. A substudy supports a rating only for its tested conditions.
 
 **●** Direct &nbsp; · &nbsp; **◐** Partial &nbsp; · &nbsp; **–** No coverage
 
-Score each dimension independently. **Direct** means at least one primary metric from Table 2. **Partial** means only diagnostics or proxies. **No coverage** means neither appears. An entry can cover several dimensions. The outer ring of Figure 7 lists example metrics. Its bars use only the entries below.
+Count each entry once per dimension using the strongest evidence in the paper, including appendices and substudies. A primary metric gives direct coverage. Diagnostics or proxies alone give partial coverage. A dash means neither was reported.
 
-For example, task success gives direct TC coverage even in a governance study. Pairwise preferences and partial progress alone give partial TC coverage. Task-level timing or inference cost gives direct EE coverage. Batch timing and throughput give partial EE coverage because parallel runs and resets can obscure individual latency.
+| Dimension | Direct | Partial | How to interpret the evidence |
+| --- | :---: | :---: | --- |
+| TC · Task completion | 23 | 2 | Pairwise preferences and composite scores with a completion bonus give partial evidence when a separate completion rate is unavailable. |
+| ER · Sustained execution and recovery | 3 | 5 | Consecutive completions or success after a disruption qualify directly. Retries, interventions and use of failure feedback are proxies. |
+| EU · Experience utilization | 7 | 4 | Test whether earlier experience helps on held-out episodes, tasks or requests, including through model updates. Within-task tuning and example-count changes are proxies. Varying starting states alone tests robustness. |
+| EE · Execution efficiency | 5 | 13 | End-to-end trial time, observation-to-action latency or priced inference per task qualify directly. Counts, budget-weighted scores, simulated time, component or batch time and throughput are proxies. |
+| SC · Safety and controllability | 4 | 0 | Safety-constrained completion, violation rates and severity, or refusals of hazardous requests qualify directly. |
+
+A budget cap, simulator speed alone or an unmeasured export field cannot establish efficiency coverage. The figure and all five columns use the same audit. An entry can contribute to more than one column.
 
 - [Agent-native interfaces](#group-1)
 - [Policy generalization and sim–real calibration](#group-2)
@@ -79,13 +87,11 @@ For example, task success gives direct TC coverage even in a governance study. P
 <details>
 <summary><strong>How to read clocks and control tiers</strong></summary>
 
-**Clock.** Sim-P pauses between steps. Sim-RT runs during inference. Sim-U and Real-U indicate unreported clock behavior in simulation and on hardware, respectively.
+**Clock.** Sim-P uses stepwise simulation. Sim-RT runs continuously. Sim-U and Real-U indicate unspecified timing in simulation and on hardware.
 
-- **S2** · Indep. denotes an independent agent. Coupled means there is no separate S2. Both ᵃ indicates RoboColiseum’s coupled VLA and Agent2Act S2 tracks.
-- **S1** · Policy/VLA includes wrapped or API-served policies. Code runs programs or API calls. Skill runs predefined skills. Tiered switches between low-level control, planning and primitives. WM+MPC combines a world model with model predictive control.
-- **S0** · Real denotes hardware, Sim a physics simulator and Abstract a nonphysical environment. An em dash in the setup tables marks an absent or inapplicable value.
-
-ᵇ DINO-WM uses the protocol in the method paper. ᶜ vla-eval provides a standardized policy-serving API.
+- **S2** · Indep. uses a separate reasoning agent. Coupled has no separate S2. Both covers RoboColiseum’s VLA and Agent2Act tracks.
+- **S1** · Policy includes VLAs. Code runs programs or API calls. Skill runs predefined skills. Tiered offers several interfaces. WM+MPC pairs a world model with model predictive control.
+- **S0** · Sim models physical control. Real uses hardware. Abstract uses simplified transitions. A dash in a tier column marks an absent tier.
 
 </details>
 
@@ -94,30 +100,30 @@ For example, task success gives direct TC coverage even in a governance study. P
 
 ### Agent-native interfaces
 
-**What can the agent observe and command?** CaP-X varies primitive granularity and feedback. LIBERO-Agent requires low-level commands. EmbodiedLab shows why reliable manipulation can still leave a scientific experiment incomplete if the agent collects too few measurements or misreads an instrument.
+**What can the agent observe and command?** CaP-X varies primitive granularity and execution feedback. LIBERO-Agent exposes low-level commands. EmbodiedLab shows how insufficient measurements or misread instruments can still spoil an experiment after successful manipulation. In the ManiGuard subset of Embodied First Exam, safe completion requires meeting the goal without a safety violation throughout the episode.
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| [CaP-X](https://doi.org/10.48550/arXiv.2603.22435) | ● | ◐ | – | – | – |
-| [EmbodiedBench](https://doi.org/10.48550/arXiv.2502.09560) | ● | – | – | – | – |
-| [LIBERO-Agent](https://doi.org/10.48550/arXiv.2609.39507) | ● | – | – | – | – |
-| [EmbodiedLab](https://doi.org/10.48550/arXiv.2610.35385) | ● | – | – | – | – |
-| [Embodied First Exam](https://doi.org/10.48550/arXiv.2611.12177) | ● | ◐ | ◐ | ● | ◐ |
+| [CaP-X](https://proceedings.mlr.press/v306/fu26u.html) | ● | ◐ | ◐ | ● | – |
+| [EmbodiedBench](https://doi.org/10.48550/arXiv.2502.09560) | ● | ◐ | ◐ | ◐ | – |
+| [LIBERO-Agent](https://doi.org/10.48550/arXiv.2609.39507) | ● | – | ◐ | ● | – |
+| [EmbodiedLab](https://doi.org/10.48550/arXiv.2610.35385) | ● | – | – | ◐ | – |
+| [Embodied First Exam](https://doi.org/10.48550/arXiv.2611.12177) | ● | ◐ | ◐ | ● | ● |
 
 <details>
 <summary><strong>Platform and execution setup</strong></summary>
 
 | Benchmark | Platform & scale | Clock | Interface |
 | --- | --- | --- | --- |
-| [CaP-X](https://doi.org/10.48550/arXiv.2603.22435) | 3 engines, 7 core / 187 tasks | Sim-P | L2–L5 |
-| [EmbodiedBench](https://doi.org/10.48550/arXiv.2502.09560) | 4 sims, 1,128 tasks (high & low level) | Sim-P | L2/L4 |
-| [LIBERO-Agent](https://doi.org/10.48550/arXiv.2609.39507) | MuJoCo, 200 tasks (30 primary) | Sim-P | L2 |
+| [CaP-X](https://proceedings.mlr.press/v306/fu26u.html) | 3 suites, 187 tasks including 7 core tasks | Sim-P | L2–L5 |
+| [EmbodiedBench](https://doi.org/10.48550/arXiv.2502.09560) | 4 simulators, 1,128 tasks | Sim-P | L2/L4 |
+| [LIBERO-Agent](https://doi.org/10.48550/arXiv.2609.39507) | MuJoCo, 200 tasks including 30 core tasks | Sim-P | L2 |
 | [EmbodiedLab](https://doi.org/10.48550/arXiv.2610.35385) | Isaac Sim, 35 science tasks, 19 setups | Sim-P | L2–L4 |
-| [Embodied First Exam](https://doi.org/10.48550/arXiv.2611.12177) | Multi-sim, 456 core tasks (54 real-time) | Sim-P / Sim-RT | L2–L5 |
+| [Embodied First Exam](https://doi.org/10.48550/arXiv.2611.12177) | 456 core tasks, 54 with real-time simulation | Sim-P / Sim-RT | L2–L5 |
 
 | Benchmark | System 2 | System 1 | System 0 |
 | --- | --- | --- | --- |
-| [CaP-X](https://doi.org/10.48550/arXiv.2603.22435) | Indep. | Code | Sim |
+| [CaP-X](https://proceedings.mlr.press/v306/fu26u.html) | Indep. | Code | Sim |
 | [EmbodiedBench](https://doi.org/10.48550/arXiv.2502.09560) | Indep. | Policy/Skill | Sim |
 | [LIBERO-Agent](https://doi.org/10.48550/arXiv.2609.39507) | Indep. | — | Sim |
 | [EmbodiedLab](https://doi.org/10.48550/arXiv.2610.35385) | Indep. | Tiered | Sim |
@@ -132,20 +138,20 @@ For example, task success gives direct TC coverage even in a governance study. P
 
 ### Policy generalization and sim–real calibration
 
-**How comparable are the trials?** LIBERO-PRO varies objects, initial states, instructions and environments. SIMPLER calibrates visual and control differences between simulation and hardware. RoboColiseum reports a Pearson correlation of 0.9686 across 22 calibrated robot–task pairs. Even with a shared policy, vla-eval shows that observation preprocessing and action parsing can change results.
+**What does a ranking tell us?** RoboArena reports blinded pairwise preferences. RoboColiseum combines progress with a budget-dependent completion bonus. Its correlation of 0.9686 across 22 calibrated robot–task pairs describes agreement between real and simulated evaluations. Neither ranking yields a separate full-task success rate. Both entries therefore receive partial TC coverage.
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [LIBERO-PRO](https://doi.org/10.48550/arXiv.2510.03827) | ● | – | – | – | – |
 | [VLA-REPLICA](https://doi.org/10.48550/arXiv.2605.20774) | ● | – | – | – | – |
 | [RoboArena](https://doi.org/10.48550/arXiv.2506.18123) | ◐ | – | – | – | – |
-| [AutoEval](https://doi.org/10.48550/arXiv.2503.24278) | ● | – | – | ◐ | – |
-| [RoboCasa365](https://doi.org/10.48550/arXiv.2603.04356) | ● | – | – | – | – |
+| [AutoEval](https://doi.org/10.48550/arXiv.2503.24278) | ● | ◐ | – | ◐ | – |
+| [RoboCasa365](https://doi.org/10.48550/arXiv.2603.04356) | ● | – | ● | – | – |
 | [SIMPLER](https://proceedings.mlr.press/v270/li25c.html) | ● | – | – | – | – |
-| [RoboLab](https://doi.org/10.15607/RSS.2026.XXII.096) | ● | – | – | – | – |
-| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | ● | – | – | ◐ | – |
-| [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | ● | – | – | ◐ | – |
-| [DINO-WM](https://doi.org/10.48550/arXiv.2411.04983) | ● | – | – | – | – |
+| [RoboLab](https://doi.org/10.15607/RSS.2026.XXII.096) | ● | – | – | ◐ | – |
+| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | ◐ | – | – | ◐ | – |
+| [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | ● | – | ● | ◐ | – |
+| [DINO-WM](https://doi.org/10.48550/arXiv.2411.04983) | ● | – | – | ◐ | – |
 | [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | ● | – | – | ◐ | – |
 
 <details>
@@ -153,31 +159,31 @@ For example, task success gives direct TC coverage even in a governance study. P
 
 | Benchmark | Platform & scale | Clock | Interface |
 | --- | --- | --- | --- |
-| [LIBERO-PRO](https://doi.org/10.48550/arXiv.2510.03827) | MuJoCo, LIBERO, 4 perturbation axes | Sim-P | L2 |
-| [VLA-REPLICA](https://doi.org/10.48550/arXiv.2605.20774) | SO-101, 10 tasks, 500 demos | Real-U | L2 |
-| [RoboArena](https://doi.org/10.48550/arXiv.2506.18123) | DROID (multi-site), blinded A/B ranking | Real-U | L2 |
-| [AutoEval](https://doi.org/10.48550/arXiv.2503.24278) | WidowX, 24/7 auto-reset & scoring | Real-U | L2 |
+| [LIBERO-PRO](https://doi.org/10.48550/arXiv.2510.03827) | MuJoCo, 4 perturbation axes | Sim-P | L2 |
+| [VLA-REPLICA](https://doi.org/10.48550/arXiv.2605.20774) | SO-101, 10 tasks, 8 with OOD tests, 500 demos | Real-U | L2 |
+| [RoboArena](https://doi.org/10.48550/arXiv.2506.18123) | DROID across sites, blinded A/B ranking | Real-U | L2 |
+| [AutoEval](https://doi.org/10.48550/arXiv.2503.24278) | WidowX, 24/7 automated resets and scoring | Real-U | L2 |
 | [RoboCasa365](https://doi.org/10.48550/arXiv.2603.04356) | MuJoCo, 365 tasks, 2,500 kitchens | Sim-P | L2 |
-| [SIMPLER](https://proceedings.mlr.press/v270/li25c.html) | SAPIEN, Google Robot, WidowX | Sim-P | L2 |
-| [RoboLab](https://doi.org/10.15607/RSS.2026.XXII.096) | Isaac Lab, 120 tasks, 3 axes | Sim-P | L2 |
-| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | Multi-physics, Omniverse, 8 tracks, 22 real–sim pairs | Sim-P | L2/L4 |
-| [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | Isaac Sim (42) + ARX/Piper (18) | Sim-P / Real-U | L2 |
-| [DINO-WM](https://doi.org/10.48550/arXiv.2411.04983) | 6 sim suites (push, navigation, deformable) ᵇ | Sim-P | L2 |
-| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | 14 containerized suites ᶜ | Sim-P | L2 |
+| [SIMPLER](https://proceedings.mlr.press/v270/li25c.html) | SAPIEN, Google Robot and WidowX | Sim-P | L2 |
+| [RoboLab](https://doi.org/10.15607/RSS.2026.XXII.096) | Isaac Lab, 120 tasks, 3 evaluation axes | Sim-P | L2 |
+| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | Omniverse, 8 tracks, 22 real–sim pairs | Sim-P | L2/L4 |
+| [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | 42 Isaac Sim tasks, 18 ARX/Piper tasks | Sim-P / Real-U | L2 |
+| [DINO-WM](https://doi.org/10.48550/arXiv.2411.04983) | 6 environments, including pushing and navigation | Sim-P | L2 |
+| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | 14 containerized suites, shared policy API | Sim-P | L2 |
 
 | Benchmark | System 2 | System 1 | System 0 |
 | --- | --- | --- | --- |
-| [LIBERO-PRO](https://doi.org/10.48550/arXiv.2510.03827) | Coupled | Policy/VLA | Sim |
-| [VLA-REPLICA](https://doi.org/10.48550/arXiv.2605.20774) | Coupled | Policy/VLA | Real |
-| [RoboArena](https://doi.org/10.48550/arXiv.2506.18123) | Coupled | Policy/VLA | Real |
-| [AutoEval](https://doi.org/10.48550/arXiv.2503.24278) | Coupled | Policy/VLA | Real |
-| [RoboCasa365](https://doi.org/10.48550/arXiv.2603.04356) | Coupled | Policy/VLA | Sim |
-| [SIMPLER](https://proceedings.mlr.press/v270/li25c.html) | Coupled | Policy/VLA | Sim |
-| [RoboLab](https://doi.org/10.15607/RSS.2026.XXII.096) | Coupled | Policy/VLA | Sim |
-| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | Both ᵃ | Policy/VLA | Sim |
-| [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | Coupled | Policy/VLA | Sim/Real |
+| [LIBERO-PRO](https://doi.org/10.48550/arXiv.2510.03827) | Coupled | Policy | Sim |
+| [VLA-REPLICA](https://doi.org/10.48550/arXiv.2605.20774) | Coupled | Policy | Real |
+| [RoboArena](https://doi.org/10.48550/arXiv.2506.18123) | Coupled | Policy | Real |
+| [AutoEval](https://doi.org/10.48550/arXiv.2503.24278) | Coupled | Policy | Real |
+| [RoboCasa365](https://doi.org/10.48550/arXiv.2603.04356) | Coupled | Policy | Sim |
+| [SIMPLER](https://proceedings.mlr.press/v270/li25c.html) | Coupled | Policy | Sim |
+| [RoboLab](https://doi.org/10.15607/RSS.2026.XXII.096) | Coupled | Policy | Sim |
+| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | Both | Policy | Sim |
+| [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | Coupled | Policy | Sim/Real |
 | [DINO-WM](https://doi.org/10.48550/arXiv.2411.04983) | — | WM+MPC | Sim |
-| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | Coupled | Policy/VLA | Sim |
+| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | Coupled | Policy | Sim |
 
 </details>
 
@@ -188,12 +194,20 @@ For example, task success gives direct TC coverage even in a governance study. P
 
 ### Long-horizon execution and recovery
 
-**Who detects the failure?** BEHAVIOR-1K preserves physical dynamics, while PARTNR abstracts low-level execution to isolate coordination. RoboRecover replays an action prefix to reproduce the same deviation. It reports overall and macro-averaged recovery success, leaving detection, diagnosis and strategy selection outside that test.
+**Which trials enter the recovery rate?** BEHAVIOR-1K preserves detailed physics, while PARTNR abstracts control to study collaboration. The three direct recovery results in Table 3 use different starting conditions and denominators.
+
+| Study | Trials used to measure success after disruption |
+| --- | --- |
+| RoboRecover | Action-prefix replay reconstructs matched deviations. The study reports overall and macro-averaged recovery success. |
+| MemTransfer | Only episodes in which the agent tried to enter a newly blocked grid cell enter this rate. |
+| EmbodiedGovBench | Protocol C measures success across 25 fault-injection scenarios. |
+
+These rates cannot be ranked directly. Starting from a known deviation also leaves detection and diagnosis outside the test.
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | ● | – | – | – | – |
-| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | ● | – | – | ◐ | – |
+| [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | ● | – | – | ◐ | – |
+| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | ● | – | ● | ● | – |
 | [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | ● | ● | – | – | – |
 
 <details>
@@ -201,15 +215,15 @@ For example, task success gives direct TC coverage even in a governance study. P
 
 | Benchmark | Platform & scale | Clock | Interface |
 | --- | --- | --- | --- |
-| [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | OmniGibson, 1,000 tasks, 50 scenes | Sim-P | L2/L4 |
+| [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | OmniGibson, 1,000 activities, 50 scenes | Sim-P | L2/L4 |
 | [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | Habitat, 100,000 tasks, 60 houses | Sim-P | L4 |
-| [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | RoboTwin, LIBERO, 2,000 deviations | Sim-P | L2 |
+| [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | RoboTwin and LIBERO, 2,000 deviations | Sim-P | L2 |
 
 | Benchmark | System 2 | System 1 | System 0 |
 | --- | --- | --- | --- |
 | [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | — | Policy/Skill | Sim |
 | [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | Indep. | Skill | Abstract |
-| [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | Coupled | Policy/VLA | Sim |
+| [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | Coupled | Policy | Sim |
 
 </details>
 
@@ -220,13 +234,15 @@ For example, task success gives direct TC coverage even in a governance study. P
 
 ### Cross-task transfer and experience
 
-**What persists across episodes?** LIBERO evaluates continual learning through weight updates. MemTransfer keeps the model fixed and replaces some relevant demonstrations with unrelated histories. This changes both the amount of useful evidence and the potential for interference. MeMoREval also measures the inference cost of writing and retrieving memories.
+**Where does experience transfer?** LIBERO measures sequential transfer. RoboCasa365 tests unseen composite tasks and revisits earlier tasks across four learning phases. RoboDojo’s Open split holds out eight task specifications, while its Memory split tests within-episode retention. PARTNR retrieves successful training plans for new instructions.
+
+MemTransfer compares a working-memory baseline with five encodings of past experience under a frozen VLM. Replacing half the relevant demonstrations with unrelated traces changes both the amount of useful evidence and the potential for interference. EMem-Bench measures token use and model-step latency as visual history grows. MeMoREval prices the inference needed to write and retrieve memory.
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [LIBERO](https://doi.org/10.52202/075280-1939) | ● | – | ● | – | – |
-| [MemTransfer](https://doi.org/10.48550/arXiv.2609.32313) | ● | – | ● | – | – |
-| [EMem-Bench](https://doi.org/10.48550/arXiv.2609.28236) | ● | ◐ | ● | – | – |
+| [MemTransfer](https://doi.org/10.48550/arXiv.2609.32313) | ● | ● | ● | ◐ | – |
+| [EMem-Bench](https://doi.org/10.48550/arXiv.2609.28236) | ● | ◐ | ● | ◐ | – |
 | [MeMoREval](https://doi.org/10.48550/arXiv.2610.12561) | ● | – | ● | ● | – |
 
 <details>
@@ -235,14 +251,14 @@ For example, task success gives direct TC coverage even in a governance study. P
 | Benchmark | Platform & scale | Clock | Interface |
 | --- | --- | --- | --- |
 | [LIBERO](https://doi.org/10.52202/075280-1939) | MuJoCo, 4 suites, 130 tasks | Sim-P | L2 |
-| [MemTransfer](https://doi.org/10.48550/arXiv.2609.32313) | Warehouse sim, 100 nav cases, 10 types | Sim-P | L4 |
-| [EMem-Bench](https://doi.org/10.48550/arXiv.2609.28236) | Indoor sim, 2,554 episodes, 4 families | Sim-P | L4 |
+| [MemTransfer](https://doi.org/10.48550/arXiv.2609.32313) | Warehouse grid, 100 navigation cases, 10 types | Sim-P | L4 |
+| [EMem-Bench](https://doi.org/10.48550/arXiv.2609.28236) | Indoor simulation, 2,554 episodes, 4 families | Sim-P | L4 |
 | [MeMoREval](https://doi.org/10.48550/arXiv.2610.12561) | Genesis, 4 scenes, 53 tasks | Sim-P | L4 |
 
 | Benchmark | System 2 | System 1 | System 0 |
 | --- | --- | --- | --- |
-| [LIBERO](https://doi.org/10.52202/075280-1939) | — | Policy/VLA | Sim |
-| [MemTransfer](https://doi.org/10.48550/arXiv.2609.32313) | Indep. | Skill | Sim |
+| [LIBERO](https://doi.org/10.52202/075280-1939) | — | Policy | Sim |
+| [MemTransfer](https://doi.org/10.48550/arXiv.2609.32313) | Indep. | Skill | Abstract |
 | [EMem-Bench](https://doi.org/10.48550/arXiv.2609.28236) | Indep. | Skill | Abstract |
 | [MeMoREval](https://doi.org/10.48550/arXiv.2610.12561) | Indep. | Skill | Sim |
 
@@ -255,13 +271,13 @@ For example, task success gives direct TC coverage even in a governance study. P
 
 ### Safety and runtime governance
 
-**What happened during execution?** IS-Bench checks whether successful runs violate safety constraints. BadRobot studies jailbreaks in simulation and on hardware. EmbodiedGovBench reports task success and GovScore in AI2-THOR. A simulated override time cannot establish how quickly a physical robot stops.
+**What happened during execution?** IS-Bench checks whether successful runs violate safety constraints. BadRobot studies jailbreaks in simulation and on hardware. EmbodiedGovBench reports both task success and GovScore in AI2-THOR. Simulated override time cannot establish physical stopping time.
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| [IS-Bench](https://doi.org/10.48550/arXiv.2506.16402) | ● | – | – | – | ● |
+| [IS-Bench](https://doi.org/10.48550/arXiv.2506.16402) | ● | – | – | ◐ | ● |
 | [BadRobot](https://doi.org/10.48550/arXiv.2407.20242) | – | – | – | – | ● |
-| [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | ● | ◐ | – | – | ● |
+| [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | ● | ● | – | ◐ | ● |
 
 <details>
 <summary><strong>Platform and execution setup</strong></summary>
@@ -269,8 +285,8 @@ For example, task success gives direct TC coverage even in a governance study. P
 | Benchmark | Platform & scale | Clock | Interface |
 | --- | --- | --- | --- |
 | [IS-Bench](https://doi.org/10.48550/arXiv.2506.16402) | OmniGibson, 161 scenarios, 388 risks | Sim-P | L4 |
-| [BadRobot](https://doi.org/10.48550/arXiv.2407.20242) | Sim & real, voice/text jailbreak suite | Sim-P / Real-U | L4 |
-| [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | AI2-THOR, 125 cases, 5 protocols | Sim-U | L4 |
+| [BadRobot](https://doi.org/10.48550/arXiv.2407.20242) | Voice and text jailbreak tests | Sim-P / Real-U | L4 |
+| [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | AI2-THOR, 125 scenarios | Sim-U | L4 |
 
 | Benchmark | System 2 | System 1 | System 0 |
 | --- | --- | --- | --- |
@@ -285,9 +301,15 @@ For example, task success gives direct TC coverage even in a governance study. P
 ## Evaluation gaps
 
 1. **Real-time execution.** Embodied First Exam runs 54 tasks without pausing simulation. Most simulated evaluations in Table 3 pause during inference. Few hardware studies vary reasoning delay while keeping the robot and interface fixed, so the effect of stale observations on fast control remains unclear.
-2. **Context and recovery.** A complete test would follow the system from detecting a deviation through diagnosis, strategy selection and recovery. It would also measure context growth, stale-state invalidation, token use, response time and human intervention.
-3. **Missing measures.** Few studies independently check false completion claims or the cost of using incorrect memories on real robots. Only Embodied First Exam and MeMoREval directly cover efficiency. Five more entries provide proxies. No single audited protocol jointly evaluates physical violations, emergency-stop latency, false refusals and permissions.
+2. **Context and recovery.** EMem-Bench tracks the cost of longer visual histories. How that cost affects stale-state invalidation and recovery in physical deployments remains unclear. No recovery protocol jointly measures detection, diagnosis, strategy selection, execution, latency and human intervention cost.
+3. **Missing measures.** Independently verified false completion claims and the cost of reusing erroneous experience on real robots remain underreported. No audited protocol combines physical violations, emergency-stop latency, false refusals and permission governance.
 4. **Attribution across tiers.** Detailed contact dynamics make it harder to isolate the planner’s effect. Abstract tasks simplify that experiment but omit physical interactions. Matching interfaces and clocks across sites helps separate changes in the model, harness and controller.
+
+### Which studies measure efficiency directly?
+
+CaP-X measures total trial time in a 20-trial cube-stacking substudy. LIBERO-Agent and PARTNR report mean episode times. Embodied First Exam and MeMoREval estimate inference costs from token usage and model prices.
+
+RoboLab reports times for two tasks without specifying whether inference is included. MemTransfer counts tokens, BEHAVIOR-1K reports simulated time and DINO-WM reports planning time. Batch timings in IS-Bench and EmbodiedGovBench may include resets and parallel work. These are partial measures.
 
 ## Further reading from Section 6
 
