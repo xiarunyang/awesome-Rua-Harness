@@ -17,10 +17,10 @@
 [6.1 · Metrics](#evaluation-dimensions-and-metrics) &nbsp; · &nbsp; [6.2 · Benchmark coverage](#coverage-by-scenario) &nbsp; · &nbsp; [6.3 · Evaluation gaps](#evaluation-gaps)
 
 <p align="center">
-  <a href="figure/fig07-evaluation.png?raw=true"><img src="figure/fig07-evaluation.png" width="100%" alt="Direct and partial coverage in Table 3 by dimension. TC 24 and 1, ER 1 and 4, EU 4 and 1, EE 2 and 5, SC 3 and 1."></a>
+  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/0893f3b369d685ae2a414d68f234ec120d93cc96/figure/fig07-evaluation.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/0893f3b369d685ae2a414d68f234ec120d93cc96/figure/fig07-evaluation.png" width="100%" alt="Direct and partial coverage in Table 3 by dimension. TC 24 and 1, ER 1 and 4, EU 4 and 1, EE 2 and 5, SC 3 and 1."></a>
 </p>
 <p align="center">
-  <a href="figure/fig07-evaluation.png?raw=true"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars show direct coverage. Outlined bars show partial coverage.
+  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/0893f3b369d685ae2a414d68f234ec120d93cc96/figure/fig07-evaluation.png"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars show direct coverage. Outlined bars show partial coverage.
 </p>
 
 ## Comparing harnesses
