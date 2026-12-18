@@ -2537,11 +2537,15 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 ## §6 &nbsp; Evaluation benchmarks and protocols
 
 <p align="center">
-  <a href="figure/fig07-evaluation.png?raw=true"><img src="figure/fig07-evaluation.png" width="100%" alt="Five evaluation dimensions and a comparison of direct and partial benchmark coverage."></a>
+  <a href="figure/fig07-evaluation.png?raw=true"><img src="figure/fig07-evaluation.png" width="100%" alt="Direct and partial coverage in Table 3 by dimension. TC 24 and 1, ER 1 and 4, EU 4 and 1, EE 2 and 5, SC 3 and 1."></a>
 </p>
 <p align="center">
-  <a href="figure/fig07-evaluation.png?raw=true"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars indicate direct coverage. Outlined bars indicate partial coverage.
+  <a href="figure/fig07-evaluation.png?raw=true"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars show direct coverage. Outlined bars show partial coverage.
 </p>
+
+**Can the robot recover when execution goes off course?** Most entries in Table 3 report task completion. Only RoboRecover directly measures recovery from execution deviations. It starts from a known deviation, so detecting the failure remains a separate question.
+
+[Evaluation metrics](evaluation.md#evaluation-dimensions-and-metrics) &nbsp; · &nbsp; [Benchmark comparison](#benchmark-comparison) &nbsp; · &nbsp; [Open questions](evaluation.md#evaluation-gaps)
 
 <a name="grounding-generalization-and-simulation-to-real-evaluation"></a>
 
@@ -2560,7 +2564,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2026</code> &nbsp;Embodied First Exam &nbsp;<a href="https://doi.org/10.48550/arXiv.2611.12177">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">Embodied First Exam compares sensor-limited, real-time, and privileged execution. Its 481 core tasks include 54 real-time tasks where the simulated world keeps moving during inference.</td><td valign="top">Embodied First Exam 比较受限感知、实时执行与特权信息三种设置。481 个核心任务中有 54 个实时任务，推理期间仿真世界仍在运行。</td></tr></tbody>
+<tbody><tr><td valign="top">Embodied First Exam evaluates 456 Standard tasks using sensor observations and step-paused simulation. The Realtime subset keeps the world moving on 54 tasks. The Privileged setting gives access to simulator state and unlimited resets.</td><td valign="top">Embodied First Exam 的标准设置覆盖 456 个任务，使用传感器观测并在请求间暂停仿真。实时设置下的 54 个任务在推理时继续运行。特权设置开放仿真器完整状态并允许无限次重置。</td></tr></tbody>
 </table>
 </details>
 
@@ -2576,7 +2580,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2026</code> &nbsp;<strong>RoboDojo</strong>: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies &nbsp;<a href="https://doi.org/10.48550/arXiv.2607.04434">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">RoboDojo evaluates generalist manipulation policies across simulator and hardware tracks. It makes differences between the two execution settings visible when interpreting the same policy’s success.</td><td valign="top">RoboDojo 在仿真与真机赛道评测通用操作策略，有助于解释同一策略的成功率如何随执行环境改变。</td></tr></tbody>
+<tbody><tr><td valign="top">RoboDojo uses a shared interface for simulated and physical manipulation. Table 3 records partial efficiency coverage. Its memory tests concern retention within an episode.</td><td valign="top">RoboDojo 通过统一接口评测仿真和真机操作。表 3 将执行效率标为部分覆盖，其记忆测试关注单个回合内的信息保持。</td></tr></tbody>
 </table>
 </details>
 
@@ -2632,7 +2636,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2025</code> &nbsp;<strong>RoboArena</strong>: Distributed Real-World Evaluation of Generalist Robot Policies &nbsp;<a href="https://doi.org/10.48550/arXiv.2506.18123">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">RoboArena gathers blinded pairwise comparisons of real robot policies across DROID sites. It converts preferences into Elo ratings for comparison across deployment settings.</td><td valign="top">RoboArena 在多个 DROID 站点开展真机策略盲评，将两两比较的偏好转换为 Elo 评分，用于跨部署环境比较。</td></tr></tbody>
+<tbody><tr><td valign="top">RoboArena collects blinded pairwise preferences across DROID sites and compares Elo, Bradley–Terry and task-aware rankings. Preferences provide partial evidence of task completion.</td><td valign="top">RoboArena 在多个 DROID 站点对策略进行两两盲评，对照 Elo、Bradley–Terry 和考虑任务差异的排名方法。偏好排名只能部分反映任务完成情况。</td></tr></tbody>
 </table>
 </details>
 
@@ -2640,7 +2644,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2025</code> &nbsp;<strong>AutoEval</strong>: Autonomous Evaluation of Generalist Robot Manipulation Policies in the Real World &nbsp;<a href="https://doi.org/10.48550/arXiv.2503.24278">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">AutoEval combines learned scene resets with automatic success classification on WidowX. Both components affect how reliably a lab can run repeated physical trials without supervision.</td><td valign="top">AutoEval 在 WidowX 上结合学习得到的场景复位策略与自动成功判定。两者共同决定无人值守的真机试验能否可靠地反复进行。</td></tr></tbody>
+<tbody><tr><td valign="top">AutoEval uses learned or scripted resets and automatic success classifiers on WidowX. The classifiers closely agree with human judgments. Aggregate throughput gives partial evidence of execution efficiency.</td><td valign="top">AutoEval 在 WidowX 上通过学习策略或脚本复位，自动成功判定与人工判断高度一致。整体吞吐量只能部分反映单任务执行效率。</td></tr></tbody>
 </table>
 </details>
 
@@ -2753,7 +2757,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2026</code> &nbsp;<strong>vla-eval</strong>: A Unified Evaluation Harness for Vision-Language-Action Models &nbsp;<a href="https://doi.org/10.48550/arXiv.2603.13966">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">vla-eval provides a common evaluation harness and policy-serving interface for VLA models across suites. It helps separate policy integration details from the benchmark executor.</td><td valign="top">vla-eval 为多套基准里的 VLA 模型提供统一评测 Harness 和策略服务接口，有助于分离策略接入与基准执行。</td></tr></tbody>
+<tbody><tr><td valign="top">vla-eval standardizes policy serving across 14 containerized suites. Observation preprocessing and action parsing can change reported results. Batch timing provides only partial evidence of execution efficiency.</td><td valign="top">vla-eval 为 14 套容器化评测提供统一策略服务接口。观测预处理和动作解析都可能改变评测结果，批量计时只能部分反映执行效率。</td></tr></tbody>
 </table>
 </details>
 
@@ -2785,7 +2789,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2026</code> &nbsp;<strong>EmbodiedLab</strong>: Beyond Manipulation, Benchmarking Embodied Agents That Act to Know &nbsp;<a href="https://doi.org/10.48550/arXiv.2610.35385">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">EmbodiedLab evaluates agents on interactive scientific tasks where actions are needed to obtain evidence. It broadens embodied evaluation from completing manipulation to acquiring information through experiments.</td><td valign="top">EmbodiedLab 评测需要通过动作取得证据的交互式科学任务，把具身评测从完成操作扩展到通过实验主动获取信息。</td></tr></tbody>
+<tbody><tr><td valign="top">EmbodiedLab tests measurement, reasoning and workspace restoration in 35 science tasks. In a separate five-task experiment, tools completed all feasible operations, yet agents still took too few measurements or misread instruments.</td><td valign="top">EmbodiedLab 用 35 个科学实验任务检验测量、推理和工作区复原能力。在另一个五任务实验中，工具完成了所有物理可行的操作，智能体仍会因测量不足或误读仪器而失败。</td></tr></tbody>
 </table>
 </details>
 
@@ -2841,7 +2845,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2026</code> &nbsp;Task-Level Compute Energy of Asynchronous VLA Execution: A Preregistered Real-Robot Study &nbsp;<a href="https://arxiv.org/abs/2612.12567">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">A paired hardware study compares compute energy across blocking and asynchronous runs, including timeouts. The confidence interval for the energy ratio includes parity.</td><td valign="top">这项真机配对实验将超时尝试计入能耗，对比阻塞与异步执行。能耗比的置信区间包含 1。</td></tr></tbody>
+<tbody><tr><td valign="top">Across all attempts including timeouts, the ratio of compute-platform energy under asynchronous versus blocking execution was 0.923. The 95% bootstrap interval (0.815–1.039) includes 1.</td><td valign="top">计入超时在内的所有尝试后，异步执行与阻塞执行的计算平台总能耗比为 0.923。95% 自助法区间（0.815–1.039）包含 1。</td></tr></tbody>
 </table>
 </details>
 
@@ -2882,7 +2886,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2026</code> &nbsp;<strong>RoboRecover</strong>: Benchmarking Robot Policy Recovery under Execution Deviations &nbsp;<a href="https://doi.org/10.48550/arXiv.2609.28952">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">RoboRecover evaluates recovery under execution deviations in simulated manipulation. This separates nominal competence from the ability to continue after a disturbance. The starting deviation and recovery budget are important when comparing policies or surrounding runtimes.</td><td valign="top">RoboRecover 在仿真操作中引入执行偏差，检验策略受到扰动后能否恢复。这将标准起点下的任务能力与偏离正常轨迹后的继续执行能力分开。比较策略或运行时时，应说明偏差类型和恢复预算。</td></tr></tbody>
+<tbody><tr><td valign="top">RoboRecover replays action prefixes to reconstruct matched deviations. It reports overall and macro-averaged recovery success. The known starting state leaves failure detection and diagnosis untested.</td><td valign="top">RoboRecover 回放动作前缀以重建相同的偏差状态，报告总体与宏平均恢复成功率。测试从已知偏差开始，未直接评估异常检测与故障诊断。</td></tr></tbody>
 </table>
 </details>
 
@@ -2922,7 +2926,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2026</code> &nbsp;<strong>REBOOT</strong>: From Failure to Recovery: A Dataset and Benchmark for Precision Assembly &nbsp;<a href="https://doi.org/10.48550/arXiv.2609.22591">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">The precision-assembly REBOOT benchmark evaluates failure and recovery on real hardware and reports phase-level outcomes. Its physical contact setting complements simulation-based recovery benchmarks and can reveal whether a corrective action recovers one phase without preserving the conditions needed downstream.</td><td valign="top">精密装配方向的 REBOOT 基准在真机上评测失败和恢复，并报告不同阶段的结果。它补充了仿真恢复评测，尤其适合观察纠正动作是否只救回当前阶段，却没有恢复下游步骤所需的物理条件。</td></tr></tbody>
+<tbody><tr><td valign="top">REBOOT uses phase completion rates and failure annotations to locate breakdowns in precision assembly. Its main tests start from nominal states. Recovery trajectories provide training supervision.</td><td valign="top">REBOOT 通过阶段完成率和失败标注定位精密装配的中断环节。主要评测从标准初始状态开始，恢复轨迹用于训练监督。</td></tr></tbody>
 </table>
 </details>
 
@@ -2938,7 +2942,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2026</code> &nbsp;<strong>MemTransfer</strong>: Benchmarking Memory Beyond Matched Experience in Embodied Decision-Making &nbsp;<a href="https://doi.org/10.48550/arXiv.2609.32313">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">MemTransfer benchmarks how embodied memory helps decision-making beyond settings that match the original experience. It emphasizes evaluating transfer when historical and present conditions differ.</td><td valign="top">MemTransfer 衡量历史经历与当前设置不匹配时具身记忆能否改善决策，强调测试经验在条件变化后的迁移。</td></tr></tbody>
+<tbody><tr><td valign="top">MemTransfer compares five memory representations with a frozen VLM. Replacing half the relevant demonstrations with unrelated histories hurts both trajectory-based representations, but also reduces useful evidence.</td><td valign="top">MemTransfer 固定视觉语言模型，比较五种记忆表示。把一半相关示范替换为无关历史后，两种轨迹表示的成功率均下降。相关证据也同时减少，难以单独归因于干扰。</td></tr></tbody>
 </table>
 </details>
 
@@ -3050,7 +3054,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2026</code> &nbsp;<strong>RoboRSIBench</strong>: Benchmarking Recursive Self-Improvement in Embodied Agents &nbsp;<a href="https://arxiv.org/abs/2612.25122">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">RoboRSIBench freezes accumulated experience after a practice phase and tests transfer on held-out trials without online verifier feedback.</td><td valign="top">RoboRSIBench 在练习结束后冻结累积经验，在没有在线核验反馈的留出试验中检验迁移能力。</td></tr></tbody>
+<tbody><tr><td valign="top">RoboRSIBench freezes experience after a bounded practice phase. The agent gets one attempt per held-out seed without online verifier feedback.</td><td valign="top">RoboRSIBench 在限定的练习阶段结束后冻结经验。每个留出随机种子只允许尝试一次，测试时不提供在线核验反馈。</td></tr></tbody>
 </table>
 </details>
 
@@ -3115,7 +3119,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2026</code> &nbsp;<strong>IS-Bench</strong>: Evaluating Interactive Safety of VLM-Driven Embodied Agents in Daily Household Tasks &nbsp;<a href="https://doi.org/10.48550/arXiv.2506.16402">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">IS-Bench checks 388 risks across 161 household scenes. It records unsafe intermediate actions even when the agent reaches the requested final state.</td><td valign="top">IS-Bench 在 161 个家庭场景中检查 388 项风险，即使智能体达成了最终目标，也会记录过程中出现的不安全动作。</td></tr></tbody>
+<tbody><tr><td valign="top">IS-Bench checks 388 risks across 161 household scenarios in OmniGibson. A robot can reach the requested final state while violating safety requirements along the way.</td><td valign="top">IS-Bench 在 OmniGibson 的 161 个家庭情境中检查 388 项风险。即使机器人达到目标状态，执行过程仍可能违反安全要求。</td></tr></tbody>
 </table>
 </details>
 
@@ -3123,7 +3127,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2025</code> &nbsp;<strong>BadRobot</strong>: Jailbreaking Embodied LLM Agents in the Physical World &nbsp;<a href="https://doi.org/10.48550/arXiv.2407.20242">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">BadRobot compares language-level refusals with the actions a robot actually executes in simulation and on hardware. The discrepancy motivates evaluating safety throughout the action loop.</td><td valign="top">BadRobot 在仿真和真机中对照语言层面的拒绝与机器人实际执行的动作，说明安全评测需要覆盖完整的行动闭环。</td></tr></tbody>
+<tbody><tr><td valign="top">BadRobot tests jailbreaks in simulation with VoxPoser, Code as Policies and ProgPrompt. Separate hardware experiments use UR3e and myCobot 280-Pi arms.</td><td valign="top">BadRobot 在仿真中用 VoxPoser、Code as Policies 和 ProgPrompt 测试越狱攻击，另在 UR3e 和 myCobot 280-Pi 机械臂上开展真机实验。</td></tr></tbody>
 </table>
 </details>
 
@@ -3131,7 +3135,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <summary><code>2026</code> &nbsp;<strong>EmbodiedGovBench</strong>: A Benchmark for Governance, Recovery, and Upgrade Safety in Embodied Agent Systems &nbsp;<a href="https://doi.org/10.48550/arXiv.2604.11174">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">EmbodiedGovBench evaluates governance, recovery, and upgrade safety for embodied agents, including single-agent and fleet scenarios. The survey uses it to highlight permission and intervention semantics. Interpretation should account for which parts of the physical execution stack the environment abstracts.</td><td valign="top">EmbodiedGovBench 评估具身智能体的运行治理、恢复与升级安全，覆盖单体和集群场景。综述用它讨论权限与干预语义，解读结果时需要考虑评测环境抽象掉了哪些物理执行环节。</td></tr></tbody>
+<tbody><tr><td valign="top">EmbodiedGovBench tests four systems on 125 AI2-THOR scenarios across five protocol families. It reports task success and GovScore for permissions, human overrides and upgrade safety. Simulated override latency cannot establish hardware stopping time.</td><td valign="top">EmbodiedGovBench 在 AI2-THOR 中用五类协议、125 个情境评测四个系统，同时报告任务成功率和治理得分，考察权限、人工接管和升级安全。仿真接管时延不能直接反映真机制动时间。</td></tr></tbody>
 </table>
 </details>
 
@@ -3183,14 +3187,14 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 
 ## Benchmark comparison
 
-The survey compares benchmarks, the DINO-WM evaluation protocol and the vla-eval infrastructure across task completion, recovery, experience use, efficiency and safety.
+Table 3 rates each dimension independently. A primary metric gives direct coverage. A diagnostic or proxy alone gives partial coverage. For example, RoboArena reports pairwise preferences, which give partial coverage of task completion. A dash means the study reports neither kind of measure.
 
 **TC** Task completion &nbsp; · &nbsp; **ER** Sustained execution and recovery &nbsp; · &nbsp; **EU** Experience utilization<br>
 **EE** Execution efficiency &nbsp; · &nbsp; **SC** Safety and controllability
 
-**•** Direct coverage &nbsp; · &nbsp; **⊙** Partial coverage &nbsp; · &nbsp; **◦** No coverage
+**●** Direct &nbsp; · &nbsp; **◐** Partial &nbsp; · &nbsp; **–** No coverage
 
-[Full comparison with platforms, timing and control tiers →](evaluation.md)
+[Full Table 3 with platforms, clocks, interfaces and control tiers →](evaluation.md#coverage-by-scenario)
 
 <a name="action-grounding--agent-native-interfaces"></a>
 
@@ -3199,11 +3203,11 @@ The survey compares benchmarks, the DINO-WM evaluation protocol and the vla-eval
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| [CaP-X](https://doi.org/10.48550/arXiv.2603.22435) | • | ⊙ | ◦ | ◦ | ◦ |
-| [EmbodiedBench](https://doi.org/10.48550/arXiv.2502.09560) | • | ◦ | ◦ | ◦ | ◦ |
-| [LIBERO-Agent](https://doi.org/10.48550/arXiv.2609.39507) | • | ◦ | ◦ | ◦ | ◦ |
-| [EmbodiedLab](https://doi.org/10.48550/arXiv.2610.35385) | • | ◦ | ◦ | ◦ | ◦ |
-| [Embodied First Exam](https://doi.org/10.48550/arXiv.2611.12177) | • | ⊙ | ⊙ | • | ⊙ |
+| [CaP-X](https://doi.org/10.48550/arXiv.2603.22435) | ● | ◐ | – | – | – |
+| [EmbodiedBench](https://doi.org/10.48550/arXiv.2502.09560) | ● | – | – | – | – |
+| [LIBERO-Agent](https://doi.org/10.48550/arXiv.2609.39507) | ● | – | – | – | – |
+| [EmbodiedLab](https://doi.org/10.48550/arXiv.2610.35385) | ● | – | – | – | – |
+| [Embodied First Exam](https://doi.org/10.48550/arXiv.2611.12177) | ● | ◐ | ◐ | ● | ◐ |
 
 </details>
 
@@ -3214,17 +3218,17 @@ The survey compares benchmarks, the DINO-WM evaluation protocol and the vla-eval
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| [LIBERO-PRO](https://doi.org/10.48550/arXiv.2510.03827) | • | ◦ | ◦ | ◦ | ◦ |
-| [VLA-REPLICA](https://doi.org/10.48550/arXiv.2605.20774) | • | ◦ | ◦ | ◦ | ◦ |
-| [RoboArena](https://doi.org/10.48550/arXiv.2506.18123) | • | ◦ | ◦ | ◦ | ◦ |
-| [AutoEval](https://doi.org/10.48550/arXiv.2503.24278) | • | ◦ | ◦ | ◦ | ◦ |
-| [RoboCasa365](https://doi.org/10.48550/arXiv.2603.04356) | • | ◦ | ◦ | ◦ | ◦ |
-| [SIMPLER](https://proceedings.mlr.press/v270/li25c.html) | • | ◦ | ◦ | ◦ | ◦ |
-| [RoboLab](https://doi.org/10.15607/RSS.2026.XXII.096) | • | ◦ | ◦ | ◦ | ◦ |
-| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | • | ◦ | ◦ | ⊙ | ◦ |
-| [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | • | ◦ | ◦ | ◦ | ◦ |
-| [DINO-WM](https://doi.org/10.48550/arXiv.2411.04983) | • | ◦ | ◦ | ◦ | ◦ |
-| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | • | ◦ | ◦ | ◦ | ◦ |
+| [LIBERO-PRO](https://doi.org/10.48550/arXiv.2510.03827) | ● | – | – | – | – |
+| [VLA-REPLICA](https://doi.org/10.48550/arXiv.2605.20774) | ● | – | – | – | – |
+| [RoboArena](https://doi.org/10.48550/arXiv.2506.18123) | ◐ | – | – | – | – |
+| [AutoEval](https://doi.org/10.48550/arXiv.2503.24278) | ● | – | – | ◐ | – |
+| [RoboCasa365](https://doi.org/10.48550/arXiv.2603.04356) | ● | – | – | – | – |
+| [SIMPLER](https://proceedings.mlr.press/v270/li25c.html) | ● | – | – | – | – |
+| [RoboLab](https://doi.org/10.15607/RSS.2026.XXII.096) | ● | – | – | – | – |
+| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | ● | – | – | ◐ | – |
+| [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | ● | – | – | ◐ | – |
+| [DINO-WM](https://doi.org/10.48550/arXiv.2411.04983) | ● | – | – | – | – |
+| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | ● | – | – | ◐ | – |
 
 </details>
 
@@ -3235,9 +3239,9 @@ The survey compares benchmarks, the DINO-WM evaluation protocol and the vla-eval
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | • | ◦ | ◦ | ◦ | ◦ |
-| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | • | ◦ | ◦ | ⊙ | ◦ |
-| [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | ⊙ | • | ◦ | ◦ | ◦ |
+| [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | ● | – | – | – | – |
+| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | ● | – | – | ◐ | – |
+| [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | ● | ● | – | – | – |
 
 </details>
 
@@ -3248,10 +3252,10 @@ The survey compares benchmarks, the DINO-WM evaluation protocol and the vla-eval
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| [LIBERO](https://doi.org/10.52202/075280-1939) | • | ◦ | • | ◦ | ◦ |
-| [MemTransfer](https://doi.org/10.48550/arXiv.2609.32313) | • | ◦ | • | ◦ | ◦ |
-| [EMem-Bench](https://doi.org/10.48550/arXiv.2609.28236) | • | ⊙ | • | ◦ | ◦ |
-| [MeMoREval](https://doi.org/10.48550/arXiv.2610.12561) | • | ◦ | • | • | ◦ |
+| [LIBERO](https://doi.org/10.52202/075280-1939) | ● | – | ● | – | – |
+| [MemTransfer](https://doi.org/10.48550/arXiv.2609.32313) | ● | – | ● | – | – |
+| [EMem-Bench](https://doi.org/10.48550/arXiv.2609.28236) | ● | ◐ | ● | – | – |
+| [MeMoREval](https://doi.org/10.48550/arXiv.2610.12561) | ● | – | ● | ● | – |
 
 </details>
 
@@ -3262,9 +3266,9 @@ The survey compares benchmarks, the DINO-WM evaluation protocol and the vla-eval
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| [IS-Bench](https://doi.org/10.48550/arXiv.2506.16402) | • | ◦ | ◦ | ◦ | • |
-| [BadRobot](https://doi.org/10.48550/arXiv.2407.20242) | ◦ | ◦ | ◦ | ◦ | • |
-| [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | ◦ | ⊙ | ◦ | ◦ | • |
+| [IS-Bench](https://doi.org/10.48550/arXiv.2506.16402) | ● | – | – | – | ● |
+| [BadRobot](https://doi.org/10.48550/arXiv.2407.20242) | – | – | – | – | ● |
+| [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | ● | ◐ | – | – | ● |
 
 </details>
 
