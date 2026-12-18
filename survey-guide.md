@@ -1,16 +1,20 @@
-# 具身智能体运行时综述 · Chapter Guide
+<a name="top"></a>
+
+# <img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/mark.svg" width="34" align="absmiddle" alt=""> &nbsp; 具身智能体运行时综述 · Chapter Guide
 
 <p align="center">
   <a href="README.md"><strong>仓库首页</strong></a>
   &nbsp; · &nbsp;
-  <a href="README.zh-CN.md"><strong>中文导读</strong></a>
-  &nbsp; · &nbsp;
   <a href="paper-list.md"><strong>文献列表</strong></a>
   &nbsp; · &nbsp;
   <a href="evaluation.md"><strong>评测对照</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.zh-CN.md"><strong>中文导读</strong></a>
 </p>
 
-本页按原稿顺序整理八个正文部分。方括号内为论文参考文献编号，点击编号可打开对应文献。
+按章节阅读，或从表格跳到对应插图。正文中的方括号编号可直接打开参考文献。
+
+<a name="contents"></a>
 
 | 章节 | 从论文中读什么 | 首页配图 |
 | --- | --- | :---: |
@@ -29,6 +33,10 @@
 
 部署阶段还有一类独立的设计选择。即使模型权重不变，系统仍可调整推理与动作解码、核验结果、复用已有状态。有关 VLA 部署的综述 <a href="https://arxiv.org/abs/2612.03897">[51]</a> 按执行阶段梳理了这些机制。
 
+<p align="center">
+  <a href="#contents"><strong>↑ 章节目录</strong></a>
+</p>
+
 ## 2. 定义与分析框架
 
 System 2 承担任务推理、决策和结果核验，System 1 执行委派的感知、规划和技能，System 0 持续驱动机器人。Huang 等 <a href="https://doi.org/10.31224/8297">[57]</a> 从能力调度与干预出发，Zeng 等 <a href="https://liyang.page/paper/ly26p1/">[58]</a> 强调跨调用的状态维护。论文据此把 Harness 定义为跨三层协调能力调用、执行状态与反馈的运行时系统。
@@ -40,6 +48,12 @@ System 2 承担任务推理、决策和结果核验，System 1 执行委派的�
 控制器返回成功，只能证明它报告了成功。若下一步需要物体已经被抓稳，Harness 需要决定何时取得与抓稳有关的物理证据。论文用 e2RUA <a href="https://doi.org/10.48550/arXiv.2612.10501">[62]</a> 说明二维指向与三维抓取之间的动作落地缺口，用 SCOPER <a href="https://doi.org/10.48550/arXiv.2610.17657">[66]</a> 的提前终止说明连续交互中的判断问题，再以 123 轮技能发现实验 <a href="https://doi.org/10.48550/arXiv.2609.31760">[69]</a> 说明经验转化的难点。单个技能通过测试后，组合起来仍可能失败。
 
 以 HarnessNav-0 <a href="https://arxiv.org/abs/2612.01281">[59]</a> 为例，智能体维护语义拓扑图，把导航目标拆成技能，再由机器人控制器执行。环境变化后，新的观测会更新任务进度，必要时触发重规划。
+
+<p align="center">
+  <a href="#contents"><strong>↑ 章节目录</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md#foundations-and-analytical-framework"><strong>本章文献 ↗</strong></a>
+</p>
 
 ## 3. 交互接口与动作落地
 
@@ -62,6 +76,12 @@ System 2 承担任务推理、决策和结果核验，System 1 执行委派的�
 
 **动作粒度与控制反馈。** EASG 将动作轴投影到腕部图像，通过深度估计沿接近轴到最近可见表面的实际距离。 Unified-RUA <a href="https://arxiv.org/abs/2612.16356">[89]</a> 既能调用工具，也能直接生成连续轨迹。System 0.5 <a href="https://arxiv.org/abs/2612.08624">[101]</a> 逐条校正冻结 VLA 的指令，Sys0.5 <a href="https://arxiv.org/abs/2612.19876">[102]</a> 则在仿真手部任务中用本体反馈修正延迟的关节目标。ToaSt <a href="https://arxiv.org/abs/2612.10533">[124]</a> 把触觉图像转为可供程序判断的接触状态。
 
+<p align="center">
+  <a href="#contents"><strong>↑ 章节目录</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md#interaction-interfaces-and-action-grounding"><strong>本章文献 ↗</strong></a>
+</p>
+
 ## 4. 运行编排与任务连续性
 
 - **状态与上下文。** 记录子目标、依赖关系、观测时效和活动技能。若目标物体已移动，系统应更新相关空间估计，同时保留无关子任务的进度。见 ContextFlow <a href="https://doi.org/10.48550/arXiv.2605.19314">[147]</a>、Uni-MapX <a href="https://arxiv.org/abs/2612.22483">[157]</a>、HELM <a href="https://doi.org/10.48550/arXiv.2604.18791">[163]</a>。
@@ -70,6 +90,12 @@ System 2 承担任务推理、决策和结果核验，System 1 执行委派的�
 - **诊断与恢复。** REFLECT <a href="https://doi.org/10.48550/arXiv.2306.15724">[166]</a> 从执行记录解释失败，DoReMi <a href="https://doi.org/10.48550/arXiv.2307.00329">[227]</a> 识别计划与执行的偏差。系统根据当前物理状态选择纠正动作 <a href="https://doi.org/10.48550/arXiv.2612.06597">[228]</a>，必要时暂停程序并请求模型帮助 <a href="https://arxiv.org/abs/2612.17848">[237]</a>。恢复后要重新检查后续技能的前提。
 
 **怎样判断能否交接？** SCAR <a href="https://arxiv.org/abs/2612.01225">[188]</a> 在阶段切换前核验上一步的完成凭证和当前物理条件。搬运物体前，系统可以先从视觉上确认物体已离开支撑面 <a href="https://arxiv.org/abs/2612.12633">[189]</a>。若执行偏离预期，Glancer <a href="https://arxiv.org/abs/2612.24607">[223]</a> 用近期视频判断子任务是否完成、是否出现异常，SAVER <a href="https://arxiv.org/abs/2612.16278">[230]</a> 则从成功示范中查找纠正目标。
+
+<p align="center">
+  <a href="#contents"><strong>↑ 章节目录</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md#runtime-orchestration-and-task-continuity"><strong>本章文献 ↗</strong></a>
+</p>
 
 ## 5. 经验复用与持续学习
 
@@ -82,6 +108,12 @@ System 2 承担任务推理、决策和结果核验，System 1 执行委派的�
 DROC <a href="https://doi.org/10.1109/ICRA57147.2024.10610455">[239]</a> 从人的语言修正中提取经验，MessyMem <a href="https://doi.org/10.48550/arXiv.2609.15976">[146]</a> 研究跨任务记忆。技能库学习 <a href="https://doi.org/10.1109/ICRA57147.2024.10611448">[258]</a> 和 SHAPER <a href="https://doi.org/10.48550/arXiv.2608.11350">[266]</a> 改变可调用能力。Fleet-DAgger <a href="https://proceedings.mlr.press/v205/hoque23a.html">[287]</a>、HIL-SERL <a href="https://doi.org/10.1126/scirobotics.ads5033">[288]</a>、π*₀.₆ <a href="https://doi.org/10.48550/arXiv.2511.14759">[291]</a> 和 96 台机器人之间的集体经验学习 <a href="https://doi.org/10.48550/arXiv.2610.25736">[293]</a> 讨论监督与策略更新。采集数据只是第一步，更新后的策略重新部署并影响下一轮采集，才形成数据飞轮。
 
 **经验何时可以复用？** RTGR <a href="https://arxiv.org/abs/2612.20904">[262]</a> 要求示范技能经过回放与操作者确认才入库。R²SI <a href="https://arxiv.org/abs/2612.11024">[273]</a> 在模型权重固定时修改共享指令、工具和执行设置。RePract <a href="https://arxiv.org/abs/2612.18043">[277]</a> 根据部署中的失败复发频率和恢复结果安排下一轮仿真练习。
+
+<p align="center">
+  <a href="#contents"><strong>↑ 章节目录</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md#experience-reuse-and-continual-learning"><strong>本章文献 ↗</strong></a>
+</p>
 
 ## 6. 评测与比较
 
@@ -135,6 +167,14 @@ DROC <a href="https://doi.org/10.1109/ICRA57147.2024.10610455">[239]</a> 从人�
 - **指标覆盖**　需要独立核验虚假完成声明，量化错误经验在真机上的影响，并联合记录物理违规、急停延迟、误拒绝和权限管理。仿真接管时延不能代表真机制动时间。
 - **组件归因**　保留接触等物理细节时，很难独立控制上层推理。抽象底层控制又会丢失这些细节。跨平台比较需要明确三层实现、接口和执行时钟。
 
+<p align="center">
+  <a href="#contents"><strong>↑ 章节目录</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md#evaluation-benchmarks-and-protocols"><strong>本章文献 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="evaluation.md"><strong>评测详表 ↗</strong></a>
+</p>
+
 ## 7. 开放问题
 
 | 问题 | 需要回答的部署问题 | 代表工作 |
@@ -151,6 +191,18 @@ DROC <a href="https://doi.org/10.1109/ICRA57147.2024.10610455">[239]</a> 从人�
 
 **怎样处理策略滞后？** IMPALA <a href="https://proceedings.mlr.press/v80/espeholt18a.html">[367]</a> 讨论采集者与学习器使用不同版本策略的问题。LWD <a href="https://doi.org/10.48550/arXiv.2605.00416">[292]</a> 将这一问题带到真实机器人集群。异步采集可以缩短等待，但也需要跟踪每条轨迹对应的策略版本，判断旧数据对当前策略是否仍然有效。
 
+<p align="center">
+  <a href="#contents"><strong>↑ 章节目录</strong></a>
+</p>
+
 ## 8. 结论
 
 基础模型可以承担更多感知、规划和动作生成工作。运行时仍需在每次行动前核对物理条件，在技能交接时确认上一步结果，在跨任务复用时检查经验是否仍适用。论文将这些要求贯穿于模型与运行时的共同演化，强调用可验证的安全边界、明确的跨本体接口和真实执行证据支撑持续改进。
+
+---
+
+<p align="center">
+  <a href="#contents"><strong>↑ 章节目录</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>返回首页</strong></a>
+</p>

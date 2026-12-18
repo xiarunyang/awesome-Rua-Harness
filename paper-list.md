@@ -1,9 +1,9 @@
 <a name="top"></a>
 
-# All Papers
+# <img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/mark.svg" width="34" align="absmiddle" alt=""> &nbsp; All Papers
 
 <p align="center">
-  <a href="README.md"><strong>Survey Home</strong></a>
+  <a href="README.md"><strong>Survey home</strong></a>
   &nbsp; · &nbsp;
   <a href="evaluation.md"><strong>Benchmarks</strong></a>
   &nbsp; · &nbsp;
@@ -12,9 +12,8 @@
   <a href="README.zh-CN.md"><strong>中文导读</strong></a>
 </p>
 
-Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd>. Expand a title for bilingual notes.
-
-文献按研究主题分类。点击标题查看中英文导读，点击右侧链接打开原文。
+Search with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd>. Expand a title for bilingual notes.<br>
+点击标题查看中英文导读，点击题名旁的链接打开原文。
 
 ## Table of Contents
 
@@ -86,7 +85,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#foundations-and-analytical-framework"><strong>Figure 2 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ### Robotics and generalist models
 
@@ -378,7 +383,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#foundations-and-analytical-framework"><strong>Figure 2 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ## Interaction interfaces and action grounding
 
@@ -864,7 +875,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#interaction-interfaces-and-action-grounding"><strong>Figure 3 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ### Perception and observation contracts
 
@@ -1052,7 +1069,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#interaction-interfaces-and-action-grounding"><strong>Figure 3 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ## Runtime orchestration and task continuity
 
@@ -1210,7 +1233,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#runtime-orchestration-and-task-continuity"><strong>Figure 4 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ### Scheduling and skill handoffs
 
@@ -1454,7 +1483,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#runtime-orchestration-and-task-continuity"><strong>Figure 4 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ### Monitoring, safety, and recovery
 
@@ -1770,7 +1805,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#runtime-orchestration-and-task-continuity"><strong>Figure 4 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ## Experience reuse and continual learning
 
@@ -1928,7 +1969,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#experience-reuse-and-continual-learning"><strong>Figure 6 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ### Harness adaptation and capability evolution
 
@@ -2180,7 +2227,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#experience-reuse-and-continual-learning"><strong>Figure 6 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ### Training data and feedback loops
 
@@ -2432,7 +2485,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#experience-reuse-and-continual-learning"><strong>Figure 6 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ## Evaluation benchmarks and protocols
 
@@ -2598,7 +2657,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#evaluation-benchmarks-and-protocols"><strong>Figure 7 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ### Interfaces, serving, and timing
 
@@ -2746,7 +2811,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#evaluation-benchmarks-and-protocols"><strong>Figure 7 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ### Long-horizon coordination, recovery, and knowledge transfer
 
@@ -2966,7 +3037,13 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#evaluation-benchmarks-and-protocols"><strong>Figure 7 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>
 
 ### Safety and governance
 
@@ -3050,4 +3127,10 @@ Search by title with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</
 </table>
 </details>
 
-[↑ Topics](#table-of-contents) &nbsp; · &nbsp; [Survey home](README.md)
+<p align="center">
+  <a href="#table-of-contents"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md#evaluation-benchmarks-and-protocols"><strong>Figure 7 ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>

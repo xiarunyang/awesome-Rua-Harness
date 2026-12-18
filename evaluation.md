@@ -1,11 +1,11 @@
 <a name="top"></a>
 
-# Benchmark comparison
+# <img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/mark.svg" width="34" align="absmiddle" alt=""> &nbsp; Benchmark comparison
 
 <p align="center">
-  <a href="README.md"><strong>Survey Home</strong></a>
+  <a href="README.md"><strong>Survey home</strong></a>
   &nbsp; · &nbsp;
-  <a href="paper-list.md"><strong>All Papers</strong></a>
+  <a href="paper-list.md"><strong>All papers</strong></a>
   &nbsp; · &nbsp;
   <a href="survey-guide.md"><strong>Chapter Guide</strong></a>
   &nbsp; · &nbsp;
@@ -14,13 +14,19 @@
 
 **Why can two robots finish the same task yet differ in reliability?** One may recover from a slip while the other needs a reset. A success rate from a standard starting state cannot tell these cases apart.
 
-[6.1 · Metrics](#evaluation-dimensions-and-metrics) &nbsp; · &nbsp; [6.2 · Benchmark coverage](#coverage-by-scenario) &nbsp; · &nbsp; [6.3 · Evaluation gaps](#evaluation-gaps)
+<p align="center">
+  <a href="#evaluation-dimensions-and-metrics"><strong>6.1　Metrics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#coverage-by-scenario"><strong>6.2　Benchmark coverage</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#evaluation-gaps"><strong>6.3　Evaluation gaps</strong></a>
+</p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png" width="100%" alt="Table 3 direct and partial coverage. TC 23 and 2, ER 3 and 5, EU 7 and 4, EE 5 and 13, SC 4 and 0."></a>
 </p>
 <p align="center">
-  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars show direct coverage and outlines show partial coverage across Table 3.
+  <sub><a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars show direct coverage and outlines show partial coverage across Table 3.</sub>
 </p>
 
 ## Comparing harnesses
@@ -320,3 +326,13 @@ The survey discusses these studies outside the Table 3 audit. They illustrate di
 - **What survives a reset?** [Robot Daily Exam](https://arxiv.org/abs/2612.15352) retains notes and scripts across workdays. [RoboRSIBench](https://arxiv.org/abs/2612.25122) fixes experience after practice to test transfer without online verifier feedback.
 - **What does latency cost?** [LAGEN](https://arxiv.org/abs/2612.08038) replays variable delays in simulation. [A paired hardware study](https://arxiv.org/abs/2612.12567) reports an asynchronous-to-blocking compute energy ratio of 0.923 across all attempts, including timeouts. The 95% bootstrap interval (0.815–1.039) includes 1.
 - **Does a refusal prevent action?** [RoboHarm](https://doi.org/10.48550/arXiv.2610.14043) checks whether a verbal refusal carries over to robot behavior. [RT-Safe](https://doi.org/10.48550/arXiv.2610.09294) tests hazard avoidance while the simulated world keeps moving.
+
+---
+
+<p align="center">
+  <a href="#top"><strong>↑ Back to top</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#coverage-by-scenario"><strong>Coverage matrix</strong></a>
+  &nbsp; · &nbsp;
+  <a href="README.md"><strong>Survey home</strong></a>
+</p>

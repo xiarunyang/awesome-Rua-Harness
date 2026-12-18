@@ -1,13 +1,12 @@
 <a name="top"></a>
 
 <p align="center">
-  <img src="figure/cover.svg" width="100%" alt="Where Thought Meets the World: A Review of Embodied Agent Harnesses">
+  <img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/cover.svg" width="100%" alt="Where Thought Meets the World: A Review of Embodied Agent Harnesses">
 </p>
 
 <p align="center">
-  <a href="survey-guide.md"><strong>Chapter Guide</strong></a>
-  &nbsp; · &nbsp;
-  <a href="README.zh-CN.md"><strong>中文导读</strong></a>
+  <a href="survey-guide.md"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/guide-link.svg" width="164" alt="Chapter Guide"></a> &nbsp;
+  <a href="README.zh-CN.md"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/chinese-link.svg" width="132" alt="中文导读"></a>
 </p>
 
 <a name="overview"></a>
@@ -18,7 +17,7 @@
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig01-overview.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig01-overview.png" width="100%" alt="An embodied agent harness links model decisions to robot actions, checks physical feedback and saves evidence for future tasks."></a>
 </p>
 <p align="center">
-  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig01-overview.png"><strong>Fig. 1 ↗</strong></a> &nbsp; The harness builds context, dispatches capabilities and updates state from physical feedback.
+  <sub><a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig01-overview.png"><strong>Fig. 1 ↗</strong></a> &nbsp; The harness builds context, dispatches capabilities and updates state from physical feedback.</sub>
 </p>
 
 <a name="table-of-contents"></a>
@@ -26,33 +25,39 @@
 
 ## All Papers
 
-Choose a topic to see its diagram and related papers. Expand a title for notes in English and Chinese.
+<p align="center">
+  <a href="#foundations-and-analytical-framework"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/topic-foundations.svg" width="144" alt="Foundations"></a>
+  <a href="#interaction-interfaces-and-action-grounding"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/topic-grounding.svg" width="144" alt="Grounding"></a>
+  <a href="#runtime-orchestration-and-task-continuity"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/topic-orchestration.svg" width="144" alt="Orchestration"></a>
+  <a href="#experience-reuse-and-continual-learning"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/topic-experience.svg" width="144" alt="Experience"></a>
+  <a href="#evaluation-benchmarks-and-protocols"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/topic-evaluation.svg" width="144" alt="Evaluation"></a>
+</p>
 
-| Topic | Guiding question |
-| :--- | :--- |
-| **[Foundations](#foundations-and-analytical-framework)** | How do reasoning, skills and control work together? |
-| **[Action grounding](#interaction-interfaces-and-action-grounding)** | Which actions can the robot execute in this scene? |
-| **[Orchestration](#runtime-orchestration-and-task-continuity)** | What if the world changes while the model is thinking? |
-| **[Experience](#experience-reuse-and-continual-learning)** | How can a failed attempt improve the next one? |
-| **[Evaluation](#evaluation-benchmarks-and-protocols)** | Which tests measure recovery after a disruption? |
+<p align="center">
+  <a href="paper-list.md"><strong>Browse all titles →</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#benchmark-comparison"><strong>Compare benchmarks →</strong></a>
+</p>
 
-[Browse all titles →](paper-list.md) &nbsp; · &nbsp; [Compare benchmarks →](#benchmark-comparison)
+Choose a chapter above. Expand a topic, then a title, for notes in English and Chinese.
 
 <a name="foundations-and-analytical-framework"></a>
 
 ## §2 &nbsp; Foundations and analytical framework
 
+*How do reasoning, skills and control work together?*
+
 <p align="center">
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig02-framework.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig02-framework.png" width="100%" alt="A robot moving a block to a tray coordinates task reasoning, callable skills and local control through a shared state."></a>
 </p>
 <p align="center">
-  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig02-framework.png"><strong>Fig. 2 ↗</strong></a> &nbsp; A block transfer connects task reasoning, callable skills and real-time control.
+  <sub><a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig02-framework.png"><strong>Fig. 2 ↗</strong></a> &nbsp; A block transfer connects task reasoning, callable skills and real-time control.</sub>
 </p>
 
 <a name="cognitive-foundations-and-agent-architectures"></a>
 
 <details>
-<summary><strong>Cognition and agent architectures</strong></summary>
+<summary><strong>Cognition and agent architectures</strong> &nbsp; <sub>认知与智能体架构</sub></summary>
 
 <details>
 <summary><code>2000</code> &nbsp;Individual Differences in Reasoning: Implications for the Rationality Debate? &nbsp;<a href="https://doi.org/10.1017/S0140525X00003435">[Paper]</a></summary>
@@ -117,7 +122,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <a name="robotics-and-generalist-models"></a>
 
 <details>
-<summary><strong>Robotics and generalist models</strong></summary>
+<summary><strong>Robotics and generalist models</strong> &nbsp; <sub>机器人与通用模型</sub></summary>
 
 <details>
 <summary><code>2016</code> &nbsp;Springer Handbook of Robotics &nbsp;<a href="https://doi.org/10.1007/978-3-319-32552-1">[Book]</a></summary>
@@ -411,23 +416,31 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 
 </details>
 
-[↑ Topics](#all-papers) &nbsp; · &nbsp; [Action grounding →](#interaction-interfaces-and-action-grounding)
+<p align="center">
+  <a href="#all-papers"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md#foundations-and-analytical-framework"><strong>All titles in §2</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#interaction-interfaces-and-action-grounding"><strong>Action grounding →</strong></a>
+</p>
 
 <a name="interaction-interfaces-and-action-grounding"></a>
 
 ## §3 &nbsp; Interaction interfaces and action grounding
 
+*Which actions can the robot execute in this scene?*
+
 <p align="center">
   <a href="figure/fig03-grounding.png?raw=true"><img src="figure/fig03-grounding.png" width="100%" alt="Six levels from task goal to actuation, with checks for skill calls, motion plans and control targets."></a>
 </p>
 <p align="center">
-  <a href="figure/fig03-grounding.png?raw=true"><strong>Fig. 3 ↗</strong></a> &nbsp; Observation and execution contracts connect six action levels to the current scene.
+  <sub><a href="figure/fig03-grounding.png?raw=true"><strong>Fig. 3 ↗</strong></a> &nbsp; Observation and execution contracts connect six action levels to the current scene.</sub>
 </p>
 
 <a name="action-interfaces-and-execution-contracts"></a>
 
 <details>
-<summary><strong>Action interfaces and execution contracts</strong></summary>
+<summary><strong>Action interfaces and execution contracts</strong> &nbsp; <sub>动作接口与执行契约</sub></summary>
 
 <details>
 <summary><code>2024</code> &nbsp;Demonstrating <strong>OK-Robot</strong>: What Really Matters in Integrating Open-Knowledge Models for Robotics &nbsp;<a href="https://doi.org/10.15607/RSS.2024.XX.091">[Paper]</a></summary>
@@ -916,7 +929,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <a name="perception-and-observation-contracts"></a>
 
 <details>
-<summary><strong>Perception and observation contracts</strong></summary>
+<summary><strong>Perception and observation contracts</strong> &nbsp; <sub>感知与观测契约</sub></summary>
 
 <details>
 <summary><code>2024</code> &nbsp;<strong>PIVOT</strong>: Iterative Visual Prompting Elicits Actionable Knowledge for VLMs &nbsp;<a href="https://doi.org/10.48550/arXiv.2402.07872">[Paper]</a></summary>
@@ -1106,23 +1119,31 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 
 </details>
 
-[↑ Topics](#all-papers) &nbsp; · &nbsp; [Orchestration →](#runtime-orchestration-and-task-continuity)
+<p align="center">
+  <a href="#all-papers"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md#interaction-interfaces-and-action-grounding"><strong>All titles in §3</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#runtime-orchestration-and-task-continuity"><strong>Orchestration →</strong></a>
+</p>
 
 <a name="runtime-orchestration-and-task-continuity"></a>
 
 ## §4 &nbsp; Runtime orchestration and task continuity
 
+*What if the world changes while the model is thinking?*
+
 <p align="center">
   <a href="figure/fig04-orchestration.png?raw=true"><img src="figure/fig04-orchestration.png" width="100%" alt="Event-driven reasoning, asynchronous skills and continuous control exchange observations and progress through the runtime state."></a>
 </p>
 <p align="center">
-  <a href="figure/fig04-orchestration.png?raw=true"><strong>Fig. 4 ↗</strong></a> &nbsp; Shared state keeps reasoning, asynchronous skills and continuous control in sync.
+  <sub><a href="figure/fig04-orchestration.png?raw=true"><strong>Fig. 4 ↗</strong></a> &nbsp; Shared state keeps reasoning, asynchronous skills and continuous control in sync.</sub>
 </p>
 
 <a name="state-and-context-organization"></a>
 
 <details>
-<summary><strong>State and context</strong></summary>
+<summary><strong>State and context</strong> &nbsp; <sub>状态与上下文</sub></summary>
 
 <details>
 <summary><code>2026</code> &nbsp;<strong>Memory Without Curation</strong>: Learning Multi-Stream Latent Memory for Robot Policies &nbsp;<a href="https://doi.org/10.48550/arXiv.2610.14406">[Paper]</a></summary>
@@ -1283,7 +1304,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <a name="scheduling-and-skill-handoffs"></a>
 
 <details>
-<summary><strong>Scheduling and skill handoffs</strong></summary>
+<summary><strong>Scheduling and skill handoffs</strong> &nbsp; <sub>调度与技能交接</sub></summary>
 
 <details>
 <summary><code>2026</code> &nbsp;<strong>VLASH</strong>: Real-Time VLAs via Future-State-Aware Asynchronous Inference &nbsp;<a href="https://doi.org/10.48550/arXiv.2512.01031">[Paper]</a></summary>
@@ -1532,7 +1553,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <a name="monitoring-safety-and-recovery"></a>
 
 <details>
-<summary><strong>Monitoring, safety and recovery</strong></summary>
+<summary><strong>Monitoring, safety and recovery</strong> &nbsp; <sub>监测、安全与恢复</sub></summary>
 
 <details>
 <summary><code>2022</code> &nbsp;<strong>Safe Learning in Robotics</strong>: From Learning-Based Control to Safe Reinforcement Learning &nbsp;<a href="https://doi.org/10.1146/annurev-control-042920-020211">[Paper]</a></summary>
@@ -1850,23 +1871,31 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 
 </details>
 
-[↑ Topics](#all-papers) &nbsp; · &nbsp; [Experience →](#experience-reuse-and-continual-learning)
+<p align="center">
+  <a href="#all-papers"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md#runtime-orchestration-and-task-continuity"><strong>All titles in §4</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#experience-reuse-and-continual-learning"><strong>Experience →</strong></a>
+</p>
 
 <a name="experience-reuse-and-continual-learning"></a>
 
 ## §5 &nbsp; Experience reuse and continual learning
 
+*How can a failed attempt improve the next one?*
+
 <p align="center">
   <a href="figure/fig06-experience.png?raw=true"><img src="figure/fig06-experience.png" width="100%" alt="Execution evidence informs memory retrieval, changes to the harness or training of a replacement model."></a>
 </p>
 <p align="center">
-  <a href="figure/fig06-experience.png?raw=true"><strong>Fig. 6 ↗</strong></a> &nbsp; Verified outcomes can update memory, change the harness or guide model training.
+  <sub><a href="figure/fig06-experience.png?raw=true"><strong>Fig. 6 ↗</strong></a> &nbsp; Verified outcomes can update memory, change the harness or guide model training.</sub>
 </p>
 
 <a name="experience-representation-storage-and-retrieval"></a>
 
 <details>
-<summary><strong>Representation, storage and retrieval</strong></summary>
+<summary><strong>Representation, storage and retrieval</strong> &nbsp; <sub>经验表示、存储与检索</sub></summary>
 
 <details>
 <summary><code>2020</code> &nbsp;<strong>Continual Learning for Robotics</strong>: Definition, Framework, Learning Strategies, Opportunities and Challenges &nbsp;<a href="https://doi.org/10.1016/j.inffus.2019.12.004">[Paper]</a></summary>
@@ -2027,7 +2056,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <a name="harness-adaptation-and-capability-evolution"></a>
 
 <details>
-<summary><strong>Harness adaptation and capability evolution</strong></summary>
+<summary><strong>Harness adaptation and capability evolution</strong> &nbsp; <sub>运行时适配与能力演化</sub></summary>
 
 <details>
 <summary><code>2026</code> &nbsp;What Stops Recursive Self-Improvement in Robotics? Lessons from 123 Rounds of Agentic Skill Discovery &nbsp;<a href="https://arxiv.org/abs/2609.31760">[Paper]</a></summary>
@@ -2284,7 +2313,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <a name="training-data-and-feedback-loops"></a>
 
 <details>
-<summary><strong>Training data and feedback loops</strong></summary>
+<summary><strong>Training data and feedback loops</strong> &nbsp; <sub>训练数据与反馈</sub></summary>
 
 <details>
 <summary><code>2018</code> &nbsp;<strong>IMPALA</strong>: Scalable Distributed Deep-RL with Importance Weighted Actor-Learner Architectures &nbsp;<a href="https://proceedings.mlr.press/v80/espeholt18a.html">[Paper]</a></summary>
@@ -2538,27 +2567,35 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 
 </details>
 
-[↑ Topics](#all-papers) &nbsp; · &nbsp; [Evaluation →](#evaluation-benchmarks-and-protocols)
+<p align="center">
+  <a href="#all-papers"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md#experience-reuse-and-continual-learning"><strong>All titles in §5</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#evaluation-benchmarks-and-protocols"><strong>Evaluation →</strong></a>
+</p>
 
 <a name="evaluation-benchmarks-and-protocols"></a>
 
 ## §6 &nbsp; Evaluation and comparison
 
+*Which tests measure recovery after a disruption?*
+
 <p align="center">
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png" width="100%" alt="Table 3 direct and partial coverage. TC 23 and 2, ER 3 and 5, EU 7 and 4, EE 5 and 13, SC 4 and 0."></a>
 </p>
 <p align="center">
-  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars show direct coverage and outlines show partial coverage across Table 3.
+  <sub><a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars show direct coverage and outlines show partial coverage across Table 3.</sub>
 </p>
 
-**What counts as recovery?** RoboRecover starts from a replayed deviation. MemTransfer counts episodes where the agent tried to enter a newly blocked cell. EmbodiedGovBench injects faults. Each measures success after disruption, but the three rates describe different sets of trials.
+**Recovery depends on the starting state.** RoboRecover starts from a replayed deviation. MemTransfer counts episodes where the agent tried to enter a newly blocked cell. EmbodiedGovBench injects faults. Each measures success after disruption, but the three rates describe different sets of trials.
 
 [Evaluation metrics](evaluation.md#evaluation-dimensions-and-metrics) &nbsp; · &nbsp; [Benchmark comparison](#benchmark-comparison) &nbsp; · &nbsp; [Open questions](evaluation.md#evaluation-gaps)
 
 <a name="grounding-generalization-and-simulation-to-real-evaluation"></a>
 
 <details>
-<summary><strong>Grounding, generalization and sim-to-real transfer</strong></summary>
+<summary><strong>Grounding, generalization and sim-to-real transfer</strong> &nbsp; <sub>动作泛化与仿真迁移</sub></summary>
 
 <details>
 <summary><code>2026</code> &nbsp;<strong>RADAR</strong>: Benchmarking Vision-Language-Action Generalization via Real-World Dynamics, Spatial-Physical Intelligence, and Autonomous Evaluation &nbsp;<a href="https://doi.org/10.48550/arXiv.2602.10980">[Paper]</a></summary>
@@ -2727,7 +2764,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <a name="interfaces-serving-and-timing"></a>
 
 <details>
-<summary><strong>Interfaces, serving and timing</strong></summary>
+<summary><strong>Interfaces, serving and timing</strong> &nbsp; <sub>接口、服务与时序</sub></summary>
 
 <details>
 <summary><code>2026</code> &nbsp;<strong>CaP-X</strong>: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation &nbsp;<a href="https://proceedings.mlr.press/v306/fu26u.html">[Paper]</a></summary>
@@ -2880,7 +2917,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <a name="long-horizon-coordination-recovery-and-knowledge-transfer"></a>
 
 <details>
-<summary><strong>Long-horizon coordination, recovery and transfer</strong></summary>
+<summary><strong>Long-horizon coordination, recovery and transfer</strong> &nbsp; <sub>长程协作、恢复与迁移</sub></summary>
 
 <details>
 <summary><code>2026</code> &nbsp;<strong>LIBERO-RECOVER</strong>: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models &nbsp;<a href="https://doi.org/10.48550/arXiv.2609.05178">[Paper]</a></summary>
@@ -3105,7 +3142,7 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 <a name="safety-and-governance"></a>
 
 <details>
-<summary><strong>Safety and governance</strong></summary>
+<summary><strong>Safety and governance</strong> &nbsp; <sub>安全与治理</sub></summary>
 
 <details>
 <summary><code>2026</code> &nbsp;<strong>RT-Safe</strong>: Benchmarking Agent Safety in Real-Time Embodied Environment &nbsp;<a href="https://doi.org/10.48550/arXiv.2610.09294">[Paper]</a></summary>
@@ -3191,14 +3228,21 @@ Choose a topic to see its diagram and related papers. Expand a title for notes i
 
 </details>
 
-[↑ Topics](#all-papers) &nbsp; · &nbsp; [Benchmark comparison →](#benchmark-comparison)
+<p align="center">
+  <a href="#all-papers"><strong>↑ Topics</strong></a>
+  &nbsp; · &nbsp;
+  <a href="paper-list.md#evaluation-benchmarks-and-protocols"><strong>All titles in §6</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#benchmark-comparison"><strong>Benchmark comparison →</strong></a>
+</p>
 
 ## Benchmark comparison
 
 Table 3 records the strongest evidence for each dimension across the main paper, appendices and substudies. A primary metric earns direct coverage. A diagnostic or proxy alone earns partial coverage. Results from a subset apply only to the tested conditions.
 
-**TC** Task completion &nbsp; · &nbsp; **ER** Sustained execution and recovery &nbsp; · &nbsp; **EU** Experience utilization<br>
-**EE** Execution efficiency &nbsp; · &nbsp; **SC** Safety and controllability
+| Core capabilities | Deployment constraints |
+| :--- | :--- |
+| **TC**　Task completion<br>**ER**　Sustained execution and recovery<br>**EU**　Experience utilization | **EE**　Execution efficiency<br>**SC**　Safety and controllability |
 
 **●** Direct &nbsp; · &nbsp; **◐** Partial &nbsp; · &nbsp; **–** No coverage
 
@@ -3207,7 +3251,7 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 <a name="action-grounding--agent-native-interfaces"></a>
 
 <details>
-<summary><strong>Agent-native interfaces</strong></summary>
+<summary><strong>Agent-native interfaces</strong> &nbsp; <sub>智能体原生接口</sub></summary>
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -3222,7 +3266,7 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 <a name="action-grounding--policyvla-generalization-simreal-calibration-and-infrastructure"></a>
 
 <details>
-<summary><strong>Policy generalization and sim–real calibration</strong></summary>
+<summary><strong>Policy generalization and sim–real calibration</strong> &nbsp; <sub>策略泛化与仿真校准</sub></summary>
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -3243,7 +3287,7 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 <a name="long-horizon-execution-coordination-and-failure-recovery"></a>
 
 <details>
-<summary><strong>Long-horizon execution and recovery</strong></summary>
+<summary><strong>Long-horizon execution and recovery</strong> &nbsp; <sub>长程执行与恢复</sub></summary>
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -3256,7 +3300,7 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 <a name="cross-task-transfer-and-experience-utilization"></a>
 
 <details>
-<summary><strong>Cross-task transfer and experience</strong></summary>
+<summary><strong>Cross-task transfer and experience</strong> &nbsp; <sub>跨任务迁移与经验复用</sub></summary>
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -3270,7 +3314,7 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 <a name="execution-safety-and-runtime-governance"></a>
 
 <details>
-<summary><strong>Safety and runtime governance</strong></summary>
+<summary><strong>Safety and runtime governance</strong> &nbsp; <sub>安全与运行治理</sub></summary>
 
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -3285,9 +3329,7 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 <p align="center">
   <a href="#top"><strong>↑ Back to top</strong></a>
   &nbsp; · &nbsp;
-  <a href="paper-list.md"><strong>Full bibliography</strong></a>
-  &nbsp; · &nbsp;
-  <a href="evaluation.md"><strong>Evaluation guide</strong></a>
+  <a href="survey-guide.md"><strong>Chapter Guide</strong></a>
   &nbsp; · &nbsp;
   <a href="README.zh-CN.md"><strong>中文导读</strong></a>
 </p>
