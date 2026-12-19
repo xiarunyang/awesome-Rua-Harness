@@ -3147,7 +3147,7 @@ Choose a chapter above. Expand a topic, then a title, for notes in English and C
 <summary><code>2026</code> &nbsp;<strong>LEAF</strong>: Do Agent-as-Policy Robots Notice and Fix Their Own Failures? &nbsp;<a href="https://arxiv.org/abs/2611.36670">[Paper]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
-<tbody><tr><td valign="top">LEAF evaluates 40 manipulation tasks built around hidden traps using interchangeable agent and robot harnesses over a shared Model Context Protocol (MCP) interface. Its evaluator separates clean success, in-attempt recovery, and cross-attempt recovery while contrasting history-retained retries against memory-free resets; experiments show that causal diagnosis is the primary bottleneck for frontier agents.</td><td valign="top">LEAF 在共享 MCP 接口上支持可互换的智能体与机器人运行时，通过 40 个包含隐蔽陷阱的操作任务进行评测。其评测器区分一次成功、尝试内恢复与跨尝试恢复，并将保留交互历史的重试与无记忆重置对照进行比较；实验表明，因果诊断是前沿智能体的主要瓶颈。</td></tr></tbody>
+<tbody><tr><td valign="top">LEAF evaluates 40 manipulation tasks built around hidden traps using interchangeable agent and robot harnesses over a shared Model Context Protocol (MCP) interface. Its evaluator separates clean success, in-attempt repair, and cross-attempt recovery while contrasting history-retained retries against memory-free resets; experiments show that causal diagnosis is the primary bottleneck for frontier agents.</td><td valign="top">LEAF 在共享 MCP 接口上支持可互换的智能体与机器人运行时，通过 40 个包含隐蔽陷阱的操作任务进行评测。其评测器区分一次成功、尝试内修复与跨尝试恢复，并将保留交互历史的重试与无记忆重置对照进行比较；实验表明，因果诊断是前沿智能体的主要瓶颈。</td></tr></tbody>
 </table>
 </details>
 
