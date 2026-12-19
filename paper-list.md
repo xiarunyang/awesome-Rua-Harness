@@ -2811,6 +2811,14 @@ Search with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd>. Exp
 </table>
 </details>
 
+<details>
+<summary><code>2026</code> &nbsp;<strong>LIBERO-Belt</strong>: Benchmarking Vision-Language-Action Models When the World Keeps Moving &nbsp;<a href="https://arxiv.org/abs/2612.25945">[Paper]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
+<tbody><tr><td valign="top">LIBERO-Belt extends LIBERO with a 25 Hz control loop and a controlled-speed conveyor belt for moving objects or goal containers and multi-instance repeated manipulation. Every policy runs as an asynchronous server and is charged its measured inference latency in simulated time, showing that charged latency alters model rankings.</td><td valign="top">LIBERO-Belt 在 LIBERO 中采用 25 Hz 控制频率并引入受控速度传送带，覆盖移动物体或目标容器及多实例重复操作任务。所有策略均作为异步服务器运行，并在仿真时间中计入实测推理时延，表明计入推理时延会改变模型排序。</td></tr></tbody>
+</table>
+</details>
+
 <p align="center">
   <a href="#table-of-contents"><strong>↑ Topics</strong></a>
   &nbsp; · &nbsp;
@@ -3034,6 +3042,14 @@ Search with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd>. Exp
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
 <tbody><tr><td valign="top">EmbRSI-Bench compares inherited and reset agent states to isolate what transfers beyond the current repair attempt.</td><td valign="top">EmbRSI-Bench 对比继承与重置智能体状态两种设置，分离当前修复之外的迁移收益。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>LEAF</strong>: Do Agent-as-Policy Robots Notice and Fix Their Own Failures? &nbsp;<a href="https://arxiv.org/abs/2611.36670">[Paper]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">中文导读</th></tr></thead>
+<tbody><tr><td valign="top">LEAF evaluates 40 manipulation tasks built around hidden traps using interchangeable agent and robot harnesses over a shared Model Context Protocol (MCP) interface. Its evaluator separates clean success, in-attempt repair, and cross-attempt recovery while contrasting history-retained retries against memory-free resets; experiments show that causal diagnosis is the primary bottleneck for frontier agents.</td><td valign="top">LEAF 在共享 MCP 接口上支持可互换的智能体与机器人运行时，通过 40 个包含隐蔽陷阱的操作任务进行评测。其评测器区分一次成功、尝试内修复与跨尝试恢复，并将保留交互历史的重试与无记忆重置对照进行比较；实验表明，因果诊断是前沿智能体的主要瓶颈。</td></tr></tbody>
 </table>
 </details>
 
