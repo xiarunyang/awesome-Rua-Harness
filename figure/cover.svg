@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1320" height="414" viewBox="0 0 1320 414" role="img" aria-labelledby="title desc">
 <title id="title">Where Thought Meets the World</title>
-<desc id="desc">A Review of Embodied Agent Harnesses. A robotic arm lifts an amber cube from a grid. A dotted path connects a planned pose to the measured grasp.</desc>
+<desc id="desc">Anatomy of Embodied Agent Harnesses. A robotic arm lifts an amber cube from a grid. A dotted path connects a planned pose to the measured grasp.</desc>
 <defs>
   <linearGradient id="ocean" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#07162c"/><stop offset=".55" stop-color="#102a50"/><stop offset="1" stop-color="#123c63"/></linearGradient>
   <radialGradient id="mist"><stop stop-color="#1c8cc2" stop-opacity=".52"/><stop offset="1" stop-color="#106bb9" stop-opacity="0"/></radialGradient>
@@ -100,7 +100,7 @@
       <text y="264">Meets the World</text>
     </g>
     <path d="M1 303H49" stroke="#ffba61" stroke-width="4"/>
-    <text y="355" fill="#d6e7fa" font-family="Arial, sans-serif" font-size="32">A Review of Embodied Agent Harnesses</text>
+    <text y="355" fill="#d6e7fa" font-family="Arial, sans-serif" font-size="32">Anatomy of Embodied Agent Harnesses</text>
   </g>
 </g>
 </svg>
