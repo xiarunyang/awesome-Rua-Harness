@@ -46,7 +46,7 @@ Harness 协调三层之间的能力调用、执行状态与反馈。论文把闭
 
 ### 评测与开放问题
 
-[图 7](README.md#evaluation-benchmarks-and-protocols) 对照了五个评测维度。[表 3](evaluation.md#coverage-by-scenario) 中有 23 项直接衡量任务完成，3 项直接衡量扰动后能否完成任务。RoboRecover 从回放重建的偏差状态开始，MemTransfer 只统计尝试进入新封闭网格的回合，EmbodiedGovBench 的协议 C 使用故障注入场景。三者的起点和分母不同，恢复率不能直接排名。
+[图 7](README.md#evaluation-benchmarks-and-protocols) 对照了五个评测维度。[表 3](evaluation.md#coverage-by-scenario) 中有 23 项直接衡量任务完成，4 项直接衡量持续执行或恢复能力。vla-eval 统计首次失败前连续完成的子任务数，其余 3 项衡量扰动后能否完成任务。RoboRecover 从回放重建的偏差状态开始，MemTransfer 只统计尝试进入新封闭网格的回合，EmbodiedGovBench 的协议 C 使用故障注入场景。三者的起点和分母不同，恢复率不能直接排名。
 
 [表 2](evaluation.md#evaluation-dimensions-and-metrics) 将**任务完成、持续执行与恢复、经验利用**分别对应三个缺口。评测每项能力时还要报告**执行效率、安全与可控性**。比较时应匹配基座模型、本体、可用观测、计算预算、动作接口层级和时钟模式，并用独立证据核实完成声明。
 

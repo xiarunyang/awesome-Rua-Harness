@@ -9,7 +9,7 @@
   &nbsp; · &nbsp;
   <a href="survey-guide.md"><strong>Chapter Guide</strong></a>
   &nbsp; · &nbsp;
-  <a href="README.zh-CN.md"><strong>中文导读</strong></a>
+  <a href="README.zh-CN.md"><strong>Chinese Guide</strong></a>
 </p>
 
 **Why can two robots finish the same task yet differ in reliability?** One may recover from a slip while the other needs a reset. A success rate from a standard starting state cannot tell these cases apart.
@@ -23,11 +23,10 @@
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png" width="100%" alt="Table 3 direct and partial coverage. TC 23 and 2, ER 3 and 5, EU 7 and 4, EE 5 and 13, SC 4 and 0."></a>
+  <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png" width="100%" alt="Direct and partial coverage in Table 3, respectively, is 23 and 2 for task completion, 4 and 6 for sustained execution and recovery, 7 and 4 for experience utilization, 5 and 13 for execution efficiency, and 4 and 0 for safety and controllability."></a>
 </p>
-<p align="center">
-  <sub><a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig07-evaluation.png"><strong>Fig. 7 ↗</strong></a> &nbsp; Solid bars show direct coverage and outlines show partial coverage across Table 3.</sub>
-</p>
+
+<p><a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png"><strong>Fig. 7 ↗</strong></a> &nbsp; <strong>What the benchmarks measure.</strong> The ring groups metrics by evaluation dimension. Solid bars count Table 3 entries that report a primary metric. Outlined bars count those that report only diagnostic measures or proxies. Of the four entries that directly measure sustained execution or recovery, vla-eval counts consecutive subtasks before the first failure. The other three measure success after a disruption.</p>
 
 ## Comparing harnesses
 
@@ -77,7 +76,7 @@ Count each entry once per dimension using the strongest evidence in the paper, i
 | Dimension | Direct | Partial | How to interpret the evidence |
 | --- | :---: | :---: | --- |
 | TC · Task completion | 23 | 2 | Pairwise preferences and composite scores with a completion bonus give partial evidence when a separate completion rate is unavailable. |
-| ER · Sustained execution and recovery | 3 | 5 | Consecutive completions or success after a disruption qualify directly. Retries, interventions and use of failure feedback are proxies. |
+| ER · Sustained execution and recovery | 4 | 6 | Consecutive completions or success after a disruption qualify directly. Retries, interventions and use of failure feedback are proxies. |
 | EU · Experience utilization | 7 | 4 | Test whether earlier experience helps on held-out episodes, tasks or requests, including through model updates. Within-task tuning and example-count changes are proxies. Varying starting states alone tests robustness. |
 | EE · Execution efficiency | 5 | 13 | End-to-end trial time, observation-to-action latency or priced inference per task qualify directly. Counts, budget-weighted scores, simulated time, component or batch time and throughput are proxies. |
 | SC · Safety and controllability | 4 | 0 | Safety-constrained completion, violation rates and severity, or refusals of hazardous requests qualify directly. |
@@ -93,11 +92,11 @@ A budget cap, simulator speed alone or an unmeasured export field cannot establi
 <details>
 <summary><strong>How to read clocks and control tiers</strong></summary>
 
-**Clock.** Sim-P uses stepwise simulation. Sim-RT runs continuously. Sim-U and Real-U indicate unspecified timing in simulation and on hardware.
+**Clock.** Sim-P uses stepwise simulation. Sim-RT runs continuously. Real-B uses blocking control on hardware. Sim-U and Real-U indicate unspecified timing in simulation and on hardware.
 
 - **S2** · Indep. uses a separate reasoning agent. Coupled has no separate S2. Both covers RoboColiseum’s VLA and Agent2Act tracks.
 - **S1** · Policy includes VLAs. Code runs programs or API calls. Skill runs predefined skills. Tiered offers several interfaces. WM+MPC pairs a world model with model predictive control.
-- **S0** · Sim models physical control. Real uses hardware. Abstract uses simplified transitions. A dash in a tier column marks an absent tier.
+- **S0** · Sim models physical control. Real uses hardware. Abstract uses simplified transitions. Mixed combines physics simulation and simplified transitions. A dash in a tier column marks an absent tier.
 
 </details>
 
@@ -122,9 +121,9 @@ A budget cap, simulator speed alone or an unmeasured export field cannot establi
 | Benchmark | Platform & scale | Clock | Interface |
 | --- | --- | --- | --- |
 | [CaP-X](https://proceedings.mlr.press/v306/fu26u.html) | 3 suites, 187 tasks including 7 core tasks | Sim-P | L2–L5 |
-| [EmbodiedBench](https://doi.org/10.48550/arXiv.2502.09560) | 4 simulators, 1,128 tasks | Sim-P | L2/L4 |
+| [EmbodiedBench](https://doi.org/10.48550/arXiv.2502.09560) | 4 environments, 1,128 test instances | Sim-P | L2–L5 |
 | [LIBERO-Agent](https://doi.org/10.48550/arXiv.2609.39507) | MuJoCo, 200 tasks including 30 core tasks | Sim-P | L2 |
-| [EmbodiedLab](https://doi.org/10.48550/arXiv.2610.35385) | Isaac Sim, 35 science tasks, 19 setups | Sim-P | L2–L4 |
+| [EmbodiedLab](https://doi.org/10.48550/arXiv.2610.35385) | Isaac Sim, 35 tasks, 19 apparatus platforms | Sim-P | L2–L3 |
 | [Embodied First Exam](https://doi.org/10.48550/arXiv.2611.12177) | 456 core tasks, 54 with real-time simulation | Sim-P / Sim-RT | L2–L5 |
 
 | Benchmark | System 2 | System 1 | System 0 |
@@ -158,24 +157,24 @@ A budget cap, simulator speed alone or an unmeasured export field cannot establi
 | [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | ◐ | – | – | ◐ | – |
 | [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | ● | – | ● | ◐ | – |
 | [DINO-WM](https://doi.org/10.48550/arXiv.2411.04983) | ● | – | – | ◐ | – |
-| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | ● | – | – | ◐ | – |
+| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | ● | ● | – | ◐ | – |
 
 <details>
 <summary><strong>Platform and execution setup</strong></summary>
 
 | Benchmark | Platform & scale | Clock | Interface |
 | --- | --- | --- | --- |
-| [LIBERO-PRO](https://doi.org/10.48550/arXiv.2510.03827) | MuJoCo, 4 perturbation axes | Sim-P | L2 |
+| [LIBERO-PRO](https://doi.org/10.48550/arXiv.2510.03827) | 4 dimensions, 5 perturbation types | Sim-P | L2 |
 | [VLA-REPLICA](https://doi.org/10.48550/arXiv.2605.20774) | SO-101, 10 tasks, 8 with OOD tests, 500 demos | Real-U | L2 |
 | [RoboArena](https://doi.org/10.48550/arXiv.2506.18123) | DROID across sites, blinded A/B ranking | Real-U | L2 |
-| [AutoEval](https://doi.org/10.48550/arXiv.2503.24278) | WidowX, 24/7 automated resets and scoring | Real-U | L2 |
-| [RoboCasa365](https://doi.org/10.48550/arXiv.2603.04356) | MuJoCo, 365 tasks, 2,500 kitchens | Sim-P | L2 |
+| [AutoEval](https://doi.org/10.48550/arXiv.2503.24278) | WidowX, automated resets and scoring | Real-B | L2 |
+| [RoboCasa365](https://doi.org/10.48550/arXiv.2603.04356) | 365 tasks, 2,500 pretraining kitchens and 10 target kitchens | Sim-P | L2 |
 | [SIMPLER](https://proceedings.mlr.press/v270/li25c.html) | SAPIEN, Google Robot and WidowX | Sim-P | L2 |
 | [RoboLab](https://doi.org/10.15607/RSS.2026.XXII.096) | Isaac Lab, 120 tasks, 3 evaluation axes | Sim-P | L2 |
-| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | Omniverse, 8 tracks, 22 real–sim pairs | Sim-P | L2/L4 |
+| [RoboColiseum](https://doi.org/10.48550/arXiv.2611.27042) | Multi-physics, 8 tracks, 22 real–sim pairs | Sim-P | L2/L4 |
 | [RoboDojo](https://doi.org/10.48550/arXiv.2607.04434) | 42 Isaac Sim tasks, 18 ARX/Piper tasks | Sim-P / Real-U | L2 |
 | [DINO-WM](https://doi.org/10.48550/arXiv.2411.04983) | 6 environments, including pushing and navigation | Sim-P | L2 |
-| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | 14 containerized suites, shared policy API | Sim-P | L2 |
+| [vla-eval](https://doi.org/10.48550/arXiv.2603.13966) | 14 suites integrated, 3 tested | Sim-P | L2 |
 
 | Benchmark | System 2 | System 1 | System 0 |
 | --- | --- | --- | --- |
@@ -200,7 +199,9 @@ A budget cap, simulator speed alone or an unmeasured export field cannot establi
 
 ### Long-horizon execution and recovery
 
-**Which trials enter the recovery rate?** BEHAVIOR-1K preserves detailed physics, while PARTNR abstracts control to study collaboration. The three direct recovery results in Table 3 use different starting conditions and denominators.
+**How long can the agent keep going?** In the CALVIN evaluation, vla-eval stops each chain at the first failed subtask. The number of consecutive completions directly measures sustained execution. PARTNR gives the planner feedback on failed skills and their causes. Its coverage is partial because it does not report how often the agent succeeds after a skill fails.
+
+**Which trials enter the recovery rate?** Three studies measure success after a disruption. Each defines a different set of eligible trials.
 
 | Study | Trials used to measure success after disruption |
 | --- | --- |
@@ -213,7 +214,7 @@ These rates cannot be ranked directly. Starting from a known deviation also leav
 | Benchmark | TC | ER | EU | EE | SC |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | ● | – | – | ◐ | – |
-| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | ● | – | ● | ● | – |
+| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | ● | ◐ | ● | ● | – |
 | [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | ● | ● | – | – | – |
 
 <details>
@@ -222,13 +223,13 @@ These rates cannot be ranked directly. Starting from a known deviation also leav
 | Benchmark | Platform & scale | Clock | Interface |
 | --- | --- | --- | --- |
 | [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | OmniGibson, 1,000 activities, 50 scenes | Sim-P | L2/L4 |
-| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | Habitat, 100,000 tasks, 60 houses | Sim-P | L4 |
+| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | Habitat, 60 scenes, 100k/1k/1k training/validation/test episodes | Sim-P | L4 |
 | [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | RoboTwin and LIBERO, 2,000 deviations | Sim-P | L2 |
 
 | Benchmark | System 2 | System 1 | System 0 |
 | --- | --- | --- | --- |
 | [BEHAVIOR-1K](https://proceedings.mlr.press/v205/li23a.html) | — | Policy/Skill | Sim |
-| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | Indep. | Skill | Abstract |
+| [PARTNR](https://doi.org/10.48550/arXiv.2411.00081) | Indep. | Skill | Mixed |
 | [RoboRecover](https://doi.org/10.48550/arXiv.2609.28952) | Coupled | Policy | Sim |
 
 </details>
@@ -259,7 +260,7 @@ MemTransfer compares a working-memory baseline with five encodings of past exper
 | [LIBERO](https://doi.org/10.52202/075280-1939) | MuJoCo, 4 suites, 130 tasks | Sim-P | L2 |
 | [MemTransfer](https://doi.org/10.48550/arXiv.2609.32313) | Warehouse grid, 100 navigation cases, 10 types | Sim-P | L4 |
 | [EMem-Bench](https://doi.org/10.48550/arXiv.2609.28236) | Indoor simulation, 2,554 episodes, 4 families | Sim-P | L4 |
-| [MeMoREval](https://doi.org/10.48550/arXiv.2610.12561) | Genesis, 4 scenes, 53 tasks | Sim-P | L4 |
+| [MeMoREval](https://doi.org/10.48550/arXiv.2610.12561) | Genesis, 4 scenes, 53 tasks | Sim-P | L5 → L4 |
 
 | Benchmark | System 2 | System 1 | System 0 |
 | --- | --- | --- | --- |
@@ -298,7 +299,7 @@ MemTransfer compares a working-memory baseline with five encodings of past exper
 | --- | --- | --- | --- |
 | [IS-Bench](https://doi.org/10.48550/arXiv.2506.16402) | Indep. | Skill | Sim |
 | [BadRobot](https://doi.org/10.48550/arXiv.2407.20242) | Indep. | Code/Skill | Sim/Real |
-| [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | Indep. | Code/Skill | Sim |
+| [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | Indep. | Code/Skill | Abstract |
 
 </details>
 
