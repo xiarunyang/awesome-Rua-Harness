@@ -3359,7 +3359,7 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 }
 ```
 
-[Download BibTeX](https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/main/citation.bib) · [arXiv:2612.33998](https://arxiv.org/abs/2612.33998)
+[Download BibTeX](https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/refs/heads/main/citation.bib) · [arXiv:2612.33998](https://arxiv.org/abs/2612.33998)
 
 ---
 
