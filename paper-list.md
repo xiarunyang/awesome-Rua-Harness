@@ -34,10 +34,11 @@ Numbers in brackets match the survey bibliography. A paper appears once in each 
 
 ## §1 Introduction
 
-> **Even when the underlying model stays the same, the design of the harness can influence how a robot responds to changes in its environment.**<br>
-> Suppose a robot carrying a mug finds that the intended spot on a rack is occupied. The harness can help the robot scan the rack again, choose another spot and check that the mug is stable after release. On a later attempt, the robot could draw on this experience and check for space before approaching the rack.
+> **An embodied agent harness is the runtime system that connects a foundation model’s decisions to physical execution.**
 
-The physical world can change while a model is reasoning, and some actions are difficult to reverse. This survey examines how embodied agent harnesses translate goals into feasible actions, use feedback to revise plans during execution and help robots apply what they learn to future tasks.
+Foundation models can interpret instructions, reason about a scene and generate robot actions. A deployed robot, however, can observe only part of its surroundings. The scene may change while the model reasons, and some actions are difficult to reverse. Even with the same model, the way a system handles these conditions can affect what the robot achieves.
+
+We study the harness as a system in its own right, bringing together runtime mechanisms often described separately in the robotics literature. We examine how the harness grounds decisions in feasible actions, sustains progress as conditions change and turns experience into improvements across tasks. These three challenges guide our review of how embodied systems are evaluated and what dependable long-term deployment requires.
 
 <details>
 <summary><code>2016</code> &nbsp;[1] Springer Handbook of Robotics &nbsp;<a href="https://doi.org/10.1007/978-3-319-32552-1">[Book]</a></summary>
@@ -476,8 +477,11 @@ The physical world can change while a model is reasoning, and some actions are d
 
 ## §2 Definitions and analytical framework
 
-> **A closed gripper is evidence of motion. A secure grasp needs a separate check.**<br>
-> When a skill reports success, what evidence lets the robot safely start the next step?
+> **The three-tier architecture divides responsibility for a task. The harness coordinates the tiers as the task unfolds.**
+
+System 2 reasons about goals and verifies outcomes. System 1 provides capabilities such as perception, planning and manipulation. System 0 controls the robot in real time. The harness connects them in a loop by building the context for each decision, dispatching the selected capabilities and updating task state from observations and execution feedback.
+
+A skill can finish running before the robot has verified its physical effect. This distinction helps explain two gaps within a task. Action grounding concerns whether a decision is feasible in the current scene, while continuous interaction concerns how the outcome of one step informs the next. A third gap, experience transformation, arises across tasks when the system must decide which lessons still apply.
 
 <details>
 <summary><code>2026</code> &nbsp;[45] <strong>Envisioning Agentic Robotics</strong>: A New Era of Robotic Systems &nbsp;<a href="https://doi.org/10.48550/arXiv.2611.18359">[Paper]</a></summary>
@@ -524,7 +528,7 @@ The physical world can change while a model is reasoning, and some actions are d
 
 ### 2.1 Runtime mechanisms and formalization of the embodied agent harness
 
-The harness builds a decision context, dispatches an executable capability and updates task state from feedback. A skill can finish before the robot has enough evidence to mark the goal complete.
+At each step, the harness combines the goal, current observations and execution history into the context the model sees. It turns the model’s output into a call the robot can execute, then uses feedback to update task state. With the model, robot, environment, capabilities and budget held fixed, alternative harness designs can be compared by the quality and cost of complete trajectories under the same safety and control constraints.
 
 <details>
 <summary><code>2026</code> &nbsp;[59] <strong>HarnessNav-0</strong>: A Generalizable Agentic Framework for Interactive Vision-Language Navigation &nbsp;<a href="https://arxiv.org/abs/2612.01281">[Paper]</a></summary>
@@ -539,13 +543,13 @@ The harness builds a decision context, dispatches an executable capability and u
 
 ### 2.2 Three gaps in cross-tier coordination
 
-Three questions connect the decision loop to the rest of the survey. Can the robot execute a decision here? Can it keep making progress as the scene changes? What can it reuse on the next attempt?
+The gaps arise at different points in the loop. Grounding concerns the action about to run. Continuity concerns the sequence of decisions within a task. Experience transformation concerns what a robot can carry from one attempt to the next.
 
 <a name="sec-2-2-1"></a>
 
 #### 2.2.1 Action grounding gap
 
-Pointing to the correct object in an image still leaves its depth, the approach direction and the feasibility of a grasp unresolved. The robot must relate the target to its own pose and reach.
+A goal leaves many physical details open. Even after a model identifies the right object, the robot needs its position relative to the gripper, a feasible approach and enough time to act before the target moves. A motion that was feasible when the image was captured may no longer be feasible at dispatch.
 
 <details>
 <summary><code>2026</code> &nbsp;[60] <strong>CaP-X</strong>: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation &nbsp;<a href="https://proceedings.mlr.press/v306/fu26u.html">[Paper]</a></summary>
@@ -583,7 +587,7 @@ Pointing to the correct object in an image still leaves its depth, the approach 
 
 #### 2.2.2 Continuous interaction gap
 
-Each action can change the conditions the next step depends on. A planner that relies on an old observation may continue with an invalid plan or declare success too early.
+A controller may finish closing the gripper even if the block slips. The harness must reconcile the status report with new observations before deciding whether to lift, gather more evidence, recover or end the attempt.
 
 <details>
 <summary><code>2026</code> &nbsp;[64] <strong>RoboRecover</strong>: Benchmarking Robot Policy Recovery under Execution Deviations &nbsp;<a href="https://doi.org/10.48550/arXiv.2609.28952">[Paper]</a></summary>
@@ -613,7 +617,7 @@ Each action can change the conditions the next step depends on. A planner that r
 
 #### 2.2.3 Experience transformation gap
 
-A successful trajectory records what happened under particular conditions. Reusing it requires identifying which conditions mattered and testing whether the learned skill still works in combination with others.
+A trajectory records what happened under one set of conditions. Reuse depends on identifying which details explain the outcome and checking whether they still apply. A skill that succeeds on its own may fail when another skill leaves the scene in a different state.
 
 <details>
 <summary><code>2026</code> &nbsp;[67] What Should Embodied Agents Remember? Benchmarking and Evaluating Memory Modality for Embodied Agents &nbsp;<a href="https://doi.org/10.48550/arXiv.2610.12561">[Paper]</a></summary>
@@ -644,15 +648,18 @@ A successful trajectory records what happened under particular conditions. Reusi
 
 ## §3 Interaction interfaces and action grounding
 
-> **The action interface assigns responsibility for turning a goal into motion.**<br>
-> Which physical details must the model supply, and which does the skill or controller resolve?
+> **How a model specifies an action determines which details the robot must observe and which decisions it can delegate to a skill or controller.**
+
+The survey distinguishes six levels of action abstraction, from task goals to actuator commands. A harness can translate control targets directly, delegate work to a planner or skill, or execute a generated program. Each path relies on an execution contract that defines what the command means, when it can run and how to verify its effects.
+
+Observation contracts specify the evidence those checks require, including its reference frame, precision and freshness. An open-loop grasp may need an accurate pose estimate in advance, while a closed-loop policy can use visual feedback to refine its motion. Preserving these relationships across robots, simulators and hardware requires accounting for differences in sensing, control and timing.
 
 <a name="sec-3-1"></a>
 <a name="action-interfaces-and-execution-contracts"></a>
 
 ### 3.1 Action interface hierarchy and output representations
 
-Table 1 orders actions from task goals (L6) through plans, skills, motion specifications and control targets to actuation (L1). A program can express a plan at L5 while calling an API that exposes individual control targets at L2.
+Table 1 traces six levels from goals (L6) through plans or programs (L5), skills (L4), motion specifications (L3) and control targets (L2) to actuation (L1). The output format alone can be misleading. A program may specify a high-level sequence while calling an interface that exposes individual control targets.
 
 <details>
 <summary><code>2025</code> &nbsp;[5] <strong>Diffusion Policy</strong>: Visuomotor Policy Learning via Action Diffusion &nbsp;<a href="https://doi.org/10.1177/02783649241273668">[Paper]</a></summary>
@@ -1026,7 +1033,7 @@ Table 1 orders actions from task goals (L6) through plans, skills, motion specif
 
 ### 3.2 Action grounding mechanisms and execution contracts
 
-The harness can translate control targets directly, delegate to a solver or skill, or run generated code. Each path needs rules for when an action may start, what must hold during execution, how to cancel it and what counts as success.
+A controller can convert a target into actuation, a solver or learned skill can work out the motion, and generated code can combine these paths. The execution contract specifies parameter meanings, preconditions, constraints during motion, expected effects and how a call can time out or be cancelled.
 
 <details>
 <summary><code>2023</code> &nbsp;[33] <strong>Do As I Can, Not As I Say</strong>: Grounding Language in Robotic Affordances &nbsp;<a href="https://proceedings.mlr.press/v205/ichter23a.html">[Paper]</a></summary>
@@ -1377,7 +1384,7 @@ The harness can translate control targets directly, delegate to a solver or skil
 
 ### 3.3 Perception grounding and observation contracts
 
-The downstream action determines which geometry, contact cues and precision the robot needs. Capture time, reference frame and confidence help it decide when to query a sensor again or move to a better viewpoint.
+Sensor readings become useful for control when the harness relates them to the robot’s frame of reference and the intended action. It can supply geometry or contact cues in advance, request them on demand or change the viewpoint. Timestamps, calibration and confidence help determine when the robot needs a fresh observation.
 
 <details>
 <summary><code>2026</code> &nbsp;[45] <strong>Envisioning Agentic Robotics</strong>: A New Era of Robotic Systems &nbsp;<a href="https://doi.org/10.48550/arXiv.2611.18359">[Paper]</a></summary>
@@ -1591,7 +1598,7 @@ The downstream action determines which geometry, contact cues and precision the 
 
 ### 3.4 Embodiment abstraction and sim–real backend interfaces
 
-Two robots can accept the same call and move differently. A portable interface must specify units, frames, rotation conventions and state sources. Simulator clocks, resets and privileged observations also affect what transfers to hardware.
+A shared interface can hide differences in where state estimates come from, how rotations are encoded or whether a target is absolute or relative. Moving between simulation and hardware also changes access to ground truth, clock control and resets. Replaying recorded commands can reveal how closely simulated motion matches the physical robot.
 
 <details>
 <summary><code>2026</code> &nbsp;[47] <strong>RT-Safe</strong>: Benchmarking Agent Safety in Real-Time Embodied Environment &nbsp;<a href="https://doi.org/10.48550/arXiv.2610.09294">[Paper]</a></summary>
@@ -1694,15 +1701,18 @@ Two robots can accept the same call and move differently. A portable interface m
 
 ## §4 Runtime orchestration and task continuity
 
-> **Recovery starts by identifying which parts of the plan still hold.**<br>
-> If an observation becomes stale, which decisions need revisiting and which completed steps still count?
+> **As a task unfolds, the harness must keep track of what the robot has achieved and check whether the next action is still feasible.**
+
+The robot’s own movements and changes in its surroundings can invalidate earlier assumptions. To keep each decision grounded in the current situation, the harness tracks active skills, recent observations and verified progress. Planning, skill execution and low-level control run at different rates, so the harness also uses this information to schedule actions and coordinate handoffs.
+
+While an action is running, the harness monitors it for deviations. Afterward, it checks whether the action produced the intended physical effect. If something goes wrong, this evidence helps the harness identify which steps are affected and which results it can retain. It can then retry the action, restore a missing precondition or revise the remaining plan.
 
 <a name="sec-4-1"></a>
 <a name="state-and-context-organization"></a>
 
 ### 4.1 Runtime state and context organization
 
-The harness tracks active skills, dependencies and verified progress across steps. When an object moves, it can invalidate the old pose and retrieve only the history relevant to the next decision.
+Runtime state records task dependencies, active skills and the evidence behind completed steps. The harness selects a smaller context for each decision and revisits observations as they age. A pose estimate may remain useful for a fixture on a bench but quickly become unreliable for a part on a conveyor.
 
 <details>
 <summary><code>2025</code> &nbsp;[18] <strong>π₀</strong>: A Vision-Language-Action Flow Model for General Robot Control &nbsp;<a href="https://doi.org/10.15607/RSS.2025.XXI.010">[Paper]</a></summary>
@@ -1989,7 +1999,7 @@ The harness tracks active skills, dependencies and verified progress across step
 
 ### 4.2 Scheduling and coordination
 
-Planning the next action chunk while the current one runs can smooth motion. The scheduler must still check that the next skill can take control and that a human or safety monitor can interrupt it.
+Planning the next motion while the current one runs can reduce pauses, but the new plan may rely on an earlier observation. A scheduler balances timely updates with smooth control, coordinates handoffs across skills and agents, and manages interruptions so that control can transfer safely.
 
 <details>
 <summary><code>2025</code> &nbsp;[5] <strong>Diffusion Policy</strong>: Visuomotor Policy Learning via Action Diffusion &nbsp;<a href="https://doi.org/10.1177/02783649241273668">[Paper]</a></summary>
@@ -2372,7 +2382,7 @@ Planning the next action chunk while the current one runs can smooth motion. The
 
 ### 4.3 Execution monitoring and outcome verification
 
-Check feasibility before dispatch, watch constraints during motion and verify the physical outcome afterward. For a grasp, the robot may need to see the object lift clear of its support before it starts transport.
+Before dispatch, the harness checks whether an action can start. During execution, it monitors constraints and decides when to intervene. Afterward, it checks the intended effect against physical evidence. A skill’s return code alone may leave the outcome uncertain.
 
 <details>
 <summary><code>2026</code> &nbsp;[9] <strong>RoboBrain 2.5</strong>: Depth in Sight, Time in Mind &nbsp;<a href="https://doi.org/10.48550/arXiv.2601.14352">[Paper]</a></summary>
@@ -2626,7 +2636,7 @@ Check feasibility before dispatch, watch constraints during motion and verify th
 
 ### 4.4 Failure diagnosis and recovery decision-making
 
-A retry can work if the original preconditions still hold. A displaced object may require a corrective action first. When the remaining plan is infeasible, revise the affected steps and preserve verified progress.
+Diagnosis links an observed deviation to the task conditions it invalidates. If the evidence is ambiguous, the robot can look again. A local retry may suffice when the original conditions hold. A changed scene may call for a corrective action, while an infeasible plan calls for revising the affected steps.
 
 <details>
 <summary><code>2026</code> &nbsp;[30] <strong>LIBERO-RECOVER</strong>: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models &nbsp;<a href="https://doi.org/10.48550/arXiv.2609.05178">[Paper]</a></summary>
@@ -2793,15 +2803,18 @@ A retry can work if the original preconditions still hold. A displaced object ma
 
 ## §5 Experience reuse and continual learning
 
-> **The scope of an update should match the evidence behind it.**<br>
-> What changes after a failure, and how do the authors test whether that change transfers to a new task?
+> **The same execution record can inform a future decision, change how the harness operates or become training data for the model.**
+
+External memory lets the robot retrieve a relevant experience while keeping its runtime procedures and model weights fixed. The harness itself can also adapt by revising skills, monitors or scheduling rules. A third path uses selected trajectories and human interventions to update the model. Redeploying the new policy then changes which experiences the robot collects.
+
+The wider the impact of a change, the more broadly it needs to be tested. A retrieved correction needs to fit the current scene, while a revised skill needs to work in combination with other skills. Evaluating a new policy requires testing transfer to unseen tasks, checking for losses on earlier ones and accounting for computation and human effort.
 
 <a name="sec-5-1"></a>
 <a name="experience-representation-storage-and-retrieval"></a>
 
 ### 5.1 Experience representation, storage, and retrieval
 
-Across episodes, the robot can store a correction with the scene, action and verified outcome. Retrieval helps when the conditions that made the correction work still hold in the new task.
+The harness can store complete trajectories, selected observations or lessons distilled from corrections. Indexing them by task and physical context helps it retrieve relevant evidence without loading the entire history. A superficially similar episode can mislead the robot if the original conditions no longer hold.
 
 <details>
 <summary><code>2026</code> &nbsp;[52] <strong>Harness VLA</strong>: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents &nbsp;<a href="https://doi.org/10.48550/arXiv.2607.08448">[Paper]</a></summary>
@@ -2952,7 +2965,7 @@ Across episodes, the robot can store a correction with the scene, action and ver
 
 ### 5.2 Harness adaptation and capability evolution
 
-With model weights fixed, the harness can change its skills, tools or coordination rules. A skill that works in isolation still needs tests with other skills and on previously successful tasks.
+With model weights fixed, the system can add a skill, revise a monitor or change how it selects tools and manages memory. Physical trials are costly and a local fix can disrupt other tasks. Independent checks on held-out tasks and a way to roll back changes help manage that risk. The underlying model still limits what the harness can achieve.
 
 <details>
 <summary><code>2026</code> &nbsp;[46] <strong>Self-Improving Embodied Agents</strong>: Making the Leap from Virtual to Real Worlds &nbsp;<a href="https://arxiv.org/abs/2611.39809">[Paper]</a></summary>
@@ -3199,7 +3212,7 @@ With model weights fixed, the harness can change its skills, tools or coordinati
 
 ### 5.3 Training data flywheel and feedback loop
 
-Deployment determines which failures and human corrections enter training. The loop closes when the updated policy returns to the robot and changes the experience collected in the next round.
+Robots in the field, human operators and simulated environments provide different examples of failure and correction. The feedback loop closes when a policy trained on selected examples returns to deployment and changes the data collected next. Learning curves on held-out tasks show whether gains justify the cost of supervision, resets and training.
 
 <details>
 <summary><code>2024</code> &nbsp;[27] <strong>AutoRT</strong>: Embodied Foundation Models for Large Scale Orchestration of Robotic Agents &nbsp;<a href="https://doi.org/10.48550/arXiv.2401.12963">[Paper]</a></summary>
@@ -3438,14 +3451,17 @@ Deployment determines which failures and human corrections enter training. The l
 
 ## §6 Evaluation and comparison
 
-> **A test that stops at the first failure leaves recovery untested.**<br>
-> What happens after the first failure? Check whether the protocol ends the trial, allows recovery or calls for a reset.
+> **The evaluations we reviewed measure task completion far more often than sustained execution or recovery.**
+
+Our framework covers task completion, sustained execution and recovery, and the use of prior experience. For each capability, it also asks how efficiently the robot operates and whether its behavior remains safe and controllable. Of the 26 evaluations reviewed, 23 directly measure task completion. Only four directly measure sustained execution or recovery, and just three of those test success after a disruption.
+
+Attributing a result to the harness requires matching the model, robot, observation access and compute budget. Comparisons also depend on the level of the action interface and on whether the environment keeps changing during inference. These differences complicate efforts to isolate individual contributions while preserving realistic physical interactions.
 
 <a name="sec-6-1"></a>
 
 ### 6.1 Evaluation dimensions and metrics
 
-Task completion, sustained execution and recovery, and experience utilization measure the three gaps. Report efficiency and safety alongside each capability so that extra time, intervention or risk stays visible.
+A completion rate can hide differences in partial progress, recovery and reliance on earlier experience. Table 2 pairs primary measures with diagnostics and experimental controls. Elapsed time, intervention costs, violations and false refusals help explain what a given success rate entails.
 
 <details>
 <summary><code>2026</code> &nbsp;[48] Refuses in Chat, Complies with Arms: LLM Refusal Does Not Survive Robot Control &nbsp;<a href="https://doi.org/10.48550/arXiv.2610.14043">[Paper]</a></summary>
@@ -3503,7 +3519,7 @@ Task completion, sustained execution and recovery, and experience utilization me
 
 ### 6.2 Evaluation scenarios and benchmark coverage
 
-Compare the action interface, feedback, execution clock and physical detail before interpreting a score. A study can test recovery from a supplied failure state while leaving failure detection untested.
+Table 3 compares action grounding and generalization, long-horizon execution and recovery, cross-task experience reuse, and safety and governance. It records which system tiers each study implements and separates direct measures from proxies. For recovery in particular, the starting state and the set of eligible trials determine what a reported rate means.
 
 <details>
 <summary><code>2025</code> &nbsp;[23] <strong>DINO-WM</strong>: World Models on Pre-Trained Visual Features Enable Zero-Shot Planning &nbsp;<a href="https://doi.org/10.48550/arXiv.2411.04983">[Paper]</a></summary>
@@ -3983,7 +3999,7 @@ Compare the action interface, feedback, execution clock and physical detail befo
 
 ### 6.3 Summary and evaluation gaps
 
-Few protocols follow the full path from detecting a failure to completing a recovery on hardware. Varying inference delay under a fixed controller can reveal when stale observations begin to undermine execution.
+Pausing a simulator during inference can conceal the cost of outdated observations. Starting from a known failure can bypass detection and diagnosis. More realistic tests preserve these difficulties but make it harder to isolate individual components. The audit also identifies gaps in measuring false completion claims, harmful experience reuse and the timing of safety interventions.
 
 <details>
 <summary><code>2025</code> &nbsp;[23] <strong>DINO-WM</strong>: World Models on Pre-Trained Visual Features Enable Zero-Shot Planning &nbsp;<a href="https://doi.org/10.48550/arXiv.2411.04983">[Paper]</a></summary>
@@ -4166,14 +4182,17 @@ Few protocols follow the full path from detecting a failure to completing a reco
 
 ## §7 Open issues and challenges
 
-> **Fewer retries can hide a less reliable grasp check.**<br>
-> A new verifier may reject fewer secure grasps or accept more unstable ones. Measure both errors on the same labeled trials, then swap the verifier into the robot and check whether more objects reach the tray safely.
+> **How can a robot keep operating safely and reliably as its environment, hardware and capabilities change over time?**
+
+Safety requirements must translate into physical limits and timely interventions, with clear conditions for resuming control. Fair evaluation must distinguish the contributions of the model, harness and controller. On hardware, drift, wear and the need for human assistance can affect how long a robot remains useful between interruptions.
+
+These questions extend to changes in the system itself. Replacing a model or robot can alter the assumptions behind a shared interface. As experience accumulates, the system also needs ways to retire stale memories, test updates against earlier successes and recover a validated configuration if performance deteriorates.
 
 <a name="sec-7-1"></a>
 
 ### 7.1 Safety and controllability
 
-A safe plan still needs enforceable limits during motion. Measure how long the robot keeps moving after a stop request and establish which physical conditions permit a safe restart.
+A task-level safety rule has to guide skill selection and constrain motion as conditions change. Open questions include how early a monitor must intervene, how long stopping actually takes and what evidence permits the robot to resume or transfer control safely.
 
 <details>
 <summary><code>2022</code> &nbsp;[26] <strong>Safe Learning in Robotics</strong>: From Learning-Based Control to Safe Reinforcement Learning &nbsp;<a href="https://doi.org/10.1146/annurev-control-042920-020211">[Paper]</a></summary>
@@ -4251,7 +4270,7 @@ A safe plan still needs enforceable limits during motion. Measure how long the r
 
 ### 7.2 Fair evaluation and component attribution
 
-Hold the other components fixed and change one planner, skill or verifier at a time. Independent outcome checks help distinguish better execution from adaptation to a scoring rule.
+Two systems may assign different roles to the same model. Comparing them requires documenting those roles and changing one component at a time under matched conditions. Independent outcome checks can reveal whether a gain survives changes to the scoring rules or test setting.
 
 <details>
 <summary><code>2026</code> &nbsp;[60] <strong>CaP-X</strong>: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation &nbsp;<a href="https://proceedings.mlr.press/v306/fu26u.html">[Paper]</a></summary>
@@ -4353,7 +4372,7 @@ Hold the other components fixed and change one planner, skill or verifier at a t
 
 ### 7.3 Physical deployment and long-term operation
 
-Contact dynamics, calibration drift and wear can change how a skill behaves over time. Compare manual resets per robot-hour and time lost to interruptions alongside task success.
+Friction and contact can differ between simulation and hardware. Over longer deployments, calibration drift, wear and changing surroundings add further uncertainty. Tracking downtime, recovery and human resets alongside task outcomes shows how much useful work the robot can sustain.
 
 <details>
 <summary><code>2024</code> &nbsp;[25] Demonstrating <strong>OK-Robot</strong>: What Really Matters in Integrating Open-Knowledge Models for Robotics &nbsp;<a href="https://doi.org/10.15607/RSS.2024.XX.091">[Paper]</a></summary>
@@ -4455,7 +4474,7 @@ Contact dynamics, calibration drift and wear can change how a skill behaves over
 
 ### 7.4 Cross-model and cross-embodiment interfaces
 
-A shared function signature leaves assumptions about reach, sensors and interruption behavior implicit. When replacing a policy or gripper, check what state the old skill leaves behind and what evidence the new one needs.
+Standard calls make it easier to exchange models and skills, but robots differ in reach, sensing and response to interruption. A reusable interface must describe what each capability assumes, what it guarantees and which effects need verification on the target robot before another skill takes over.
 
 <details>
 <summary><code>2023</code> &nbsp;[85] <strong>SkiROS2</strong>: A Skill-Based Robot Control Platform for ROS &nbsp;<a href="https://doi.org/10.1109/IROS55552.2023.10342216">[Paper]</a></summary>
@@ -4533,7 +4552,7 @@ A shared function signature leaves assumptions about reach, sensors and interrup
 
 ### 7.5 Long-term memory and continual learning
 
-A correction may justify a local memory entry long before it justifies changing a shared skill or model. Track the policy that produced each trajectory, retest earlier successes and keep a way to roll back harmful updates.
+As operating conditions change, the system must decide which experiences to keep, revise or discard. The evidence for a memory entry may be too narrow to justify a shared skill or model update. Tracking data provenance, retesting past successes and retaining a validated version make the effects of each change easier to assess and reverse.
 
 <details>
 <summary><code>2020</code> &nbsp;[32] <strong>Continual Learning for Robotics</strong>: Definition, Framework, Learning Strategies, Opportunities and Challenges &nbsp;<a href="https://doi.org/10.1016/j.inffus.2019.12.004">[Paper]</a></summary>
@@ -4684,9 +4703,8 @@ A correction may justify a local memory entry long before it justifies changing 
 
 ## §8 Conclusion
 
-> **A stronger model changes where the checks belong.**<br>
-> Return to the mug. A placement skill can check the slot before approaching. If a new model bypasses that skill and sends control targets directly, the system still needs a way to check clearance and verify placement after release.
+> **As models take on more of the work of planning and control, the role of the harness changes with them.**
 
-The robot can reuse the rule to check clearance, but the slot it used yesterday may be occupied today. A useful memory tells the robot what to check. A fresh observation tells it where to place the mug.
+For example, a model that generates motions directly may reduce the need for hand-designed skills. The system still has to establish whether a motion fits the current scene, whether control can pass safely to the next skill and whether earlier experience applies. These checks connect action grounding, task continuity and learning across episodes.
 
-This is why **the model and its harness must evolve together**. For each new capability, identify the evidence needed to start, the outcome needed to continue and the conditions under which the robot can reuse what it learned.
+Current benchmarks leave much of this coordination untested, especially during long periods of physical operation. Moving from laboratory trials to dependable daily use calls for models and harnesses to evolve together. That requires independent checks of physical outcomes, explicit safety constraints and evidence that adaptations remain effective as conditions change.

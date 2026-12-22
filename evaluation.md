@@ -12,8 +12,9 @@
   <a href="README.zh-CN.md"><strong>Chinese Guide</strong></a>
 </p>
 
-> **A completion rate can hide the cost of getting there.**<br>
-> Two robots may both place the mug. One recovers from a slip on its own, while the other needs a human reset. Report the intervention, elapsed time and safety outcome alongside success.
+> **The evaluations we reviewed measure task completion far more often than sustained execution or recovery.**
+
+Our framework covers task completion, sustained execution and recovery, and the use of prior experience. For each capability, it also asks how efficiently the robot operates and whether its behavior remains safe and controllable. Of the 26 evaluations reviewed, 23 directly measure task completion. Only four directly measure sustained execution or recovery, and just three of those test success after a disruption.
 
 <p align="center">
   <a href="#evaluation-dimensions-and-metrics"><strong>6.1 Evaluation dimensions and metrics</strong></a>
@@ -27,7 +28,7 @@
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png" width="100%" alt="Direct and partial coverage in Table 3, respectively, is 23 and 2 for task completion, 4 and 6 for sustained execution and recovery, 7 and 4 for experience utilization, 5 and 13 for execution efficiency, and 4 and 0 for safety and controllability."></a>
 </p>
 
-**Fig. 7 · What the benchmarks measure.** The ring groups metrics by evaluation dimension. Solid bars count entries in Table 3 with a primary metric. Outlined bars count those with only diagnostics or proxies. Four entries directly measure sustained execution or recovery. The vla-eval protocol counts consecutive subtasks before failure. The other three measure success after a disruption.
+**Fig. 7 · Evaluation dimensions and benchmark coverage.** The ring shows selected metrics. Solid bars count entries in Table 3 that measure a dimension directly. Outlined bars count those that report only diagnostics or proxies. Within sustained execution and recovery, vla-eval counts consecutive subtasks before failure. The other three direct measures track success after a disruption.
 
 **Comparing harnesses**
 
