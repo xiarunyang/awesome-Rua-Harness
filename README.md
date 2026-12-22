@@ -26,10 +26,10 @@
 
 ## §1 &nbsp; Introduction
 
-> **The same model can succeed or fail depending on what its harness lets it observe and do.**<br>
-> A robot holding a mug finds its slot blocked. An embodied agent harness lets the robot inspect the rack again, select a free slot and verify that the mug is stable. Next time, it can check clearance before approaching.
+> **Even when the underlying model stays the same, the design of the harness can influence how a robot responds to changes in its environment.**<br>
+> Suppose a robot carrying a mug finds that the intended spot on a rack is occupied. The harness can help the robot scan the rack again, choose another spot and check that the mug is stable after release. On a later attempt, the robot could draw on this experience and check for space before approaching the rack.
 
-The physical world keeps changing while a model reasons, and a robot cannot always undo a motion. The survey follows how the harness turns a goal into a feasible action, revises the plan as conditions change and carries useful evidence into later tasks.
+The physical world can change while a model is reasoning, and some actions are difficult to reverse. This survey examines how embodied agent harnesses translate goals into feasible actions, use feedback to revise plans during execution and help robots apply what they learn to future tasks.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig01-overview.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig01-overview.png" width="100%" alt="Observations and execution feedback return from the robot to the harness. The mug example links action grounding, continuous interaction and experience transformation to the next task."></a>

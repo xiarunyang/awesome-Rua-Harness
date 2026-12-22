@@ -34,10 +34,10 @@ Numbers in brackets match the survey bibliography. A paper appears once in each 
 
 ## §1 Introduction
 
-> **The same model can succeed or fail depending on what its harness lets it observe and do.**<br>
-> A robot holding a mug finds its slot blocked. An embodied agent harness lets the robot inspect the rack again, select a free slot and verify that the mug is stable. Next time, it can check clearance before approaching.
+> **Even when the underlying model stays the same, the design of the harness can influence how a robot responds to changes in its environment.**<br>
+> Suppose a robot carrying a mug finds that the intended spot on a rack is occupied. The harness can help the robot scan the rack again, choose another spot and check that the mug is stable after release. On a later attempt, the robot could draw on this experience and check for space before approaching the rack.
 
-The physical world keeps changing while a model reasons, and a robot cannot always undo a motion. The survey follows how the harness turns a goal into a feasible action, revises the plan as conditions change and carries useful evidence into later tasks.
+The physical world can change while a model is reasoning, and some actions are difficult to reverse. This survey examines how embodied agent harnesses translate goals into feasible actions, use feedback to revise plans during execution and help robots apply what they learn to future tasks.
 
 <details>
 <summary><code>2016</code> &nbsp;[1] Springer Handbook of Robotics &nbsp;<a href="https://doi.org/10.1007/978-3-319-32552-1">[Book]</a></summary>
