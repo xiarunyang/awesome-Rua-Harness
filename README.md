@@ -4,12 +4,20 @@
   <img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/cover.svg" width="100%" alt="Where Thought Meets the World: Anatomy of Embodied Agent Harnesses">
 </p>
 
+<h3 align="center">
+  <a href="survey-guide.md">📚 Chapter&nbsp;Guide</a> |
+  <a href="README.zh-CN.md">🌐 Chinese&nbsp;Guide</a>
+</h3>
+
 <p align="center">
-  <a href="Embodied-Agent-Harnesses.pdf"><img src="figure/paper-link.svg" width="146" alt="Paper PDF"></a> &nbsp;
-  <a href="https://arxiv.org/pdf/2612.33998"><img src="figure/arxiv-link.svg" width="116" alt="arXiv"></a> &nbsp;
-  <a href="https://huggingface.co/papers/2612.33998"><img src="figure/huggingface-link.svg" width="164" alt="Hugging Face"></a> &nbsp;
-  <a href="survey-guide.md"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/guide-link.svg" width="164" alt="Chapter Guide"></a> &nbsp;
-  <a href="README.zh-CN.md"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/chinese-link.svg" width="164" alt="Chinese Guide"></a>
+  <strong><a href="paper-list.md">🌐 All&nbsp;Papers</a> |
+  <a href="evaluation.md">🌐 Benchmarks</a></strong>
+</p>
+
+<p align="center">
+  <a href="Embodied-Agent-Harnesses.pdf"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/fee02d383897ca50ec1f2ad0ece8698c4def928a/figure/paper-link.svg" alt="Paper PDF"></a> &nbsp;
+  <a href="https://arxiv.org/pdf/2612.33998"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/fee02d383897ca50ec1f2ad0ece8698c4def928a/figure/arxiv-link.svg" alt="arXiv 2612.33998"></a> &nbsp;
+  <a href="https://huggingface.co/papers/2612.33998"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/fee02d383897ca50ec1f2ad0ece8698c4def928a/figure/huggingface-link.svg" alt="Hugging Face Paper"></a>
 </p>
 
 <a name="overview"></a>
