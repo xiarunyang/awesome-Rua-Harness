@@ -487,10 +487,6 @@ The physical world keeps changing while a model reasons, and a robot cannot alwa
   <a href="#evaluation-benchmarks-and-protocols"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/topic-evaluation.svg" width="144" alt="Evaluation"></a>
 </p>
 
-<p align="center">
-  <sub><a href="#overview">§1 Introduction</a> &nbsp; · &nbsp; <a href="#open-challenges">§7 Open issues and challenges</a> &nbsp; · &nbsp; <a href="#conclusion">§8 Conclusion</a></sub>
-</p>
-
 Expand a numbered section, then a paper title to read the English and Chinese notes. Numbers in brackets match the survey bibliography. A paper appears once in each section that cites it.
 
 <a name="sec-2"></a>
