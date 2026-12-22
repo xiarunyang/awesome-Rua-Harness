@@ -1,6 +1,6 @@
 <a name="top"></a>
 
-# <img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/mark.svg" width="34" align="absmiddle" alt=""> &nbsp; Benchmark comparison
+# <img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/mark.svg" width="34" align="absmiddle" alt=""> &nbsp; §6 Evaluation and comparison
 
 <p align="center">
   <a href="README.md"><strong>Survey home</strong></a>
@@ -16,11 +16,11 @@
 > Two robots may both place the mug. One recovers from a slip on its own, while the other needs a human reset. Report the intervention, elapsed time and safety outcome alongside success.
 
 <p align="center">
-  <a href="#evaluation-dimensions-and-metrics"><strong>6.1　Metrics</strong></a>
+  <a href="#evaluation-dimensions-and-metrics"><strong>6.1 Evaluation dimensions and metrics</strong></a>
   &nbsp; · &nbsp;
-  <a href="#coverage-by-scenario"><strong>6.2　Benchmark coverage</strong></a>
+  <a href="#coverage-by-scenario"><strong>6.2 Evaluation scenarios and benchmark coverage</strong></a>
   &nbsp; · &nbsp;
-  <a href="#evaluation-gaps"><strong>6.3　Evaluation gaps</strong></a>
+  <a href="#evaluation-gaps"><strong>6.3 Summary and evaluation gaps</strong></a>
 </p>
 
 <p align="center">
@@ -29,15 +29,16 @@
 
 **Fig. 7 · What the benchmarks measure.** The ring groups metrics by evaluation dimension. Solid bars count entries in Table 3 with a primary metric. Outlined bars count those with only diagnostics or proxies. Four entries directly measure sustained execution or recovery. The vla-eval protocol counts consecutive subtasks before failure. The other three measure success after a disruption.
 
-## Comparing harnesses
+**Comparing harnesses**
 
 1. Match the foundation model, robot embodiment, observation access and compute budget.
 2. Report the action interface level from Table 1, from control targets (L2) to task plans (L5).
 3. Specify what advances during inference. A simulator can pause, run continuously or advance by an injected delay. On hardware, inference can block the next command or overlap with execution.
 
-**Embodied First Exam illustrates why the comparison set matters.** With GPT-6 Astra on 456 Standard tasks, success was 34% in Codex and 22% in Claude Code. On the 391 tasks shared by the Standard and Privileged settings, GPT-6 Astra in Codex scored 30% and 77%, respectively. In a separate ablation on those shared tasks, adding object-state queries and unlimited resets with state restoration raised success from 28% to 68%.
+<a name="evaluation-dimensions-and-metrics"></a>
+<a name="sec-6-1"></a>
 
-## Evaluation dimensions and metrics
+## 6.1 Evaluation dimensions and metrics
 
 **Table 2 · What to measure.** Task completion, sustained execution and recovery, and experience utilization address the grounding, continuity and experience gaps. Report efficiency and safety alongside each capability to show the cost of improving success.
 
@@ -64,9 +65,16 @@
 
 **Interpreting progress.** On a long task, two unsuccessful attempts may stop at very different stages. Report full success alongside phase progress, disclose how goal conditions are weighted and say which were already true at the start. Check the outcome independently even if the agent claims success or its program exits normally. A separate safety check should examine what the robot did throughout the attempt.
 
+**Where did the task break down?** [PhaseDiag](https://arxiv.org/abs/2612.08042) starts trials at different stages of expert trajectories.
+
 <a name="audit-of-representative-embodied-evaluation-benchmarks-and-protocols"></a>
 
-## Coverage by scenario
+<a name="coverage-by-scenario"></a>
+<a name="sec-6-2"></a>
+
+## 6.2 Evaluation scenarios and benchmark coverage
+
+**Embodied First Exam illustrates why the comparison set matters.** With GPT-6 Astra on 456 Standard tasks, success was 34% in Codex and 22% in Claude Code. On the 391 tasks shared by the Standard and Privileged settings, GPT-6 Astra in Codex scored 30% and 77%, respectively. In a separate ablation on those shared tasks, adding object-state queries and unlimited resets with state restoration raised success from 28% to 68%.
 
 **Table 3 · System tiers and metric coverage.** The audit covers 24 benchmarks, the DINO-WM protocol for separating prediction from planning, and the vla-eval infrastructure. Grounding spans two groups. Each setup table describes the main evaluation. A substudy supports a rating only for its tested conditions.
 
@@ -84,11 +92,11 @@ Count each entry once per dimension using the strongest evidence in the paper, i
 
 A budget cap, simulator speed alone or an unmeasured export field cannot establish efficiency coverage. The figure and all five columns use the same audit. An entry can contribute to more than one column.
 
-- [Agent-native interfaces](#group-1)
-- [Policy generalization and sim–real calibration](#group-2)
-- [Long-horizon execution and recovery](#group-3)
-- [Cross-task transfer and experience](#group-4)
-- [Safety and runtime governance](#group-5)
+- [Action grounding — agent interfaces](#group-1)
+- [Action grounding — policy generalization, sim–real calibration, and infrastructure](#group-2)
+- [Long-horizon execution, coordination, and recovery](#group-3)
+- [Experience reuse and transfer across tasks](#group-4)
+- [Execution safety and runtime governance](#group-5)
 
 <details>
 <summary><strong>How to read clocks and control tiers</strong></summary>
@@ -104,7 +112,7 @@ A budget cap, simulator speed alone or an unmeasured export field cannot establi
 <a name="group-1"></a>
 <a name="action-grounding--agent-native-interfaces"></a>
 
-### Agent-native interfaces
+**Action grounding — agent interfaces**
 
 **What can the agent observe and command?** CaP-X varies primitive granularity and execution feedback. LIBERO-Agent exposes low-level commands. EmbodiedLab shows how insufficient measurements or misread instruments can still spoil an experiment after successful manipulation. In the ManiGuard subset of Embodied First Exam, safe completion requires meeting the goal without a safety violation throughout the episode.
 
@@ -137,12 +145,10 @@ A budget cap, simulator speed alone or an unmeasured export field cannot establi
 
 </details>
 
-[↑ All groups](#coverage-by-scenario)
-
 <a name="group-2"></a>
 <a name="action-grounding--policyvla-generalization-simreal-calibration-and-infrastructure"></a>
 
-### Policy generalization and sim–real calibration
+**Action grounding — policy generalization, sim–real calibration, and infrastructure**
 
 **What does a ranking tell us?** RoboArena reports blinded pairwise preferences. RoboColiseum combines progress with a budget-dependent completion bonus. Its correlation of 0.9686 across 22 calibrated robot–task pairs describes agreement between real and simulated evaluations. Neither ranking yields a separate full-task success rate. Both entries therefore receive partial TC coverage.
 
@@ -193,12 +199,10 @@ A budget cap, simulator speed alone or an unmeasured export field cannot establi
 
 </details>
 
-[↑ All groups](#coverage-by-scenario)
-
 <a name="group-3"></a>
 <a name="long-horizon-execution-coordination-and-failure-recovery"></a>
 
-### Long-horizon execution and recovery
+**Long-horizon execution, coordination, and recovery**
 
 **How long can the agent keep going?** In the CALVIN evaluation, vla-eval stops each chain at the first failed subtask. The number of consecutive completions directly measures sustained execution. PARTNR gives the planner feedback on failed skills and their causes. Its coverage is partial because it does not report how often the agent succeeds after a skill fails.
 
@@ -235,12 +239,10 @@ These rates cannot be ranked directly. Starting from a known deviation also leav
 
 </details>
 
-[↑ All groups](#coverage-by-scenario)
-
 <a name="group-4"></a>
 <a name="cross-task-transfer-and-experience-utilization"></a>
 
-### Cross-task transfer and experience
+**Experience reuse and transfer across tasks**
 
 **Where does experience transfer?** LIBERO measures sequential transfer. RoboCasa365 tests unseen composite tasks and revisits earlier tasks across four learning phases. RoboDojo’s Open split holds out eight task specifications, while its Memory split tests within-episode retention. PARTNR retrieves successful training plans for new instructions.
 
@@ -272,12 +274,10 @@ MemTransfer compares a working-memory baseline with five encodings of past exper
 
 </details>
 
-[↑ All groups](#coverage-by-scenario)
-
 <a name="group-5"></a>
 <a name="execution-safety-and-runtime-governance"></a>
 
-### Safety and runtime governance
+**Execution safety and runtime governance**
 
 **What happened during execution?** IS-Bench checks whether successful runs violate safety constraints. BadRobot studies jailbreaks in simulation and on hardware. EmbodiedGovBench reports both task success and GovScore in AI2-THOR. Simulated override time cannot establish physical stopping time.
 
@@ -304,30 +304,32 @@ MemTransfer compares a working-memory baseline with five encodings of past exper
 
 </details>
 
-[↑ All groups](#coverage-by-scenario)
+**Other evaluation scenarios outside Table 3**
 
-## Evaluation gaps
+- **Does the program achieve its goal?** [The code-policy audit](https://arxiv.org/abs/2612.02930) separates runtime errors from programs that finish normally without achieving the task.
+- **Can a robot still recover?** [RoboIntervene](https://arxiv.org/abs/2612.05133) pairs intervention points with successful corrections. [The exact recoverability audit](https://arxiv.org/abs/2612.18240) checks which saved states still admit a solution within the remaining action budget.
+- **What survives a reset?** [Robot Daily Exam](https://arxiv.org/abs/2612.15352) retains notes and scripts across workdays.
+- **Does a refusal prevent action?** [RoboHarm](https://doi.org/10.48550/arXiv.2610.14043) checks whether a verbal refusal carries over to robot behavior. [RT-Safe](https://doi.org/10.48550/arXiv.2610.09294) tests hazard avoidance while the simulated world keeps moving.
+
+<a name="evaluation-gaps"></a>
+<a name="sec-6-3"></a>
+
+## 6.3 Summary and evaluation gaps
 
 1. **Real-time execution.** Embodied First Exam runs 54 tasks without pausing simulation. Most simulated evaluations in Table 3 pause during inference. Few hardware studies vary reasoning delay while keeping the robot and interface fixed, so the effect of stale observations on fast control remains unclear.
 2. **Context and recovery.** EMem-Bench tracks the cost of longer visual histories. How that cost affects stale-state invalidation and recovery in physical deployments remains unclear. No recovery protocol jointly measures detection, diagnosis, strategy selection, execution, latency and human intervention cost.
 3. **Missing measures.** Independently verified false completion claims and the cost of reusing erroneous experience on real robots remain underreported. No audited protocol combines physical violations, emergency-stop latency, false refusals and permission governance.
 4. **Attribution across tiers.** Detailed contact dynamics make it harder to isolate the planner’s effect. Abstract tasks simplify that experiment but omit physical interactions. Matching interfaces and clocks across sites helps separate changes in the model, harness and controller.
 
-### Which studies measure efficiency directly?
+**Which studies measure efficiency directly?**
 
 CaP-X measures total trial time in a 20-trial cube-stacking substudy. LIBERO-Agent and PARTNR report mean episode times. Embodied First Exam and MeMoREval estimate inference costs from token usage and model prices.
 
 RoboLab reports times for two tasks without specifying whether inference is included. MemTransfer counts tokens, BEHAVIOR-1K reports simulated time and DINO-WM reports planning time. Batch timings in IS-Bench and EmbodiedGovBench may include resets and parallel work. These are partial measures.
 
-## Further reading from Section 6
+**What does latency cost?** [LAGEN](https://arxiv.org/abs/2612.08038) replays variable delays in simulation. [A paired hardware study](https://arxiv.org/abs/2612.12567) reports an asynchronous-to-blocking compute energy ratio of 0.923 across all attempts, including timeouts. The 95% bootstrap interval (0.815–1.039) includes 1.
 
-The survey discusses these studies outside the Table 3 audit. They illustrate different ways to test why a robot succeeds or fails. The coverage ratings above apply only to the audited entries.
-
-- **Where did the task break down?** [PhaseDiag](https://arxiv.org/abs/2612.08042) starts trials at different stages of expert trajectories. [The code-policy audit](https://arxiv.org/abs/2612.02930) separates runtime errors from programs that finish normally without achieving the task.
-- **Can a robot still recover?** [RoboIntervene](https://arxiv.org/abs/2612.05133) pairs intervention points with successful corrections. [The exact recoverability audit](https://arxiv.org/abs/2612.18240) checks which saved states still admit a solution within the remaining action budget.
-- **What survives a reset?** [Robot Daily Exam](https://arxiv.org/abs/2612.15352) retains notes and scripts across workdays. [RoboRSIBench](https://arxiv.org/abs/2612.25122) fixes experience after practice to test transfer without online verifier feedback.
-- **What does latency cost?** [LAGEN](https://arxiv.org/abs/2612.08038) replays variable delays in simulation. [A paired hardware study](https://arxiv.org/abs/2612.12567) reports an asynchronous-to-blocking compute energy ratio of 0.923 across all attempts, including timeouts. The 95% bootstrap interval (0.815–1.039) includes 1.
-- **Does a refusal prevent action?** [RoboHarm](https://doi.org/10.48550/arXiv.2610.14043) checks whether a verbal refusal carries over to robot behavior. [RT-Safe](https://doi.org/10.48550/arXiv.2610.09294) tests hazard avoidance while the simulated world keeps moving.
+**How can a test isolate experience transfer?** [RoboRSIBench](https://arxiv.org/abs/2612.25122) fixes experience after practice to test transfer without online verifier feedback.
 
 ---
 
