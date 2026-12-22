@@ -28,6 +28,8 @@
 > **The same model can succeed or fail depending on what its harness lets it observe and do.**<br>
 > A robot holding a mug finds its slot blocked. An embodied agent harness lets the robot inspect the rack again, select a free slot and verify that the mug is stable. Next time, it can check clearance before approaching.
 
+The physical world keeps changing while a model reasons, and a robot cannot always undo a motion. The survey follows how the harness turns a goal into a feasible action, revises the plan as conditions change and carries useful evidence into later tasks.
+
 <p align="center">
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig01-overview.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig01-overview.png" width="100%" alt="Observations and execution feedback return from the robot to the harness. The mug example links action grounding, continuous interaction and experience transformation to the next task."></a>
 </p>
@@ -59,6 +61,8 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 
 > **A closed gripper is evidence of motion. A secure grasp needs a separate check.**<br>
 > If the block slips, the controller can still report that the command finished. The harness keeps the grasp unconfirmed until a new observation shows whether the robot can safely move toward the tray.
+
+To isolate the harness’s contribution, hold the model, robot, environment, available skills and execution budget fixed. Compare the quality and cost of the entire trajectory under the same safety and control constraints.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig02-framework.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig02-framework.png" width="100%" alt="The harness passes context, skill calls and control targets between tiers. Camera observations and robot feedback reveal whether the grasp held and inform the next decision."></a>
@@ -126,8 +130,6 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 <tbody><tr><td valign="top">HarnessNav-0 maintains a semantic map, decomposes navigation goals and routes skills to platform-specific controllers. Execution feedback informs the next plan.</td><td valign="top">HarnessNav-0 维护语义地图并分解导航目标，将技能交给平台控制器执行，再依据执行反馈修订计划。</td></tr></tbody>
 </table>
 </details>
-
-[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -424,13 +426,7 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 </table>
 </details>
 
-[↑ Back to topics](#all-papers)
-
 </details>
-
-<p align="right">
-  <sub><a href="#all-papers">↑ Topics</a> &nbsp; · &nbsp; <a href="paper-list.md#foundations-and-analytical-framework">All titles in §2</a> &nbsp; · &nbsp; <a href="#interaction-interfaces-and-action-grounding">Action grounding</a></sub>
-</p>
 
 <a name="interaction-interfaces-and-action-grounding"></a>
 
@@ -438,6 +434,8 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 
 > **The action interface assigns responsibility for turning a goal into motion.**<br>
 > With a grasp command, the skill can plan the approach. With a target pose, the model and controller must agree on the coordinate frame. A correct detection can still produce an unsafe reach if those frames differ.
+
+The observation must be precise enough for the action. An open-loop grasp may depend on calibrated depth, while a policy that keeps checking the camera can correct small errors as it moves. Capture time and confidence help the harness decide when to look again.
 
 <p align="center">
   <a href="figure/fig03-grounding.png?raw=true"><img src="figure/fig03-grounding.png" width="100%" alt="Two panels show the six action levels and how observations constrain a skill call, a motion path or a control target before the robot acts."></a>
@@ -930,8 +928,6 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 </table>
 </details>
 
-[↑ Back to topics](#all-papers)
-
 </details>
 
 <a name="perception-and-observation-contracts"></a>
@@ -1123,20 +1119,16 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 </table>
 </details>
 
-[↑ Back to topics](#all-papers)
-
 </details>
-
-<p align="right">
-  <sub><a href="#all-papers">↑ Topics</a> &nbsp; · &nbsp; <a href="paper-list.md#interaction-interfaces-and-action-grounding">All titles in §3</a> &nbsp; · &nbsp; <a href="#runtime-orchestration-and-task-continuity">Orchestration</a></sub>
-</p>
 
 <a name="runtime-orchestration-and-task-continuity"></a>
 
 ## §4 &nbsp; Runtime orchestration and task continuity
 
 > **Recovery starts by identifying which parts of the plan still hold.**<br>
-> A cup shifts while the model is planning a reach. The robot can still use the tray it already cleared. It needs a fresh estimate of the cup’s pose and a new reach, while the rest of the plan may still work.
+> A robot loses sight of an object. The last known pose may remain reliable for an object fixed to a workbench. On a moving belt, the same estimate can go stale almost immediately. The harness can refresh that pose while preserving progress on unrelated steps.
+
+The harness can retry locally if the original preconditions still hold. If a part has slipped out of reach, the robot may need to restore the scene before trying again. If the remaining steps are no longer feasible, the harness revises the plan.
 
 <p align="center">
   <a href="figure/fig04-orchestration.png?raw=true"><img src="figure/fig04-orchestration.png" width="100%" alt="Skill progress and contact events feed a shared record of active calls, observations, execution history and verified progress. The harness checks physical preconditions before a handoff."></a>
@@ -1300,8 +1292,6 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 <tbody><tr><td valign="top">AMiND lets a reasoning agent decide which past observations enter an action expert’s key–value cache and when to refresh it.</td><td valign="top">AMiND 由推理智能体选择哪些历史观测进入动作专家的键值缓存，并决定刷新时机。</td></tr></tbody>
 </table>
 </details>
-
-[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -1549,8 +1539,6 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 <tbody><tr><td valign="top">Lets a person preview and edit a policy’s proposed motion in augmented reality.</td><td valign="top">让操作者在增强现实中预览和修改策略提出的动作。</td></tr></tbody>
 </table>
 </details>
-
-[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -1871,13 +1859,7 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 </table>
 </details>
 
-[↑ Back to topics](#all-papers)
-
 </details>
-
-<p align="right">
-  <sub><a href="#all-papers">↑ Topics</a> &nbsp; · &nbsp; <a href="paper-list.md#runtime-orchestration-and-task-continuity">All titles in §4</a> &nbsp; · &nbsp; <a href="#experience-reuse-and-continual-learning">Experience</a></sub>
-</p>
 
 <a name="experience-reuse-and-continual-learning"></a>
 
@@ -1885,6 +1867,8 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 
 > **The scope of an update should match the evidence behind it.**<br>
 > One corrected grasp can help when a similar object reappears. Changing a shared skill affects many tasks, so test the fix on the original failure and on grasps that used to succeed.
+
+Memory and retry rules can change while model weights stay fixed. Training closes a longer loop when the updated policy returns to the robot and changes which situations, failures and corrections enter the next round of data collection.
 
 <p align="center">
   <a href="figure/fig06-experience.png?raw=true"><img src="figure/fig06-experience.png" width="100%" alt="The learning loop records execution evidence and carries it into later episodes through external memory, a validated harness revision or a redeployed model checkpoint."></a>
@@ -2048,8 +2032,6 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 <tbody><tr><td valign="top">RAEM credits memory writes when a later successful segment retrieves the stored frame. Its memory policy also accounts for retention cost.</td><td valign="top">RAEM 在后续成功片段检索到历史帧时奖励早先的写入决策，同时计入保存成本。</td></tr></tbody>
 </table>
 </details>
-
-[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -2306,8 +2288,6 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 </table>
 </details>
 
-[↑ Back to topics](#all-papers)
-
 </details>
 
 <a name="training-data-and-feedback-loops"></a>
@@ -2563,13 +2543,7 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 </table>
 </details>
 
-[↑ Back to topics](#all-papers)
-
 </details>
-
-<p align="right">
-  <sub><a href="#all-papers">↑ Topics</a> &nbsp; · &nbsp; <a href="paper-list.md#experience-reuse-and-continual-learning">All titles in §5</a> &nbsp; · &nbsp; <a href="#evaluation-benchmarks-and-protocols">Evaluation</a></sub>
-</p>
 
 <a name="evaluation-benchmarks-and-protocols"></a>
 
@@ -2577,6 +2551,8 @@ Expand a topic, then a paper title, to read the notes in English and Chinese.
 
 > **A test that stops at the first failure leaves recovery untested.**<br>
 > Counting consecutive subtasks measures sustained execution. To measure recovery, let the robot act after a disruption and specify which trials count toward the success rate.
+
+A fair comparison matches the model, robot, observations and compute budget. It also reports the action interface and whether the scene keeps moving during inference. Pausing a simulator can hide the cost of acting on an outdated observation.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png" width="100%" alt="Direct and partial coverage in Table 3, respectively, is 23 and 2 for task completion, 4 and 6 for sustained execution and recovery, 7 and 4 for experience utilization, 5 and 13 for execution efficiency, and 4 and 0 for safety and controllability."></a>
@@ -2751,8 +2727,6 @@ RoboRecover starts from a replayed deviation. MemTransfer counts episodes in whi
 </table>
 </details>
 
-[↑ Back to topics](#all-papers)
-
 </details>
 
 <a name="interfaces-serving-and-timing"></a>
@@ -2911,8 +2885,6 @@ RoboRecover starts from a replayed deviation. MemTransfer counts episodes in whi
 <tbody><tr><td valign="top">LIBERO-Belt extends LIBERO with a 25 Hz control loop and a controlled-speed conveyor belt for moving objects or goal containers and multi-instance repeated manipulation. Every policy runs as an asynchronous server and is charged its measured inference latency in simulated time, showing that charged latency alters model rankings.</td><td valign="top">LIBERO-Belt 在 LIBERO 中采用 25 Hz 控制频率并引入受控速度传送带，覆盖移动物体或目标容器及多实例重复操作任务。所有策略均作为异步服务器运行，并在仿真时间中计入实测推理时延，表明计入推理时延会改变模型排序。</td></tr></tbody>
 </table>
 </details>
-
-[↑ Back to topics](#all-papers)
 
 </details>
 
@@ -3145,8 +3117,6 @@ RoboRecover starts from a replayed deviation. MemTransfer counts episodes in whi
 </table>
 </details>
 
-[↑ Back to topics](#all-papers)
-
 </details>
 
 <a name="safety-and-governance"></a>
@@ -3234,13 +3204,7 @@ RoboRecover starts from a replayed deviation. MemTransfer counts episodes in whi
 </table>
 </details>
 
-[↑ Back to topics](#all-papers)
-
 </details>
-
-<p align="right">
-  <sub><a href="#all-papers">↑ Topics</a> &nbsp; · &nbsp; <a href="paper-list.md#evaluation-benchmarks-and-protocols">All titles in §6</a> &nbsp; · &nbsp; <a href="#benchmark-comparison">Benchmark comparison</a></sub>
-</p>
 
 ### Benchmark comparison
 
@@ -3251,10 +3215,6 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 | **TC**　Task completion<br>**ER**　Sustained execution and recovery<br>**EU**　Experience utilization | **EE**　Execution efficiency<br>**SC**　Safety and controllability |
 
 **●** Direct &nbsp; · &nbsp; **◐** Partial &nbsp; · &nbsp; **–** No coverage
-
-<p align="right">
-  <sub><a href="evaluation.md#evaluation-dimensions-and-metrics">Metrics</a> &nbsp; · &nbsp; <a href="evaluation.md#coverage-by-scenario">Full Table 3</a> &nbsp; · &nbsp; <a href="evaluation.md#evaluation-gaps">Evaluation gaps</a></sub>
-</p>
 
 <a name="action-grounding--agent-native-interfaces"></a>
 
@@ -3339,8 +3299,10 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 > **Fewer retries can hide a less reliable grasp check.**<br>
 > A new verifier may reject fewer secure grasps or accept more unstable ones. Measure both errors on the same labeled trials, then swap the verifier into the robot and check whether more objects reach the tray safely.
 
+Long deployments also expose costs between attempts. For two robots with similar success rates, compare manual resets per robot-hour and the share of scheduled operating time lost to interruptions.
+
 - **Safety.** How long does the robot keep moving after a stop request? What must it check before resuming?
-- **Deployment.** Over a full shift, how often does a person have to reset the scene or take control?
+- **Deployment.** After an interruption, can the robot resume and finish within the allowed recovery budget?
 - **Transfer.** If the gripper changes, which signals still confirm a secure hold? Which previously successful tasks need retesting?
 
 <a name="conclusion"></a>
@@ -3349,6 +3311,8 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 
 > **A stronger model changes where the checks belong.**<br>
 > Return to the mug. A placement skill can check the slot before approaching. If a new model bypasses that skill and sends control targets directly, the system still needs a way to check clearance and verify placement after release.
+
+The robot can reuse the rule to check clearance, but the slot it used yesterday may be occupied today. A useful memory tells the robot what to check. A fresh observation tells it where to place the mug.
 
 This is why **the model and its harness must evolve together**. For each new capability, identify the evidence needed to start, the outcome needed to continue and the conditions under which the robot can reuse what it learned.
 
