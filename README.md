@@ -3346,33 +3346,20 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 
 </details>
 
-## Citation
+<a name="citation"></a>
 
-If you use this survey or its reading list, please cite our paper.
-
-[Download BibTeX](https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/main/citation.bib) · [arXiv:2612.33998](https://arxiv.org/abs/2612.33998)
+# 🔍 Citation
 
 ```bibtex
-@misc{xia2026thoughtmeetsworldanatomy,
-  title         = {Where Thought Meets the World: Anatomy of Embodied Agent Harnesses},
-  author        = {Runyang Xia and Ziyi Zhang and Zihan Zhang and
-                   Linan Yue and Huirui Xu and Can Xie and
-                   Yizhi Wang and Yichen Xiao and Weibo Gao and
-                   Qisheng Su and Dongnan Gui and Zubin Zheng and
-                   Chenlong Yin and Shijie Lian and Bin Yu and
-                   Yao Zhang and Haishan Liu and Junli Ren and
-                   Shuo Tao and Yun Lin and Qiuzhi Liu and
-                   Kai Hu and Zhirui Zhang and Shimin Di and
-                   Lei Feng and Dengbao Wang and Jingdong Wang and
-                   Kai Chen and Yichao Du and Shuo Ren and
-                   Jiajun Zhang and Min-Ling Zhang},
-  year          = {2026},
-  eprint        = {2612.33998},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.RO},
-  url           = {https://arxiv.org/abs/2612.33998}
+@article{xia2026thoughtmeetsworldanatomy,
+  title={Where Thought Meets the World: Anatomy of Embodied Agent Harnesses},
+  author={Xia, Runyang and Zhang, Ziyi and Zhang, Zihan and Yue, Linan and Xu, Huirui and Xie, Can and Wang, Yizhi and Xiao, Yichen and Gao, Weibo and Su, Qisheng and Gui, Dongnan and Zheng, Zubin and Yin, Chenlong and Lian, Shijie and Yu, Bin and Zhang, Yao and Liu, Haishan and Ren, Junli and Tao, Shuo and Lin, Yun and Liu, Qiuzhi and Hu, Kai and Zhang, Zhirui and Di, Shimin and Feng, Lei and Wang, Dengbao and Wang, Jingdong and Chen, Kai and Du, Yichao and Ren, Shuo and Zhang, Jiajun and Zhang, Min-Ling},
+  journal={arXiv preprint arXiv:2612.33998},
+  year={2026}
 }
 ```
+
+[Download BibTeX](https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/main/citation.bib) · [arXiv:2612.33998](https://arxiv.org/abs/2612.33998)
 
 ---
 
