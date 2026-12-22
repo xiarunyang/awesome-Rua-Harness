@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="Embodied-Agent-Harnesses.pdf"><img src="figure/paper-link.svg" width="146" alt="Paper PDF"></a> &nbsp;
+  <a href="https://arxiv.org/pdf/2612.33998"><img src="figure/arxiv-link.svg" width="116" alt="arXiv"></a> &nbsp;
   <a href="survey-guide.md"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/guide-link.svg" width="164" alt="Chapter Guide"></a> &nbsp;
   <a href="README.zh-CN.md"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/chinese-link.svg" width="164" alt="Chinese Guide"></a>
 </p>
