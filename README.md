@@ -11,7 +11,8 @@
 
 <p align="center">
   <strong><a href="paper-list.md">🌐 All&nbsp;Papers</a> |
-  <a href="evaluation.md">🌐 Benchmarks</a></strong>
+  <a href="evaluation.md">🌐 Benchmarks</a> |
+  <a href="#citation">📝 Cite</a></strong>
 </p>
 
 <p align="center">
@@ -3344,6 +3345,34 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 | [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | ● | ● | – | ◐ | ● |
 
 </details>
+
+## Citation
+
+If you use this survey or its reading list, please cite our paper.
+
+[Download BibTeX](https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/main/citation.bib) · [arXiv:2612.33998](https://arxiv.org/abs/2612.33998)
+
+```bibtex
+@misc{xia2026thoughtmeetsworldanatomy,
+  title         = {Where Thought Meets the World: Anatomy of Embodied Agent Harnesses},
+  author        = {Runyang Xia and Ziyi Zhang and Zihan Zhang and
+                   Linan Yue and Huirui Xu and Can Xie and
+                   Yizhi Wang and Yichen Xiao and Weibo Gao and
+                   Qisheng Su and Dongnan Gui and Zubin Zheng and
+                   Chenlong Yin and Shijie Lian and Bin Yu and
+                   Yao Zhang and Haishan Liu and Junli Ren and
+                   Shuo Tao and Yun Lin and Qiuzhi Liu and
+                   Kai Hu and Zhirui Zhang and Shimin Di and
+                   Lei Feng and Dengbao Wang and Jingdong Wang and
+                   Kai Chen and Yichao Du and Shuo Ren and
+                   Jiajun Zhang and Min-Ling Zhang},
+  year          = {2026},
+  eprint        = {2612.33998},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.33998}
+}
+```
 
 ---
 
