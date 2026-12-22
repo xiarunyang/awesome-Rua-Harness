@@ -26,6 +26,9 @@ Search with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd>. Exp
 
 ## Foundations and analytical framework
 
+> **A closed gripper is evidence of motion. A secure grasp needs a separate check.**<br>
+> When a skill reports success, what evidence lets the robot safely start the next step?
+
 ### Cognitive foundations and agent architectures
 
 <details>
@@ -391,6 +394,9 @@ Search with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd>. Exp
 </p>
 
 ## Interaction interfaces and action grounding
+
+> **The action interface assigns responsibility for turning a goal into motion.**<br>
+> Which physical details must the model supply, and which does the skill or controller resolve?
 
 ### Action interfaces and execution contracts
 
@@ -1077,6 +1083,9 @@ Search with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd>. Exp
 </p>
 
 ## Runtime orchestration and task continuity
+
+> **Recovery starts by identifying which parts of the plan still hold.**<br>
+> If an observation becomes stale, which decisions need revisiting and which completed steps still count?
 
 ### State and context organization
 
@@ -1814,6 +1823,9 @@ Search with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd>. Exp
 
 ## Experience reuse and continual learning
 
+> **The scope of an update should match the evidence behind it.**<br>
+> What changes after a failure, and how do the authors test whether that change transfers to a new task?
+
 ### Experience representation, storage, and retrieval
 
 <details>
@@ -2493,6 +2505,9 @@ Search with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd>. Exp
 </p>
 
 ## Evaluation benchmarks and protocols
+
+> **A test that stops at the first failure leaves recovery untested.**<br>
+> What happens after the first failure? Check whether the protocol ends the trial, allows recovery or calls for a reset.
 
 ### Grounding, generalization, and simulation-to-real evaluation
 

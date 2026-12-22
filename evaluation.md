@@ -12,7 +12,8 @@
   <a href="README.zh-CN.md"><strong>Chinese Guide</strong></a>
 </p>
 
-**Why can two robots finish the same task yet differ in reliability?** One may recover from a slip while the other needs a reset. A success rate from a standard starting state cannot tell these cases apart.
+> **A completion rate can hide the cost of getting there.**<br>
+> Two robots may both place the mug. One recovers from a slip on its own, while the other needs a human reset. Report the intervention, elapsed time and safety outcome alongside success.
 
 <p align="center">
   <a href="#evaluation-dimensions-and-metrics"><strong>6.1　Metrics</strong></a>
@@ -26,7 +27,7 @@
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png" width="100%" alt="Direct and partial coverage in Table 3, respectively, is 23 and 2 for task completion, 4 and 6 for sustained execution and recovery, 7 and 4 for experience utilization, 5 and 13 for execution efficiency, and 4 and 0 for safety and controllability."></a>
 </p>
 
-<p><a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png"><strong>Fig. 7 ↗</strong></a> &nbsp; <strong>What the benchmarks measure.</strong> The ring groups metrics by evaluation dimension. Solid bars count Table 3 entries that report a primary metric. Outlined bars count those that report only diagnostic measures or proxies. Of the four entries that directly measure sustained execution or recovery, vla-eval counts consecutive subtasks before the first failure. The other three measure success after a disruption.</p>
+**Fig. 7 · What the benchmarks measure.** The ring groups metrics by evaluation dimension. Solid bars count entries in Table 3 with a primary metric. Outlined bars count those with only diagnostics or proxies. Four entries directly measure sustained execution or recovery. The vla-eval protocol counts consecutive subtasks before failure. The other three measure success after a disruption.
 
 ## Comparing harnesses
 

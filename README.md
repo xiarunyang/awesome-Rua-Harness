@@ -23,13 +23,16 @@
 
 <a name="overview"></a>
 
-**The robot is holding a mug, but the slot in the rack is blocked.** An **embodied agent harness** helps the robot find a free slot, verify the placement and learn to check clearance earlier next time.
+## §1 &nbsp; Introduction
+
+> **The same model can succeed or fail depending on what its harness lets it observe and do.**<br>
+> A robot holding a mug finds its slot blocked. An embodied agent harness lets the robot inspect the rack again, select a free slot and verify that the mug is stable. Next time, it can check clearance before approaching.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig01-overview.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig01-overview.png" width="100%" alt="Observations and execution feedback return from the robot to the harness. The mug example links action grounding, continuous interaction and experience transformation to the next task."></a>
 </p>
 
-<p><a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig01-overview.png"><strong>Fig. 1 ↗</strong></a> &nbsp; <strong>How the harness connects a model to a robot.</strong> The harness builds context for the model, dispatches capabilities and updates task state from physical feedback. In the lower panels, the robot plans a feasible approach, verifies placement in an alternative slot and saves a rule to check clearance before future attempts.</p>
+**Fig. 1 · The decision and execution loop.** The harness builds context from observations, dispatches capabilities and updates task state from execution feedback. The lower panels show how action grounding, continuous interaction and experience transformation connect one placement to the next.
 
 <a name="table-of-contents"></a>
 <a name="selected-papers"></a>
@@ -45,24 +48,23 @@
 </p>
 
 <p align="center">
-  <a href="paper-list.md"><strong>Browse all titles →</strong></a>
-  &nbsp; · &nbsp;
-  <a href="#benchmark-comparison"><strong>Compare benchmarks →</strong></a>
+  <sub><a href="#overview">§1 Introduction</a> &nbsp; · &nbsp; <a href="#open-challenges">§7 Open challenges</a> &nbsp; · &nbsp; <a href="#conclusion">§8 Conclusion</a></sub>
 </p>
 
-Choose a chapter above. Expand a topic, then a title, for notes in English and Chinese.
+Expand a topic, then a paper title, to read the notes in English and Chinese.
 
 <a name="foundations-and-analytical-framework"></a>
 
 ## §2 &nbsp; Foundations and analytical framework
 
-*How do reasoning, skills and control work together?*
+> **A closed gripper is evidence of motion. A secure grasp needs a separate check.**<br>
+> If the block slips, the controller can still report that the command finished. The harness keeps the grasp unconfirmed until a new observation shows whether the robot can safely move toward the tray.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig02-framework.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig02-framework.png" width="100%" alt="The harness passes context, skill calls and control targets between tiers. Camera observations and robot feedback reveal whether the grasp held and inform the next decision."></a>
 </p>
 
-<p><a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/f366f98be0ae6b179d7312d4de649e56b9aebab4/figure/fig02-framework.png"><strong>Fig. 2 ↗</strong></a> &nbsp; <strong>How three system tiers coordinate a block transfer.</strong> System 2 plans how to place the block in the tray. System 1 executes the approach, grasp and transport skills, while System 0 tracks joint targets. If the block slips, the harness marks the grasp as unconfirmed. A later attempt can use a revised grasp strategy.</p>
+**Fig. 2 · Three tiers coordinate a block transfer.** System 2 plans the transfer. System 1 executes the approach, grasp and transport skills. System 0 tracks joint targets. Feedback about the block and gripper changes the context for the next decision.
 
 <a name="cognitive-foundations-and-agent-architectures"></a>
 
@@ -426,25 +428,22 @@ Choose a chapter above. Expand a topic, then a title, for notes in English and C
 
 </details>
 
-<p align="center">
-  <a href="#all-papers"><strong>↑ Topics</strong></a>
-  &nbsp; · &nbsp;
-  <a href="paper-list.md#foundations-and-analytical-framework"><strong>All titles in §2</strong></a>
-  &nbsp; · &nbsp;
-  <a href="#interaction-interfaces-and-action-grounding"><strong>Action grounding →</strong></a>
+<p align="right">
+  <sub><a href="#all-papers">↑ Topics</a> &nbsp; · &nbsp; <a href="paper-list.md#foundations-and-analytical-framework">All titles in §2</a> &nbsp; · &nbsp; <a href="#interaction-interfaces-and-action-grounding">Action grounding</a></sub>
 </p>
 
 <a name="interaction-interfaces-and-action-grounding"></a>
 
 ## §3 &nbsp; Interaction interfaces and action grounding
 
-*Which actions can the robot execute in this scene?*
+> **The action interface assigns responsibility for turning a goal into motion.**<br>
+> With a grasp command, the skill can plan the approach. With a target pose, the model and controller must agree on the coordinate frame. A correct detection can still produce an unsafe reach if those frames differ.
 
 <p align="center">
   <a href="figure/fig03-grounding.png?raw=true"><img src="figure/fig03-grounding.png" width="100%" alt="Two panels show the six action levels and how observations constrain a skill call, a motion path or a control target before the robot acts."></a>
 </p>
 
-<p><a href="figure/fig03-grounding.png?raw=true"><strong>Fig. 3 ↗</strong></a> &nbsp; <strong>From a task goal to actuation.</strong> The left panel orders six action interfaces from a task goal (L6) to actuation (L1). On the right, the observation contract specifies how to report object poses, robot state and coordinate frames. Under the execution contract, the harness checks skill preconditions at L4, reachability and clearance at L3, and units, frames and bounds at L2.</p>
+**Fig. 3 · From a goal to actuation.** The six levels run from task goals (L6) to actuation (L1). The observation contract specifies how to report object poses and robot state. The execution contract defines what to check at each level, including skill preconditions (L4), path clearance (L3) and target units, frames and bounds (L2).
 
 <a name="action-interfaces-and-execution-contracts"></a>
 
@@ -1128,25 +1127,22 @@ Choose a chapter above. Expand a topic, then a title, for notes in English and C
 
 </details>
 
-<p align="center">
-  <a href="#all-papers"><strong>↑ Topics</strong></a>
-  &nbsp; · &nbsp;
-  <a href="paper-list.md#interaction-interfaces-and-action-grounding"><strong>All titles in §3</strong></a>
-  &nbsp; · &nbsp;
-  <a href="#runtime-orchestration-and-task-continuity"><strong>Orchestration →</strong></a>
+<p align="right">
+  <sub><a href="#all-papers">↑ Topics</a> &nbsp; · &nbsp; <a href="paper-list.md#interaction-interfaces-and-action-grounding">All titles in §3</a> &nbsp; · &nbsp; <a href="#runtime-orchestration-and-task-continuity">Orchestration</a></sub>
 </p>
 
 <a name="runtime-orchestration-and-task-continuity"></a>
 
 ## §4 &nbsp; Runtime orchestration and task continuity
 
-*What if the world changes while the model is thinking?*
+> **Recovery starts by identifying which parts of the plan still hold.**<br>
+> A cup shifts while the model is planning a reach. The robot can still use the tray it already cleared. It needs a fresh estimate of the cup’s pose and a new reach, while the rest of the plan may still work.
 
 <p align="center">
   <a href="figure/fig04-orchestration.png?raw=true"><img src="figure/fig04-orchestration.png" width="100%" alt="Skill progress and contact events feed a shared record of active calls, observations, execution history and verified progress. The harness checks physical preconditions before a handoff."></a>
 </p>
 
-<p><a href="figure/fig04-orchestration.png?raw=true"><strong>Fig. 4 ↗</strong></a> &nbsp; <strong>Coordinating decisions, skills and control over time.</strong> System 2 responds to events, System 1 runs skills asynchronously and System 0 continuously tracks control targets. A contact event from System 0 can change how the harness interprets a skill’s progress report. The harness checks both signals before it confirms progress, starts the next skill or replans.</p>
+**Fig. 4 · One task, three timescales.** System 2 responds to events, System 1 runs skills asynchronously and System 0 tracks control targets continuously. The harness combines contact events with skill reports to decide whether the next skill can start safely.
 
 <a name="state-and-context-organization"></a>
 
@@ -1879,25 +1875,22 @@ Choose a chapter above. Expand a topic, then a title, for notes in English and C
 
 </details>
 
-<p align="center">
-  <a href="#all-papers"><strong>↑ Topics</strong></a>
-  &nbsp; · &nbsp;
-  <a href="paper-list.md#runtime-orchestration-and-task-continuity"><strong>All titles in §4</strong></a>
-  &nbsp; · &nbsp;
-  <a href="#experience-reuse-and-continual-learning"><strong>Experience →</strong></a>
+<p align="right">
+  <sub><a href="#all-papers">↑ Topics</a> &nbsp; · &nbsp; <a href="paper-list.md#runtime-orchestration-and-task-continuity">All titles in §4</a> &nbsp; · &nbsp; <a href="#experience-reuse-and-continual-learning">Experience</a></sub>
 </p>
 
 <a name="experience-reuse-and-continual-learning"></a>
 
 ## §5 &nbsp; Experience reuse and continual learning
 
-*How can a failed attempt improve the next one?*
+> **The scope of an update should match the evidence behind it.**<br>
+> One corrected grasp can help when a similar object reappears. Changing a shared skill affects many tasks, so test the fix on the original failure and on grasps that used to succeed.
 
 <p align="center">
   <a href="figure/fig06-experience.png?raw=true"><img src="figure/fig06-experience.png" width="100%" alt="The learning loop records execution evidence and carries it into later episodes through external memory, a validated harness revision or a redeployed model checkpoint."></a>
 </p>
 
-<p><a href="figure/fig06-experience.png?raw=true"><strong>Fig. 6 ↗</strong></a> &nbsp; <strong>Three ways to learn from a failed grasp.</strong> The robot records the trajectory, the failure, any intervention and the verified outcome. It can retrieve a correction for a similar object, revise the rule that triggers a retry, or train its policy on the corrected trajectory. The last two paths require validation before deployment.</p>
+**Fig. 6 · Three paths from a failed grasp to a better attempt.** The robot records the trajectory, intervention and verified outcome. It can retrieve the correction from memory, change a retry rule or train a policy on the corrected trajectory. Revised rules and policies need validation before deployment.
 
 <a name="experience-representation-storage-and-retrieval"></a>
 
@@ -2574,29 +2567,24 @@ Choose a chapter above. Expand a topic, then a title, for notes in English and C
 
 </details>
 
-<p align="center">
-  <a href="#all-papers"><strong>↑ Topics</strong></a>
-  &nbsp; · &nbsp;
-  <a href="paper-list.md#experience-reuse-and-continual-learning"><strong>All titles in §5</strong></a>
-  &nbsp; · &nbsp;
-  <a href="#evaluation-benchmarks-and-protocols"><strong>Evaluation →</strong></a>
+<p align="right">
+  <sub><a href="#all-papers">↑ Topics</a> &nbsp; · &nbsp; <a href="paper-list.md#experience-reuse-and-continual-learning">All titles in §5</a> &nbsp; · &nbsp; <a href="#evaluation-benchmarks-and-protocols">Evaluation</a></sub>
 </p>
 
 <a name="evaluation-benchmarks-and-protocols"></a>
 
 ## §6 &nbsp; Evaluation and comparison
 
-*Which tests measure recovery after a disruption?*
+> **A test that stops at the first failure leaves recovery untested.**<br>
+> Counting consecutive subtasks measures sustained execution. To measure recovery, let the robot act after a disruption and specify which trials count toward the success rate.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png" width="100%" alt="Direct and partial coverage in Table 3, respectively, is 23 and 2 for task completion, 4 and 6 for sustained execution and recovery, 7 and 4 for experience utilization, 5 and 13 for execution efficiency, and 4 and 0 for safety and controllability."></a>
 </p>
 
-<p><a href="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/fig07-evaluation.png"><strong>Fig. 7 ↗</strong></a> &nbsp; <strong>What the benchmarks measure.</strong> The ring groups metrics by evaluation dimension. Solid bars count Table 3 entries that report a primary metric. Outlined bars count those that report only diagnostic measures or proxies. Of the four entries that directly measure sustained execution or recovery, vla-eval counts consecutive subtasks before the first failure. The other three measure success after a disruption.</p>
+**Fig. 7 · What the benchmarks measure.** The ring groups metrics by evaluation dimension. Solid bars count entries in Table 3 with a primary metric. Outlined bars count those with only diagnostics or proxies. Four entries directly measure sustained execution or recovery. The vla-eval protocol counts consecutive subtasks before failure. The other three measure success after a disruption.
 
-**Recovery depends on the starting state.** RoboRecover starts from a replayed deviation. MemTransfer counts episodes where the agent tried to enter a newly blocked cell. EmbodiedGovBench injects faults. Each measures success after disruption, but the three rates describe different sets of trials.
-
-[Evaluation metrics](evaluation.md#evaluation-dimensions-and-metrics) &nbsp; · &nbsp; [Benchmark comparison](#benchmark-comparison) &nbsp; · &nbsp; [Open questions](evaluation.md#evaluation-gaps)
+RoboRecover starts from a replayed deviation. MemTransfer counts episodes in which the agent tried to enter a newly blocked cell. EmbodiedGovBench injects faults. Their recovery rates describe different sets of trials.
 
 <a name="grounding-generalization-and-simulation-to-real-evaluation"></a>
 
@@ -3250,15 +3238,11 @@ Choose a chapter above. Expand a topic, then a title, for notes in English and C
 
 </details>
 
-<p align="center">
-  <a href="#all-papers"><strong>↑ Topics</strong></a>
-  &nbsp; · &nbsp;
-  <a href="paper-list.md#evaluation-benchmarks-and-protocols"><strong>All titles in §6</strong></a>
-  &nbsp; · &nbsp;
-  <a href="#benchmark-comparison"><strong>Benchmark comparison →</strong></a>
+<p align="right">
+  <sub><a href="#all-papers">↑ Topics</a> &nbsp; · &nbsp; <a href="paper-list.md#evaluation-benchmarks-and-protocols">All titles in §6</a> &nbsp; · &nbsp; <a href="#benchmark-comparison">Benchmark comparison</a></sub>
 </p>
 
-## Benchmark comparison
+### Benchmark comparison
 
 Table 3 records the strongest evidence for each dimension across the main paper, appendices and substudies. A primary metric earns direct coverage. A diagnostic or proxy alone earns partial coverage. Results from a subset apply only to the tested conditions.
 
@@ -3268,7 +3252,9 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 
 **●** Direct &nbsp; · &nbsp; **◐** Partial &nbsp; · &nbsp; **–** No coverage
 
-[Full Table 3 with platforms, clocks, interfaces and control tiers →](evaluation.md#coverage-by-scenario)
+<p align="right">
+  <sub><a href="evaluation.md#evaluation-dimensions-and-metrics">Metrics</a> &nbsp; · &nbsp; <a href="evaluation.md#coverage-by-scenario">Full Table 3</a> &nbsp; · &nbsp; <a href="evaluation.md#evaluation-gaps">Evaluation gaps</a></sub>
+</p>
 
 <a name="action-grounding--agent-native-interfaces"></a>
 
@@ -3345,6 +3331,26 @@ Table 3 records the strongest evidence for each dimension across the main paper,
 | [EmbodiedGovBench](https://doi.org/10.48550/arXiv.2604.11174) | ● | ● | – | ◐ | ● |
 
 </details>
+
+<a name="open-challenges"></a>
+
+## §7 &nbsp; Open issues and challenges
+
+> **Fewer retries can hide a less reliable grasp check.**<br>
+> A new verifier may reject fewer secure grasps or accept more unstable ones. Measure both errors on the same labeled trials, then swap the verifier into the robot and check whether more objects reach the tray safely.
+
+- **Safety.** How long does the robot keep moving after a stop request? What must it check before resuming?
+- **Deployment.** Over a full shift, how often does a person have to reset the scene or take control?
+- **Transfer.** If the gripper changes, which signals still confirm a secure hold? Which previously successful tasks need retesting?
+
+<a name="conclusion"></a>
+
+## §8 &nbsp; Conclusion
+
+> **A stronger model changes where the checks belong.**<br>
+> Return to the mug. A placement skill can check the slot before approaching. If a new model bypasses that skill and sends control targets directly, the system still needs a way to check clearance and verify placement after release.
+
+This is why **the model and its harness must evolve together**. For each new capability, identify the evidence needed to start, the outcome needed to continue and the conditions under which the robot can reuse what it learned.
 
 <a name="citation"></a>
 
