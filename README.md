@@ -693,7 +693,7 @@ A successful trajectory records what happened under particular conditions. Reusi
 > **The action interface assigns responsibility for turning a goal into motion.**<br>
 > With a grasp command, the skill can plan the approach. With a target pose, the model and controller must agree on the coordinate frame. A correct detection can still produce an unsafe reach if those frames differ.
 
-The observation must be precise enough for the action. An open-loop grasp may depend on calibrated depth, while a policy that keeps checking the camera can correct small errors as it moves. Capture time and confidence help the harness decide when to look again.
+The choice of action interface also shapes what the robot needs to observe. For example, an open-loop grasp may require an accurate estimate of the object’s pose before execution, whereas a closed-loop policy can refine its motion through continuous visual feedback. This relationship highlights the importance of designing action and observation interfaces together, taking into account the precision, timing and reliability of the information required for execution.
 
 <p align="center">
   <a href="figure/fig03-grounding.png?raw=true"><img src="figure/fig03-grounding.png" width="100%" alt="Two panels show the six action levels and how observations constrain a skill call, a motion path or a control target before the robot acts."></a>
