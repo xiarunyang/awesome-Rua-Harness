@@ -1,8 +1,7 @@
 <a name="top"></a>
 
 <h1 align="center">
-  <em>Where Thought Meets the World:</em><br>
-  Anatomy of Embodied Agent Harnesses
+  <img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/cover.svg" width="100%" alt="Where Thought Meets the World: Anatomy of Embodied Agent Harnesses">
 </h1>
 
 <p align="center">
@@ -64,15 +63,14 @@
 
 ---
 
-<h3 align="center">
-  <a href="survey-guide.md">📚 Chapter&nbsp;Guide</a> |
-  <a href="README.zh-CN.md">🌐 Chinese&nbsp;Guide</a>
-</h3>
-
 <p align="center">
-  <strong><a href="paper-list.md">🌐 All&nbsp;Papers</a> |
-  <a href="evaluation.md">🌐 Benchmarks</a> |
-  <a href="#citation">📝 Cite</a></strong>
+  <strong>
+    <a href="survey-guide.md">Chapter&nbsp;Guide</a> &nbsp; · &nbsp;
+    <a href="README.zh-CN.md">Chinese&nbsp;Guide</a> &nbsp; · &nbsp;
+    <a href="paper-list.md">All&nbsp;Papers</a> &nbsp; · &nbsp;
+    <a href="evaluation.md">Benchmarks</a> &nbsp; · &nbsp;
+    <a href="#citation">Cite</a>
+  </strong>
 </p>
 
 <a name="sec-1"></a>
