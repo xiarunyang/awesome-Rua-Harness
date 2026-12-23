@@ -1,8 +1,68 @@
 <a name="top"></a>
 
+<h1 align="center">
+  <em>Where Thought Meets the World:</em><br>
+  Anatomy of Embodied Agent Harnesses
+</h1>
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/dcf6dffea6877275a9b7588e6dcd7dba6c97585c/figure/cover.svg" width="100%" alt="Where Thought Meets the World: Anatomy of Embodied Agent Harnesses">
+  <a href="Embodied-Agent-Harnesses.pdf"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/fee02d383897ca50ec1f2ad0ece8698c4def928a/figure/paper-link.svg" alt="Paper PDF"></a> &nbsp;
+  <a href="https://arxiv.org/pdf/2612.33998"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/fee02d383897ca50ec1f2ad0ece8698c4def928a/figure/arxiv-link.svg" alt="arXiv 2612.33998"></a> &nbsp;
+  <a href="https://huggingface.co/papers/2612.33998"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/fee02d383897ca50ec1f2ad0ece8698c4def928a/figure/huggingface-link.svg" alt="Hugging Face Paper"></a>
 </p>
+
+<p align="center">
+  Runyang&nbsp;Xia<sup>1,5,12,*</sup>,
+  Ziyi&nbsp;Zhang<sup>2,3,12,*</sup>,
+  Zihan&nbsp;Zhang<sup>6</sup>,
+  Linan&nbsp;Yue<sup>1,5,†</sup>,
+  Huirui&nbsp;Xu<sup>2</sup>,
+  Can&nbsp;Xie<sup>2,4</sup>,
+  Yizhi&nbsp;Wang<sup>1,5</sup>,
+  Yichen&nbsp;Xiao<sup>1,5</sup>,
+  Weibo&nbsp;Gao<sup>8</sup>,
+  Qisheng&nbsp;Su<sup>7,12</sup>,
+  Dongnan&nbsp;Gui<sup>7,12</sup>,
+  Zubin&nbsp;Zheng<sup>12</sup>,
+  Chenlong&nbsp;Yin<sup>12</sup>,
+  Shijie&nbsp;Lian<sup>9,12</sup>,
+  Bin&nbsp;Yu<sup>9,12</sup>,
+  Yao&nbsp;Zhang<sup>9,12</sup>,
+  Haishan&nbsp;Liu<sup>9,12</sup>,
+  Junli&nbsp;Ren<sup>11</sup>,
+  Shuo&nbsp;Tao<sup>12</sup>,
+  Yun&nbsp;Lin<sup>12</sup>,
+  Qiuzhi&nbsp;Liu<sup>12</sup>,
+  Kai&nbsp;Hu<sup>12</sup>,
+  Zhirui&nbsp;Zhang<sup>12</sup>,
+  Shimin&nbsp;Di<sup>1,5</sup>,
+  Lei&nbsp;Feng<sup>1,5</sup>,
+  Dengbao&nbsp;Wang<sup>1,5</sup>,
+  Jingdong&nbsp;Wang<sup>9,10</sup>,
+  Kai&nbsp;Chen<sup>9,10,12</sup>,<br>
+  Yichao&nbsp;Du<sup>12,†</sup>,
+  Shuo&nbsp;Ren<sup>2,†</sup>,
+  Jiajun&nbsp;Zhang<sup>2,4,†</sup>,
+  Min-Ling&nbsp;Zhang<sup>1,5,†</sup>
+</p>
+
+<p align="center">
+  <sup>1</sup>School of Computer Science and Engineering, Southeast University<br>
+  <sup>2</sup>Institute of Automation, Chinese Academy of Sciences<br>
+  <sup>3</sup>School of Advanced Interdisciplinary Sciences, University of Chinese Academy of Sciences<br>
+  <sup>4</sup>School of Artificial Intelligence, University of Chinese Academy of Sciences<br>
+  <sup>5</sup>Key Laboratory of Computer Network and Information Integration (Southeast University), Ministry of Education<br>
+  <sup>6</sup>School of Information and Software Engineering, University of Electronic Science and Technology of China<br>
+  <sup>7</sup>University of Science and Technology of China &nbsp; · &nbsp; <sup>8</sup>The Hong Kong Polytechnic University<br>
+  <sup>9</sup>Zhongguancun Academy &nbsp; · &nbsp; <sup>10</sup>Zhongguancun Institute of Artificial Intelligence<br>
+  <sup>11</sup>HKU &nbsp; · &nbsp; <sup>12</sup>DeepCybo
+</p>
+
+<p align="center">
+  <sup>*</sup> Equal contribution &nbsp; · &nbsp; <sup>†</sup> Corresponding authors
+</p>
+
+---
 
 <h3 align="center">
   <a href="survey-guide.md">📚 Chapter&nbsp;Guide</a> |
@@ -13,12 +73,6 @@
   <strong><a href="paper-list.md">🌐 All&nbsp;Papers</a> |
   <a href="evaluation.md">🌐 Benchmarks</a> |
   <a href="#citation">📝 Cite</a></strong>
-</p>
-
-<p align="center">
-  <a href="Embodied-Agent-Harnesses.pdf"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/fee02d383897ca50ec1f2ad0ece8698c4def928a/figure/paper-link.svg" alt="Paper PDF"></a> &nbsp;
-  <a href="https://arxiv.org/pdf/2612.33998"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/fee02d383897ca50ec1f2ad0ece8698c4def928a/figure/arxiv-link.svg" alt="arXiv 2612.33998"></a> &nbsp;
-  <a href="https://huggingface.co/papers/2612.33998"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/fee02d383897ca50ec1f2ad0ece8698c4def928a/figure/huggingface-link.svg" alt="Hugging Face Paper"></a>
 </p>
 
 <a name="sec-1"></a>
