@@ -540,7 +540,7 @@ We study the harness as a system in its own right, bringing together runtime mec
   <a href="#evaluation-benchmarks-and-protocols"><img src="https://raw.githubusercontent.com/xiarunyang/awesome-Rua-Harness/cf2482eca1a880896c5ea2d2ae73f821598f1b2c/figure/topic-evaluation.svg" width="144" alt="Evaluation"></a>
 </p>
 
-Expand a numbered section, then a paper title to read the English and Chinese notes. Numbers in brackets match the survey bibliography. A paper appears once in each section that cites it.
+Expand a numbered section, then a paper title to read the English and Chinese notes. Bracketed numbers match the survey bibliography. Cited papers appear in each section that references them. Unnumbered entries under **Additional reading** are papers the repository tracks separately.
 
 <a name="sec-2"></a>
 <a name="foundations-and-analytical-framework"></a>

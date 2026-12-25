@@ -311,6 +311,8 @@ MemTransfer compares a working-memory baseline with five encodings of past exper
 - **Can a robot still recover?** [RoboIntervene](https://arxiv.org/abs/2612.05133) pairs intervention points with successful corrections. [The exact recoverability audit](https://arxiv.org/abs/2612.18240) checks which saved states still admit a solution within the remaining action budget.
 - **What survives a reset?** [Robot Daily Exam](https://arxiv.org/abs/2612.15352) retains notes and scripts across workdays.
 - **Does a refusal prevent action?** [RoboHarm](https://doi.org/10.48550/arXiv.2610.14043) checks whether a verbal refusal carries over to robot behavior. [RT-Safe](https://doi.org/10.48550/arXiv.2610.09294) tests hazard avoidance while the simulated world keeps moving.
+- **What happens while the policy is thinking?** [LIBERO-Belt](https://arxiv.org/abs/2612.25945) counts each policy’s measured inference latency as elapsed simulation time. An object or its target container can move during that delay.
+- **Did the robot recover or just try again?** [LEAF](https://arxiv.org/abs/2611.36670) distinguishes clean success, repair within an attempt and recovery on a later attempt. It compares retries with and without access to earlier interactions.
 - **How does difficulty affect the score?** [RoboCha-40](https://arxiv.org/abs/2612.33569) pauses Isaac Sim while the policy chooses commands from RGB views, robot state and feedback. On three tasks, the authors vary rotation speed, shuffle count or puzzle length and compare rubric scores.
 - **Does the ranking depend on the time budget?** [RUA-Arena](https://arxiv.org/abs/2612.37516) tests frozen artifacts in Isaac Sim through an end-effector interface. With GPT-6.3 Astra, the highest held-out success and the best anytime score came from different harnesses. The authors describe this ranking difference as tentative.
 
@@ -320,7 +322,7 @@ MemTransfer compares a working-memory baseline with five encodings of past exper
 ## 6.3 Summary and evaluation gaps
 
 1. **Real-time execution.** Embodied First Exam runs 54 tasks without pausing simulation. Most simulated evaluations in Table 3 pause during inference. Few hardware studies vary reasoning delay while keeping the robot and interface fixed, so the effect of stale observations on fast control remains unclear.
-2. **Context and recovery.** EMem-Bench tracks the cost of longer visual histories. How that cost affects stale-state invalidation and recovery in physical deployments remains unclear. No recovery protocol jointly measures detection, diagnosis, strategy selection, execution, latency and human intervention cost.
+2. **Context and recovery.** EMem-Bench tracks the cost of longer visual histories. How that cost affects stale-state invalidation and recovery in physical deployments remains unclear. No recovery protocol in Table 3 jointly measures detection, diagnosis, strategy selection, execution, latency and human intervention cost.
 3. **Missing measures.** Independently verified false completion claims and the cost of reusing erroneous experience on real robots remain underreported. No audited protocol combines physical violations, emergency-stop latency, false refusals and permission governance.
 4. **Attribution across tiers.** Detailed contact dynamics make it harder to isolate the planner’s effect. Abstract tasks simplify that experiment but omit physical interactions. Matching interfaces and clocks across sites helps separate changes in the model, harness and controller.
 
@@ -329,6 +331,8 @@ MemTransfer compares a working-memory baseline with five encodings of past exper
 CaP-X measures total trial time in a 20-trial cube-stacking substudy. LIBERO-Agent and PARTNR report mean episode times. Embodied First Exam and MeMoREval estimate inference costs from token usage and model prices.
 
 RoboLab reports times for two tasks without specifying whether inference is included. MemTransfer counts tokens, BEHAVIOR-1K reports simulated time and DINO-WM reports planning time. Batch timings in IS-Bench and EmbodiedGovBench may include resets and parallel work. These are partial measures.
+
+**Do fewer tokens mean more completed tasks?** In separate ten-hour LIBERO sessions, [InfiniRUA](https://arxiv.org/abs/2612.32891) used 13.4% fewer logical tokens per success than Flat APEC but completed 7.40 tasks per hour compared with 8.30. The two runs covered different numbers of attempts.
 
 **What does latency cost?** [LAGEN](https://arxiv.org/abs/2612.08038) replays variable delays in simulation. [A paired hardware study](https://arxiv.org/abs/2612.12567) reports an asynchronous-to-blocking compute energy ratio of 0.923 across all attempts, including timeouts. The 95% bootstrap interval (0.815–1.039) includes 1.
 

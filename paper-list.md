@@ -14,7 +14,7 @@
 
 Search with <kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd>. Expand a title for notes in English and Chinese. Select the link beside it to open the paper.
 
-Numbers in brackets match the survey bibliography. A paper appears once in each section that cites it.
+Bracketed numbers match the survey bibliography. Cited papers appear in each section that references them. Unnumbered entries under **Additional reading** are papers the repository tracks separately.
 
 ## Table of Contents
 
