@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="164" viewBox="0 0 320 164" role="img" aria-label="Action grounding">
+<title>Action grounding</title>
+<style>
+.compact{display:none}
+@media (max-width:210px){.compact{display:inline}.full{display:none}}
+</style>
+<g class="full">
+<rect x="1" y="1" width="318" height="162" rx="17" fill="#e7f2ff" stroke="#c0dbfa" stroke-width="2"/>
+<g opacity=".18"><g transform="translate(204 1) scale(0.86)" fill="none" stroke="#2569c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m0 66 45-26 45 26-45 26zM0 73l45 26 45-26M-7 59l52-30 52 30M45 29V0" stroke-dasharray="4 4"/><path d="m26 48 19-11 19 11-19 11zM26 48v21l19 11 19-11V48M45 59v21"/></g></g>
+<rect x="19" y="19" width="44" height="44" rx="12" fill="#184598"/>
+<g transform="translate(29 29) scale(1)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2H3v5m13-5h5v5M3 17v5h5m13-5v5h-5M6 8.6 12 5l6 3.6v6.8L12 19l-6-3.6zM6 8.6l6 3.5 6-3.5M12 12v7"/></g>
+<g transform="translate(278 23) scale(1)" fill="none" stroke="#184598" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 16 2M3 2h13v13"/></g>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="76" y="46" font-size="14.5" font-weight="700" letter-spacing="1.7" fill="#2569c0">CHAPTER 03</text>
+<text x="18" y="104" font-weight="700" font-size="23" letter-spacing="-.55" fill="#184598">Action grounding</text>
+<text x="19" y="135" font-size="18" fill="#184598">From intent to motion</text>
+</g>
+</g>
+<g class="compact" font-family="Arial, Helvetica, sans-serif" fill="#184598" text-anchor="middle">
+<rect x="2" y="2" width="316" height="160" rx="20" fill="#e7f2ff" stroke="#c0dbfa" stroke-width="3"/>
+<g transform="translate(86 16) scale(1.85)" fill="none" stroke="#184598" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2H3v5m13-5h5v5M3 17v5h5m13-5v5h-5M6 8.6 12 5l6 3.6v6.8L12 19l-6-3.6zM6 8.6l6 3.5 6-3.5M12 12v7"/></g>
+<text x="182" y="52" font-size="40" font-weight="700">03</text>
+<text x="160" y="103" font-size="37" font-weight="700">Action</text>
+<text x="160" y="143" font-size="37" font-weight="700">grounding</text>
+</g>
+</svg>

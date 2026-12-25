@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="38" viewBox="0 0 88 38" role="img" aria-label="Section 3">
+<title>Section 3</title>
+<rect width="88" height="38" rx="9" fill="#174699"/>
+<path d="M44 9v20" stroke="white" opacity=".28"/>
+<text x="22" y="26" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="white" font-weight="700" font-size="20">03</text>
+<g transform="translate(55 8) scale(0.91)" fill="none" stroke="#9ce4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2H3v5m13-5h5v5M3 17v5h5m13-5v5h-5M6 8.6 12 5l6 3.6v6.8L12 19l-6-3.6zM6 8.6l6 3.5 6-3.5M12 12v7"/></g>
+</svg>

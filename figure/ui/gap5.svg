@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="164" viewBox="0 0 320 164" role="img" aria-label="Experience transformation">
+<title>Experience transformation</title>
+<style>
+.compact{display:none}
+@media (max-width:210px){.compact{display:inline}.full{display:none}}
+</style>
+<g class="full">
+<rect x="1" y="1" width="318" height="162" rx="17" fill="#f1ecff" stroke="#d6c8f6" stroke-width="2"/>
+<g opacity=".18"><g transform="translate(204 1) scale(0.86)" fill="none" stroke="#7155b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 40 43-22 43 22-43 22zM2 55l43 22 43-22M2 70l43 22 43-22M2 85l43 22 43-22"/></g></g>
+<rect x="19" y="19" width="44" height="44" rx="12" fill="#4b3289"/>
+<g transform="translate(29 29) scale(1)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7q0-5 9-5t9 5q0 5-9 5T3 7v10q0 5 9 5t9-5V7M3 12q0 5 9 5t9-5"/></g>
+<g transform="translate(278 23) scale(1)" fill="none" stroke="#4b3289" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 16 2M3 2h13v13"/></g>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="76" y="46" font-size="14.5" font-weight="700" letter-spacing="1.7" fill="#7155b4">CHAPTER 05</text>
+<text x="18" y="104" font-weight="700" font-size="21" letter-spacing="-.55" fill="#4b3289">Experience transformation</text>
+<text x="19" y="135" font-size="18" fill="#4b3289">Learning across tasks</text>
+</g>
+</g>
+<g class="compact" font-family="Arial, Helvetica, sans-serif" fill="#4b3289" text-anchor="middle">
+<rect x="2" y="2" width="316" height="160" rx="20" fill="#f1ecff" stroke="#d6c8f6" stroke-width="3"/>
+<g transform="translate(86 16) scale(1.85)" fill="none" stroke="#4b3289" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7q0-5 9-5t9 5q0 5-9 5T3 7v10q0 5 9 5t9-5V7M3 12q0 5 9 5t9-5"/></g>
+<text x="182" y="52" font-size="40" font-weight="700">05</text>
+<text x="160" y="103" font-size="37" font-weight="700">Experience</text>
+<text x="160" y="143" font-size="37" font-weight="700">transformation</text>
+</g>
+</svg>

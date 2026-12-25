@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="36" viewBox="0 0 146 36" role="img" aria-label="Chinese Guide">
+<title>Chinese Guide</title>
+<rect x=".5" y=".5" width="145" height="35" rx="9" fill="#f1f6fb" stroke="#ccdae8"/>
+<g transform="translate(12 9) scale(0.75)" fill="none" stroke="#276098" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2.5 12h19"/></g>
+<text x="85.0" y="23" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" font-size="14" font-weight="600" fill="#183554">Chinese Guide</text>
+</svg>
