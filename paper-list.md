@@ -538,6 +538,16 @@ At each step, the harness combines the goal, current observations and execution 
 </table>
 </details>
 
+**Additional reading.** This paper is outside the survey bibliography.
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>The Harness</strong>: One Agent Harness for Anything that Acts &nbsp;<a href="https://arxiv.org/abs/2612.39739">[Paper]</a> &nbsp;<a href="https://github.com/EvolvingLMMs-Lab/the-harness">[Code]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">The Harness checks model-written guards at each control step. A guard can hold motion or raise an event while the language model is between calls.</td><td valign="top">The Harness 在每个控制步检查模型写下的条件，两次模型调用之间也能暂停动作或上报事件。</td></tr></tbody>
+</table>
+</details>
+
 <a name="sec-2-2"></a>
 <a name="robotics-and-generalist-models"></a>
 
@@ -1029,6 +1039,16 @@ Table 1 traces six levels from goals (L6) through plans or programs (L5), skills
 </table>
 </details>
 
+**Additional reading.** This paper is outside the survey bibliography.
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>JevBot</strong>: Embodied Decision Models as Efficient Robot-Use Agents &nbsp;<a href="https://arxiv.org/abs/2612.38446">[Paper]</a> &nbsp;<a href="https://github.com/AIGeeksGroup/JevBot">[Source, license unspecified]</a> &nbsp;<a href="https://huggingface.co/AIGeeksGroup/JevBot/tree/main">[Adapters and heads]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">JevBot predicts an arm keyframe by answering eight multiple-choice questions in one forward pass. A motion planner moves the arm to that target.</td><td valign="top">JevBot 一次前向计算回答八道选择题，确定机械臂的下一个关键帧，再由运动规划器生成到达该目标的运动。</td></tr></tbody>
+</table>
+</details>
+
 <a name="sec-3-2"></a>
 
 ### 3.2 Action grounding mechanisms and execution contracts
@@ -1379,6 +1399,24 @@ A controller can convert a target into actuation, a solver or learned skill can 
 </table>
 </details>
 
+**Additional reading.** These papers are outside the survey bibliography.
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>SuperServo</strong>: How Can Precise System 0 Empower System 2 for Robotics? &nbsp;<a href="https://arxiv.org/abs/2612.28275">[Paper]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">SuperServo tracks timed waypoints between planning decisions. In simulated block transfer with Skydive, the authors compare controllers using the same click interface and time the interval from the first click to retraction.</td><td valign="top">SuperServo 在两次规划之间跟踪带时间的路径点。在 Skydive 仿真搬块实验中，作者固定点击接口，比较不同控制器从首次点击到机械臂回撤的用时。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary><code>2026</code> &nbsp;What Makes a Good Harness for Robot-Use Agents? &nbsp;<a href="https://arxiv.org/abs/2612.38661">[Paper]</a> &nbsp;<a href="https://github.com/HenryLiu0405/robo-pi">[Code]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">Robo-Pi can run a Python controller while the model reasons. The controller holds exclusive access to the motion interface until it finishes or is stopped.</td><td valign="top">Robo-Pi 可在模型推理期间运行 Python 控制器。控制器独占运动接口，直至执行完毕或被停止。</td></tr></tbody>
+</table>
+</details>
+
 <a name="sec-3-3"></a>
 <a name="perception-and-observation-contracts"></a>
 
@@ -1696,6 +1734,16 @@ A shared interface can hide differences in where state estimates come from, how 
 </table>
 </details>
 
+**Additional reading.** This paper is outside the survey bibliography.
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>XR-Harness</strong>: Unified Embodiment Primitives for Physical Foundation Models &nbsp;<a href="https://arxiv.org/abs/2612.26417">[Paper]</a> &nbsp;<a href="https://github.com/X-Square-Robot/xr-harness">[Code]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">XR-Harness can attach the expected contract and hardware binding to a command. The dispatch gate rejects the command if the binding has changed since discovery.</td><td valign="top">XR-Harness 允许命令携带预期契约和硬件绑定信息。若能力发现后绑定发生变化，系统在派发前拒绝过期命令。</td></tr></tbody>
+</table>
+</details>
+
 <a name="sec-4"></a>
 <a name="runtime-orchestration-and-task-continuity"></a>
 
@@ -1991,6 +2039,16 @@ Runtime state records task dependencies, active skills and the evidence behind c
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
 <tbody><tr><td valign="top">AMiND lets a reasoning agent decide which past observations enter an action expert’s key–value cache and when to refresh it.</td><td valign="top">AMiND 由推理智能体选择哪些历史观测进入动作专家的键值缓存，并决定刷新时机。</td></tr></tbody>
+</table>
+</details>
+
+**Additional reading.** This paper is outside the survey bibliography.
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>StreamRUA</strong>: Full-Duplex Streaming Robot-Use Agents &nbsp;<a href="https://arxiv.org/abs/2612.26902">[Paper]</a> &nbsp;<a href="https://github.com/synsis/StreamRUA">[Code]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">StreamRUA checks queued commands against updated object poses. It adjusts targets locally for small shifts and interrupts the stream when a shift exceeds the allowed range.</td><td valign="top">StreamRUA 用最新物体位姿复核队列中的命令。小幅偏移可在本地修正目标，超出允许范围则中断当前指令流。</td></tr></tbody>
 </table>
 </details>
 
@@ -2374,6 +2432,40 @@ Planning the next motion while the current one runs can reduce pauses, but the n
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
 <tbody><tr><td valign="top">FlashRUA separates visual decisions about stopping from motion generation. This allows the agent to reconsider whether motion should continue while an action is underway.</td><td valign="top">FlashRUA 将基于视觉的停止判断与动作生成分开，让智能体在动作执行期间持续检查是否应当停止。</td></tr></tbody>
+</table>
+</details>
+
+**Additional reading.** These papers are outside the survey bibliography.
+
+<details>
+<summary><code>2026</code> &nbsp;Uncertainty aware workload forecasting protects control-loop timing on shared robotic computing platforms &nbsp;<a href="https://doi.org/10.1007/s10791-026-10659-z">[Paper]</a> &nbsp;<a href="https://link.springer.com/article/10.1007/s10791-026-10659-z">[Discover Computing 2026]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">Li and colleagues use workload forecasts to reserve CPU capacity for critical tasks. They test the scheduler on a shared ROS 2 host and measure missed deadlines and control-period jitter.</td><td valign="top">Li 等人根据负载预测为关键任务预留 CPU 资源，在共享的 ROS 2 主机上测量错过截止时间的情况和控制周期抖动。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>LiveRUA</strong>: Towards Real-Time, Physically Interactive Robot-Use Agents &nbsp;<a href="https://arxiv.org/abs/2612.34811">[Paper]</a> &nbsp;<a href="https://github.com/boss-server-ops/LiveRUA">[Code]</a> &nbsp;<a href="https://huggingface.co/heart666888/LiveRUA-JoyAI-VL-8B-LoRA/tree/main">[Monitor LoRA]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">LiveRUA separates the trigger for interrupting motion from the time the arm takes to slow down. Its hardware tests report the two stages separately for a voice stop and a mid-pour redirection.</td><td valign="top">LiveRUA 区分中断触发和机械臂减速两个阶段。真机实验分别报告语音叫停与倾倒途中改向时的触发时间及后续减速过程。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>FlashRobo</strong>: Your VLM is a Robot Policy via Real-Time Reasoning &nbsp;<a href="https://arxiv.org/abs/2612.36461">[Paper]</a> &nbsp;<a href="https://github.com/xiyuanyang45/FlashRobo">[Code]</a> &nbsp;<a href="https://huggingface.co/DCTR/FlashRobo-27B/tree/main">[Weights]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">FlashRobo shortens reasoning traces and accelerates decoding. Its LIBERO study breaks down the time spent generating a decision separately from robot motion.</td><td valign="top">FlashRobo 通过缩短推理序列和加速解码降低决策开销。其 LIBERO 实验分解了生成决策的耗时，未把机械运动算入该指标。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>StreamingRUA</strong>: Physical Choices Are All You Need for Streaming Robot-Use Agents &nbsp;<a href="https://arxiv.org/abs/2612.37232">[Paper]</a> &nbsp;<a href="https://github.com/mikamikasuki/StreamingRUA">[Code]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">StreamingRUA evaluates which requests remain physically achievable while an arm moves before the model replies. A simulated Fetch experiment measures how long the arm can still follow a revised spoken instruction.</td><td valign="top">StreamingRUA 研究机械臂在模型回复前移动时，哪些指令仍可执行。仿真 Fetch 实验测量机械臂还能接受语音改令的时间窗口。</td></tr></tbody>
 </table>
 </details>
 
@@ -2798,6 +2890,16 @@ Diagnosis links an observed deviation to the task conditions it invalidates. If 
 </table>
 </details>
 
+**Additional reading.** This paper is outside the survey bibliography.
+
+<details>
+<summary><code>2026</code> &nbsp;A self-reconfigurable multi-robot manufacturing cell: distributed fault compensation and task redistribution under robot failure &nbsp;<a href="https://doi.org/10.1007/s00170-026-19774-z">[Paper]</a> &nbsp;<a href="https://link.springer.com/article/10.1007/s00170-026-19774-z">[Int J Adv Manuf Technol 2026]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">In a three-robot manufacturing cell, the controller reassigns pending operations after a KR60 stop to a KR16 with overlapping capabilities. The cell has no second robot that can take over welding.</td><td valign="top">在三机器人制造单元中，KR60 停机后，控制系统把待执行工序交给具有相应能力的 KR16。单元内只有一台机器人能焊接，无法用同样的办法接管焊接任务。</td></tr></tbody>
+</table>
+</details>
+
 <a name="sec-5"></a>
 <a name="experience-reuse-and-continual-learning"></a>
 
@@ -2957,6 +3059,16 @@ The harness can store complete trajectories, selected observations or lessons di
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
 <tbody><tr><td valign="top">RAEM credits memory writes when a later successful segment retrieves the stored frame. Its memory policy also accounts for retention cost.</td><td valign="top">RAEM 在后续成功片段检索到历史帧时奖励早先的写入决策，同时计入保存成本。</td></tr></tbody>
+</table>
+</details>
+
+**Additional reading.** This paper is outside the survey bibliography.
+
+<details>
+<summary><code>2026</code> &nbsp;From Episodic to Continual Robot-Use Agents for Long-Horizon Mobile Manipulation &nbsp;<a href="https://arxiv.org/abs/2612.31068">[Paper]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">Continual RUA links manipulation records to RGB-D observations before and after an action. In Isaac Sim, the authors reset the conversation and workspace between tasks while retaining external world state.</td><td valign="top">Continual RUA 将操作记录关联到动作前后的 RGB-D 观测。作者在 Isaac Sim 中逐任务清空对话和工作区，同时保留外部世界状态。</td></tr></tbody>
 </table>
 </details>
 
@@ -3152,10 +3264,10 @@ With model weights fixed, the system can add a skill, revise a monitor or change
 </details>
 
 <details>
-<summary><code>2026</code> &nbsp;[271] KnowinAgent-for-RoboDojo Technical Report &nbsp;<a href="https://arxiv.org/abs/2612.01893">[Paper]</a></summary>
+<summary><code>2026</code> &nbsp;[271] <strong>KARD</strong>: A Systematic Design of Robot-Use Agents for Complex Bimanual Manipulation Tasks &nbsp;<a href="https://arxiv.org/abs/2612.01893v2">[Paper]</a> &nbsp;<a href="https://arxiv.org/abs/2612.01893v1">[v1]</a> &nbsp;<a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo">[Code]</a></summary>
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
-<tbody><tr><td valign="top">KnowinAgent-for-RoboDojo reviews executions across runs and removes scene-specific coordinates from reusable procedures.</td><td valign="top">KnowinAgent-for-RoboDojo 对照多次执行记录，从可复用流程中去除特定场景的坐标。</td></tr></tbody>
+<tbody><tr><td valign="top">The survey cites the first version as KnowinAgent-for-RoboDojo Technical Report. In the revised paper, KARD-RSI removes scene-specific coordinates and angles during review and freezes the skill before testing on new layouts. KARD-Uni runs without task-specific practice.</td><td valign="top">综述按初版题名 KnowinAgent-for-RoboDojo Technical Report 引用。新版中，KARD-RSI 在复盘时移除场景特定的坐标和角度，冻结技能后再测试新布局。KARD-Uni 无需针对任务练习。</td></tr></tbody>
 </table>
 </details>
 
@@ -3204,6 +3316,16 @@ With model weights fixed, the system can add a skill, revise a monitor or change
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
 <tbody><tr><td valign="top">RePract uses recovery outcomes and the recurrence of deployment failures to choose what the robot should practice in simulation next.</td><td valign="top">RePract 根据恢复结果和部署中各类失败的复发频率，选择下一轮仿真练习内容。</td></tr></tbody>
+</table>
+</details>
+
+**Additional reading.** This paper is outside the survey bibliography.
+
+<details>
+<summary><code>2026</code> &nbsp;Scaling Unattended Evolution of Robot-Use Agents in the Real World &nbsp;<a href="https://arxiv.org/abs/2612.27471">[Paper]</a> &nbsp;<a href="https://github.com/PhysicalRSI/COHERE">[Code]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">COHERE alternates execution and scene reset on five bimanual stations while a separate process updates the shared library. The authors count how many distinct skills other robots read and how many tools they call.</td><td valign="top">COHERE 在五套双臂平台上交替执行任务和重置场景，另一个进程异步更新共享库。作者分别统计其他构型的机器人读过多少种技能说明、调用过多少种工具。</td></tr></tbody>
 </table>
 </details>
 
@@ -3977,7 +4099,7 @@ Table 3 compares action grounding and generalization, long-horizon execution and
 </table>
 </details>
 
-**Additional reading.** The repository also tracks these two studies. They are outside the survey bibliography and the Table 3 audit.
+**Additional reading.** These studies fall outside the survey bibliography and the Table 3 audit.
 
 <details>
 <summary><code>2026</code> &nbsp;<strong>LIBERO-Belt</strong>: Benchmarking Vision-Language-Action Models When the World Keeps Moving &nbsp;<a href="https://arxiv.org/abs/2612.25945">[Paper]</a></summary>
@@ -3992,6 +4114,22 @@ Table 3 compares action grounding and generalization, long-horizon execution and
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
 <tbody><tr><td valign="top">LEAF evaluates 40 manipulation tasks built around hidden traps using interchangeable agent and robot harnesses over a shared Model Context Protocol (MCP) interface. Its evaluator separates clean success, in-attempt repair, and cross-attempt recovery while contrasting history-retained retries against memory-free resets; experiments show that causal diagnosis is the primary bottleneck for frontier agents.</td><td valign="top">LEAF 在共享 MCP 接口上支持可互换的智能体与机器人运行时，通过 40 个包含隐蔽陷阱的操作任务进行评测。其评测器区分一次成功、尝试内修复与跨尝试恢复，并将保留交互历史的重试与无记忆重置对照进行比较；实验表明，因果诊断是前沿智能体的主要瓶颈。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>Embodied Studio</strong>: Benchmarking Robot-Use Agents with Agent-Driven Task Generation &nbsp;<a href="https://arxiv.org/abs/2612.33569">[Paper]</a> &nbsp;<a href="https://github.com/YS-IMTech/EmbodiedStudio">[Code]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">Embodied Studio packages simulated tasks with editable conditions and scoring rules. RoboCha-40 pauses physics during policy computation. The authors vary task difficulty on three tasks and report rubric scores.</td><td valign="top">Embodied Studio 将仿真任务的条件和评分规则打包，支持独立编辑。RoboCha-40 在策略计算时暂停物理仿真，作者在三项任务上调整难度并按评分细则计分。</td></tr></tbody>
+</table>
+</details>
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>RUA-Arena</strong>: Benchmarking Recursive Self-Improvement for Robot-Use Agents &nbsp;<a href="https://arxiv.org/abs/2612.37516">[Paper]</a> &nbsp;<a href="https://github.com/xwzhang221/RUA-Arena">[Code]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">RUA-Arena freezes the artifacts produced during practice and tests transfer under six distribution shifts. With GPT-6.3 Astra, EmbodiedEvo had the highest held-out success rate and RPent the highest anytime score. The authors caution that this ordering is tentative.</td><td valign="top">RUA-Arena 冻结练习阶段产生的文件与技能，在六种分布变化下测试迁移。使用 GPT-6.3 Astra 时，EmbodiedEvo 的留出集成功率最高，RPent 的时间敏感评分最高。作者指出，当前样本量尚不足以确定排名。</td></tr></tbody>
 </table>
 </details>
 
@@ -4174,6 +4312,16 @@ Pausing a simulator during inference can conceal the cost of outdated observatio
 <table>
 <thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
 <tbody><tr><td valign="top">Across all attempts including timeouts, the ratio of compute-platform energy under asynchronous versus blocking execution was 0.923. The 95% bootstrap interval (0.815–1.039) includes 1.</td><td valign="top">计入超时在内的所有尝试后，异步执行与阻塞执行的计算平台总能耗比为 0.923。95% 自助法区间（0.815–1.039）包含 1。</td></tr></tbody>
+</table>
+</details>
+
+**Additional reading.** This paper is outside the survey bibliography.
+
+<details>
+<summary><code>2026</code> &nbsp;<strong>InfiniRUA</strong>: Asynchronous Context Compaction for Continuous Robot Use &nbsp;<a href="https://arxiv.org/abs/2612.32891">[Paper]</a></summary>
+<table>
+<thead><tr><th width="50%" align="left">English</th><th width="50%" align="left">Chinese</th></tr></thead>
+<tbody><tr><td valign="top">InfiniRUA summarizes completed tasks in the background. In separate ten-hour LIBERO sessions with different task counts, it used fewer logical tokens per success than Flat APEC but completed fewer tasks per hour.</td><td valign="top">InfiniRUA 在后台压缩已完成任务的记录。在各一次、任务数不等的十小时 LIBERO 会话中，它每次成功消耗的逻辑 token 少于 Flat APEC，每小时成功完成的任务也更少。</td></tr></tbody>
 </table>
 </details>
 

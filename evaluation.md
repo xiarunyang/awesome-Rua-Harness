@@ -311,6 +311,8 @@ MemTransfer compares a working-memory baseline with five encodings of past exper
 - **Can a robot still recover?** [RoboIntervene](https://arxiv.org/abs/2612.05133) pairs intervention points with successful corrections. [The exact recoverability audit](https://arxiv.org/abs/2612.18240) checks which saved states still admit a solution within the remaining action budget.
 - **What survives a reset?** [Robot Daily Exam](https://arxiv.org/abs/2612.15352) retains notes and scripts across workdays.
 - **Does a refusal prevent action?** [RoboHarm](https://doi.org/10.48550/arXiv.2610.14043) checks whether a verbal refusal carries over to robot behavior. [RT-Safe](https://doi.org/10.48550/arXiv.2610.09294) tests hazard avoidance while the simulated world keeps moving.
+- **How does difficulty affect the score?** [RoboCha-40](https://arxiv.org/abs/2612.33569) pauses Isaac Sim while the policy chooses commands from RGB views, robot state and feedback. On three tasks, the authors vary rotation speed, shuffle count or puzzle length and compare rubric scores.
+- **Does the ranking depend on the time budget?** [RUA-Arena](https://arxiv.org/abs/2612.37516) tests frozen artifacts in Isaac Sim through an end-effector interface. With GPT-6.3 Astra, the highest held-out success and the best anytime score came from different harnesses. The authors describe this ranking difference as tentative.
 
 <a name="evaluation-gaps"></a>
 <a name="sec-6-3"></a>
